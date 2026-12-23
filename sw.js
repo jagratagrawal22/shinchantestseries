@@ -1,5 +1,5 @@
 'use strict';
-var SHELL_CACHE = 'sts-shell-v11';
+var SHELL_CACHE = 'sts-shell-v12';
 var DATA_CACHE = 'sts-data-v1';
 var SHELL_URLS = ['./', './index.html', './folders_v7.gz', './unlock.html', './gatecfg.js', './manifest.json', './assets/logo.png'];
 

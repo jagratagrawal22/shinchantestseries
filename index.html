@@ -439,6 +439,206 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
 .sol-pts li{margin:3px 0}
 .cat-row.sub-pills{margin-top:-2px;margin-bottom:12px}
 
+/* ---------- Bottom App Navigation Dock & Upgraded Hub ---------- */
+.hub-wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.bnav{
+  position:fixed;left:0;right:0;bottom:0;z-index:35;
+  background:var(--card);border-top:1px solid var(--line);
+  padding:6px 8px calc(8px + env(safe-area-inset-bottom));
+  box-shadow:0 -4px 20px rgba(0,0,0,.06);
+}
+[data-theme="dark"] .bnav{box-shadow:0 -4px 24px rgba(0,0,0,.4)}
+.bnav-in{max-width:780px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.bnav-btn{
+  border:0;background:transparent;color:var(--muted);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:6px 4px;border-radius:14px;font-size:11.5px;font-weight:700;position:relative;
+  transition:color .14s,background .14s;
+}
+.bnav-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bnav-btn.on{color:var(--acc-ink);background:var(--acc-t)}
+[data-theme="white"] .bnav-btn.on{color:var(--acc);background:var(--acc-t)}
+.bnav-badge{
+  position:absolute;top:2px;right:calc(50% - 20px);min-width:16px;height:16px;
+  padding:0 4px;border-radius:999px;background:var(--acc-fill);color:var(--acc-on);
+  font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;
+}
+.streak-pill{
+  flex:none;display:inline-flex;align-items:center;gap:4px;cursor:pointer;
+  background:var(--acc-t);color:var(--acc-ink);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);
+  border-radius:999px;padding:6px 11px;font-size:13px;font-weight:800;font-family:var(--mono);
+}
+.quick-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.qp-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:9px 8px;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer;
+  box-shadow:var(--shadow-sm);white-space:nowrap;transition:border-color .14s,transform .1s;
+}
+.qp-btn:hover{border-color:var(--acc)}
+.qp-btn:active{transform:scale(.97)}
+.qp-btn svg{width:16px;height:16px;flex:none}
+.qp-btn.tg svg{color:#0088cc}
+.qp-btn.wa svg{color:#16a34a}
+.qp-btn.inst svg{color:var(--acc)}
+.qp-btn.inst.installed{background:var(--ok-t);border-color:var(--ok-line);color:var(--ok-ink)}
+
+.home-head{margin:2px 2px 14px}
+.home-head h1{font-family:var(--serif);font-size:26px;font-weight:600;margin:0 0 4px;line-height:1.18;letter-spacing:-.01em}
+.home-head p{margin:0;font-size:13.5px;color:var(--muted);font-weight:500}
+
+.cat-box{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px;
+  margin-bottom:14px;box-shadow:var(--shadow-sm);
+  display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;
+}
+.cat-box::-webkit-scrollbar{display:none}
+.cat-tab{
+  flex:1 0 auto;min-width:74px;border:0;background:transparent;color:var(--muted);
+  border-radius:13px;padding:9px 10px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  font-size:12px;font-weight:700;transition:background .15s,color .15s;
+}
+.cat-tab svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cat-tab.on{background:var(--save-bg);color:var(--save-ink);box-shadow:0 4px 12px color-mix(in srgb,var(--save-bg) 35%,transparent)}
+
+/* 2-Column Compact Folder Grid */
+.fgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(min-width:680px){.fgrid2{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+.fcard2{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:13px 12px;box-shadow:var(--shadow-sm);cursor:pointer;
+  display:flex;align-items:center;gap:10px;text-align:left;transition:border-color .15s,transform .1s;
+}
+.fcard2:hover{border-color:var(--acc)}
+.fcard2:active{transform:scale(.98)}
+.fcard2.pinned{border-color:var(--acc);box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 35%,transparent),var(--shadow-sm)}
+.fcard2-ic{
+  flex:none;width:42px;height:42px;border-radius:13px;
+  background:var(--acc-t);color:var(--acc-ink);
+  display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden;
+}
+.fcard2-ic img{width:100%;height:100%;object-fit:cover;border-radius:13px}
+.fcard2-body{flex:1;min-width:0;padding-right:10px}
+.fcard2-title{
+  font-weight:700;font-size:13.5px;line-height:1.25;color:var(--ink);margin:0 0 4px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.fcard2-meta{font-size:11.5px;color:var(--ok-ink);font-weight:700;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.fcard2-new{background:var(--save-bg);color:var(--save-ink);font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:999px;letter-spacing:.03em}
+.fcard2-arr{flex:none;color:var(--muted);font-size:18px;font-weight:700;line-height:1}
+.fcard2-pin{
+  position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;
+  border:1px solid transparent;background:transparent;color:var(--muted);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11.5px;padding:0;
+  opacity:.65;transition:all .14s;
+}
+.fcard2-pin:hover,.fcard2-pin.on{opacity:1;background:var(--acc-t);border-color:var(--acc);color:var(--acc-ink)}
+
+/* Question of the Day Card */
+.qotd-card{
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--save-bg);
+  border-radius:18px;padding:14px 15px;margin:6px 0 14px;box-shadow:var(--shadow-sm);
+  display:flex;align-items:center;gap:12px;cursor:pointer;width:100%;text-align:left;
+  transition:border-color .15s,transform .1s;
+}
+.qotd-card:hover{border-color:var(--acc)}
+.qotd-card:active{transform:scale(.99)}
+.qotd-ic{flex:none;width:42px;height:42px;border-radius:13px;background:var(--acc-t);color:var(--acc-ink);display:flex;align-items:center;justify-content:center;font-size:20px}
+.qotd-txt{flex:1;min-width:0}
+.qotd-txt b{display:block;font-size:15px;color:var(--ink);margin-bottom:2px}
+.qotd-txt span{display:block;font-size:12.5px;color:var(--muted)}
+.qotd-go{flex:none;background:var(--save-bg);color:var(--save-ink);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.qotd-go.done{background:var(--ok-t);color:var(--ok-ink)}
+
+/* Profile & Progress Hero Card */
+.prof-hero{
+  border-radius:24px;padding:20px 18px 18px;margin-bottom:14px;color:var(--hero-ink);
+  background:linear-gradient(135deg,var(--hero1) 0%,var(--hero2) 100%);
+  box-shadow:var(--shadow);
+}
+[data-theme="white"] .prof-hero{background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%)}
+.prof-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.prof-av{
+  flex:none;width:54px;height:54px;border-radius:50%;background:#fff;color:var(--hero1);
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:24px;font-weight:700;
+  box-shadow:0 4px 12px rgba(0,0,0,.18);
+}
+[data-theme="white"] .prof-av{color:#2563eb}
+.prof-info{flex:1;min-width:0}
+.prof-name{font-size:21px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prof-sub{font-size:12.5px;color:var(--hero-mut);margin-top:2px;font-weight:500}
+.prof-edit{
+  flex:none;border:0;background:#fff;color:#1a1613;border-radius:12px;
+  padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;
+}
+[data-theme="white"] .prof-edit{color:#1d4ed8}
+.prof-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+  background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 6px;text-align:center;
+}
+[data-theme="white"] .prof-stats{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.22)}
+.prof-stats b{display:block;font-size:18px;font-weight:800;line-height:1.15}
+.prof-stats span{font-size:11px;color:var(--hero-mut);font-weight:600}
+
+.goal-bar-wrap{margin-top:14px}
+.goal-bar-lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--hero-mut);font-weight:600;margin-bottom:6px}
+.goal-track{height:8px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.goal-fill{height:100%;border-radius:999px;background:var(--acc);transition:width .35s ease}
+[data-theme="white"] .goal-fill{background:#ffffff}
+
+/* 2x2 Summary & Quick Actions Grid */
+.qgrid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.qtile{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;
+  box-shadow:var(--shadow-sm);cursor:pointer;text-align:left;width:100%;
+  transition:border-color .15s,transform .1s;
+}
+.qtile:hover{border-color:var(--acc)}
+.qtile:active{transform:scale(.98)}
+.qtile-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;color:var(--ink);margin-bottom:4px}
+.qtile-h svg{width:18px;height:18px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.qtile-sub{font-size:12.5px;color:var(--muted);font-weight:500}
+
+/* Settings Unified Card */
+.set-sec-h{font-size:14px;font-weight:800;color:var(--ink);margin:16px 4px 8px}
+.set-card-box{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:14px}
+.set-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:13px 14px;border-bottom:1px solid var(--line);width:100%;background:transparent;border-left:0;border-right:0;border-top:0;text-align:left;
+}
+.set-row:last-child{border-bottom:0}
+.set-row.click{cursor:pointer}
+.set-row.click:hover{background:var(--opt)}
+.set-row-l{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+.set-row-l svg{width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.set-row-t{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.25}
+.set-row-s{font-size:12px;color:var(--muted);margin-top:2px}
+.seg3{display:inline-flex;background:var(--opt);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px;flex:none}
+.seg3 button{border:0;background:transparent;color:var(--muted);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.seg3 button.on{background:var(--save-bg);color:var(--save-ink)}
+
+/* Recent Tests List */
+.hist-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;background:transparent;border-left:0;border-right:0;border-top:0;text-align:left;
+}
+.hist-row:last-child{border-bottom:0}
+.hist-row:hover{background:var(--opt)}
+.hist-t{font-weight:700;font-size:14px;color:var(--ink);line-height:1.3}
+.hist-s{font-size:12px;color:var(--muted);margin-top:2px}
+.hist-sc{flex:none;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;font-family:var(--mono)}
+.hist-sc.hi{background:var(--ok-t);color:var(--ok-ink)}
+.hist-sc.lo{background:var(--acc-t);color:var(--acc-ink)}
+
+/* Quiz Bookmark Button */
+.q-bm-btn{
+  border:1px solid var(--line);background:var(--card);color:var(--muted);
+  border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:3px;
+}
+.q-bm-btn.on{background:var(--mark-bg);border-color:var(--mark-line);color:var(--mark-ink)}
+
 /* ---------- Folder Pinning & Announcement ---------- */
 .folder-card.pinned{border-color:var(--acc);box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 35%,transparent),var(--shadow-sm)}
 .fc-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
@@ -630,41 +830,84 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
 <!-- ================= HOME (MAIN TEST SERIES HUB) ================= -->
 <section id="home" class="screen on">
   <header class="top"><div class="top-inner">
-    <a class="brand" id="homeBrand" target="_blank" rel="noopener noreferrer"></a>
-    <div class="lang-seg" role="group" aria-label="Language"><button type="button" data-lang="en" class="on">EN</button><button type="button" data-lang="hi">हिंदी</button><button type="button" data-lang="both">EN/HIN</button></div>
+    <div class="brand" id="homeBrand"></div>
+    <button type="button" class="streak-pill" id="topStreakBtn" title="Daily Study Streak">🔥 <span id="topStreakNum">0</span></button>
     <button class="iconbtn themebtn" type="button" aria-label="Switch theme: Warm Light, Dark, Pure White" title="Theme: Light / Dark / White"><svg class="theme-ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg><svg class="theme-ico-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="theme-ico-white" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg></button>
+    <button class="iconbtn" type="button" id="topShareBtn" aria-label="Share website" title="Share Website"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
   </div></header>
 
   <main class="hub-wrap">
-    <div class="hero-banner">
-      <div class="hero-top">
-        <div id="heroLogo"></div>
-        <div>
-          <h1 id="heroHeading">Shinchan <em>Test Series</em></h1>
-          <p id="heroSub">Chapterwise PYQ, Vocab, GS &amp; Full Mock Tests for SSC Aspirants</p>
-        </div>
+    <!-- TAB 1: HOME -->
+    <div id="tabHomeView">
+      <div class="quick-pills">
+        <a class="qp-btn tg" id="qpTgBtn" target="_blank" rel="noopener noreferrer" href="https://t.me/+8P762DLylWM3N2Y1">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.9 6.8-1.6 7.6c-.1.5-.4.7-.9.4l-2.5-1.8-1.2 1.2c-.1.1-.3.3-.5.3l.2-2.5 4.6-4.2c.2-.2 0-.3-.3-.1l-5.7 3.6-2.4-.8c-.5-.2-.5-.5.1-.8l9.5-3.7c.4-.1.9.1.8.8z"/></svg>
+          <span>Telegram</span>
+        </a>
+        <a class="qp-btn wa" id="homeWaBtn" target="_blank" rel="noopener noreferrer" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.43 15.1L2 22l5.04-1.55A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.2 15l-.3-.18-2.99.92.97-2.9-.2-.31A8.1 8.1 0 0 1 12.04 3.8zm-3 3.7c-.2 0-.52.07-.8.38-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.07 3.3 5.1 4.5 2.52 1 3.03.8 3.58.75.55-.05 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.2-.24-.57-.49-.5-.67-.5z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+        <button type="button" class="qp-btn inst" id="qpInstallBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          <span id="qpInstallTxt">Install App</span>
+        </button>
       </div>
-      <div class="stat-strip" id="homeStats"></div>
+
+      <div class="home-head">
+        <h1 id="heroHeading">Choose your <em>test series</em></h1>
+        <p id="heroSub">15 Folders · 5,598 Sets · 1,36,135 Free PYQs</p>
+      </div>
+
+      <div id="annWrap"></div>
+
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" class="search-in" id="homeSearch" placeholder="Search folders, subjects, topics or sets...">
+      </div>
+
+      <div class="cat-box" id="catRow"></div>
+      <div id="homeContent"></div>
+      <div id="qotdHomeSlot"></div>
+      <div class="powered" id="homePowered"></div>
     </div>
 
-    <div class="search-wrap">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input type="search" class="search-in" id="homeSearch" placeholder="Search folders, subjects, topics or sets...">
-    </div>
+    <!-- TAB 2: PINNED & SAVED -->
+    <div id="tabPinnedView" hidden></div>
 
-    <div id="annWrap"></div>
-    <div class="cat-row" id="catRow"></div>
-    <div id="homeContent"></div>
+    <!-- TAB 3: PROGRESS -->
+    <div id="tabProgressView" hidden></div>
 
-    <div class="wa-footer-btn">
-      <a class="btn wa" id="homeWaBtn" target="_blank" rel="noopener noreferrer" href="#">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.43 15.1L2 22l5.04-1.55A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.2 15l-.3-.18-2.99.92.97-2.9-.2-.31A8.1 8.1 0 0 1 12.04 3.8zm-3 3.7c-.2 0-.52.07-.8.38-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.07 3.3 5.1 4.5 2.52 1 3.03.8 3.58.75.55-.05 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.2-.24-.57-.49-.5-.67-.5z"/></svg>
-        <span data-i18n="joinWa">Join WhatsApp Channel</span>
-      </a>
-    </div>
-    <div class="footer-links"><button type="button" class="foot-act" id="homeAcctBtn">👤 Account / VIP</button><button type="button" class="foot-act" id="homeAdminBtn" hidden>🛡️ Admin (No Ads)</button></div>
-    <div class="powered" id="homePowered"></div>
+    <!-- TAB 4: PROFILE & SETTINGS -->
+    <div id="tabProfileView" hidden></div>
+
+    <div hidden id="heroLogo"></div>
+    <div hidden id="homeStats"></div>
+    <button type="button" hidden id="homeAcctBtn"></button>
+    <button type="button" hidden id="homeAdminBtn"></button>
   </main>
+
+  <nav class="bnav" id="bottomNav" aria-label="Main navigation">
+    <div class="bnav-in">
+      <button type="button" class="bnav-btn on" data-htab="home">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5M5 9.5V20h14V9.5"/></svg>
+        <span data-i18n="navHome">Home</span>
+      </button>
+      <button type="button" class="bnav-btn" data-htab="pinned">
+        <svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+        <span data-i18n="navPinned">Pinned</span>
+        <span class="bnav-badge" id="pinBadge" hidden>0</span>
+      </button>
+      <button type="button" class="bnav-btn" data-htab="progress">
+        <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+        <span data-i18n="navProgress">Progress</span>
+      </button>
+      <button type="button" class="bnav-btn" data-htab="profile">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+        <span data-i18n="navProfile">Profile</span>
+      </button>
+    </div>
+  </nav>
 </section>
 
 <!-- ================= SUBJECTS / TOPICS SCREEN (INSIDE FOLDER) ================= -->
@@ -823,12 +1066,45 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
   </div>
 </div></div>
 
+<div class="modal" id="installModal" role="dialog" aria-modal="true"><div class="mbox">
+  <h2 class="t" style="font-size:26px;margin-top:0">Install <em>Shinchan App</em></h2>
+  <p class="sub" id="instSub">Add SHINCHAN TEST SERIES to your home screen for instant 1-tap full-screen access.</p>
+  <div class="steps" id="instSteps">
+    <div class="step"><b>1</b><span><b>Android (Chrome):</b> Tap the <strong>⋮</strong> menu (top-right) and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</span></div>
+    <div class="step"><b>2</b><span><b>iPhone (Safari):</b> Tap the <strong>Share</strong> icon and choose <strong>Add to Home Screen</strong>.</span></div>
+  </div>
+  <button class="btn acc" type="button" id="instNativeBtn" hidden>📲 Install App Now</button>
+  <button class="btn ghost" type="button" id="instCloseBtn">Close</button>
+</div></div>
+
+<div class="modal" id="qotdModal" role="dialog" aria-modal="true"><div class="mbox" style="max-width:480px">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+    <span class="q-exam-pill" id="qotdTag">Question of the Day</span>
+    <button type="button" class="iconbtn" id="qotdCloseBtn" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div id="qotdBody"></div>
+</div></div>
+
+<div class="modal" id="profEditModal" role="dialog" aria-modal="true"><div class="mbox">
+  <h2 class="t" style="font-size:25px;margin-top:0">Edit <em>Profile</em></h2>
+  <label class="adm-lbl" for="peName">Your Name</label>
+  <input type="text" class="adm-in" id="peName" maxlength="32" placeholder="Enter your name (e.g. Jagrat)">
+  <label class="adm-lbl" for="peExam">Target Exam</label>
+  <input type="text" class="adm-in" id="peExam" maxlength="40" placeholder="e.g. SSC CGL &amp; RRB NTPC">
+  <div class="two" style="margin-top:14px;margin-bottom:0">
+    <button class="btn ghost" type="button" id="peCancel" style="margin-top:0">Cancel</button>
+    <button class="btn acc" type="button" id="peSave" style="margin-top:0">Save</button>
+  </div>
+</div></div>
+
+<input type="file" id="userBackupImp" accept=".json,application/json" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="gatecfg.js" onerror="void 0"></script>
 <script>
 const BRAND = {"name":"SHINCHAN TEST SERIES","wa":"https://whatsapp.com/channel/0029Vb9IEVT5Ui2SvBSmKb1N","logo":"assets/logo.png","popupEveryTime":true};
 var FOLDERS = [];
+var QOTD_BANK = [["In which period did humans first start making and using pottery?",["Neolithic Age","Mesolithic Age","Palaeolithic Age","Chalcolithic Age"],0,"In Neolithic Age, humans first start making and using pottery. The Mesolithic age is a transitional phase between the Palaeolithic (hunting-gathering) and the Neolithic (farming).","किस काल में मनुष्यों ने सबसे पहले मिट्टी के बर्तन बनाना और उनका उपयोग करना शुरू किया?",["नवपाषाण युग","मध्यपाषाण युग","पुरापाषाण युग","ताम्रपाषाण युग"],"","SSC CGL Tier-1 01/10/2026 Shift 3"],["Which among the following Harappan cities was divided into three parts, unlike other cities that are usually divided into two parts?",["Harappa","Dholavira","Mohenjo-Daro","Lothal"],1,"Dholavira was divided into three parts, unlike other cities that are usually divided into two parts.","निम्नलिखित में से कौन-सा हड़प्पा नगर तीन भागों में विभाजित था, जबकि अन्य नगर सामान्यतः दो भागों में विभाजित होते थे?",["हड़प्पा","धोलावीरा","मोहनजोदड़ो","लोथल"],"","SSC CGL Tier-1 06/10/2026 Shift 1"],["The 'National Maritime Heritage Complex', a major project to showcase India's maritime history, is being built at which ancient site?",["Lothal, Gujarat","Kochi, Kerala","Mahabalipuram, Tamil Nadu","Konark, Odisha"],0,"The 'National Maritime Heritage Complex' is being built at Lothal, Gujarat, an ancient site of the Indus Valley Civilization. The project aims to showcase India's rich maritime history and cultural legacy.","भारत के समुद्री इतिहास को प्रदर्शित करने वाली प्रमुख परियोजना 'राष्ट्रीय समुद्री विरासत परिसर' किस प्राचीन स्थल पर बनाई जा रही है?",["लोथल, गुजरात","कोच्चि, केरल","महाबलीपुरम, तमिलनाडु","कोणार्क, ओडिशा"],"","Delhi Police Constable"],["The Harappans were the first in Eurasia to grow which crop?",["Tobacco","Chilly","Potato","Cotton"],3,"The Harappans were the first people in Eurasia known to grow cotton. Cotton cultivation supported their textile production and indicates the advanced agricultural and craft practices of the Indus Valley civilisation.","हड़प्पावासी यूरेशिया में सबसे पहले किस फसल को उगाने वाले थे?",["तंबाकू","मिर्च","आलू","कपास"],"","SSC CHSL 15/11/25 Shift 3"],["Which of the following is NOT one of the Rig Vedic Gods?",["Indra","Pasupathi","Prithvi","Varuna"],1,"Pasupathi is NOT one of the Rig Vedic Gods.","निम्नलिखित में से कौन-सा ऋग्वैदिक देवताओं में से एक नहीं है?",["इंद्र","पशुपति","पृथ्वी","वरुण"],"","SSC CGL Tier-1 01/10/2026 Shift 2"],["Which ancient Sanskrit text forms the basis of classical dance forms including Odissi?",["Ramayana","Mahabharata","Natya Shastra","Arthashastra"],2,"The Natya Shastra, an ancient Sanskrit treatise on the performing arts attributed to sage Bharata, forms the theoretical basis of Indian classical dance forms including Odissi.","कौन-सा प्राचीन संस्कृत ग्रंथ ओडिसी सहित शास्त्रीय नृत्य शैलियों का आधार है?",["रामायण","महाभारत","नाट्य शास्त्र","अर्थशास्त्र"],"","SSC GD Constable 21/05/26 Shift 3"],["Complete the pattern: 24, 16, 48, 32, 96",["100","64","78","36"],1,"Pattern ×⅔, ×3 alternately: 24 ×⅔ = 16, 16 × 3 = 48, 48 ×⅔ = 32, 32 × 3 = 96.\nNext = 96 × ⅔ = 64.","पैटर्न पूरा कीजिए: 24, 16, 48, 32, 96, ?",[],"बारी-बारी से ×⅔, ×3: 24 ×⅔ = 16, 16 × 3 = 48, 48 ×⅔ = 32, 32 × 3 = 96।\nअगला = 96 × ⅔ = 64।","CGL Tier-1, 30 Sep 2026, Shift-2"],["Find the missing number in the following series: 12, 12, 15, ?, 38, 62",["21","23","25","2/"],1,"Differences: 0, 3, 8, 15, 24 = (1²−1), (2²−1),\n(3²−1), (4²−1), (5²−1).\n15 + 8 = 23 (23 + 15 = 38 ✓).","निम्नलिखित श्रृंखला में लुप्त संख्या ज्ञात कीजिए: 12, 12, 15, ?, 38, 62",[],"अंतर: 0, 3, 8, 15, 24 = (1²−1), (2²−1), (3²−1), (4²−1), (5²−1)।\n15 + 8 = 23 (23 + 15 = 38 ✓)।","CGL Tier-1, 09 Oct 2026, Shift-1"],["Complete the series. 100, 95, 190, 185, 370, ?",["365","360","375","380"],0,"Pattern −5, ×2 alternately: 100 −5 = 95, ×2 = 190, −5 = 185, ×2 = 370 Next = 370 − 5 = 365","श्रृंखला पूरी कीजिए। 100, 95, 190, 185, 370, ?",[],"बारी-बारी से −5, ×2: 100 −5 = 95, ×2 = 190, −5 = 185, ×2 = 370\nअगला = 370 − 5 = 365","CGL Tier-1, 22 Oct 2026, Shift-1"],["Complete the series: _______, 150, 183, 219, 258",["120","148","361","247"],0,"Differences: 183 − 150 = 33, 219 − 183 = 36, 258 − 219 = 39.\nThe differences increase by 3, so the first difference is 30.\nMissing number = 150 − 30 = 120.\nHence, the correct answer is (A) 120.","श्रृंखला को पूरा कीजिए: _______, 150, 183, 219, 258",[],"अंतर: 183 − 150 = 33, 219 − 183 = 36, 258 − 219 = 39\nअंतर में 3 की वृद्धि हो रही है, अतः पहला अंतर 30 है।\nलुप्त संख्या = 150 − 30 = 120\nअतः सही उत्तर (A) 120 है।","CGL, 12 Sep 2025, Shift 2"],["What comes next: 2, 3, 10, 15, 26, 35, ?",["50","57","47","49"],0,"Pattern: 1²+1 = 2, 2²−1 = 3, 3²+1 = 10, 4²−1 = 15, 5²+1 = 26, 6²−1 = 35.\nNext: 7²+1 = 50.\nHence, the correct answer is (A) 50.","अगली संख्या क्या होगी: 2, 3, 10, 15, 26, 35, ?",[],"पैटर्न: 1²+1 = 2, 2²−1 = 3, 3²+1 = 10, 4²−1 = 15, 5²+1 = 26, 6²−1 = 35।\nअगला: 7²+1 = 50।\nअतः सही उत्तर (A) 50 है।","CGL, 16 Sep 2025, Shift 2"],["In the following number series, a wrong number is given. Find out the WRONG number.\n1, 4, 16, 64, 324",["1","16","4","324"],3,"Pattern: ×4.\n1×4 = 4, 4×4 = 16, 16×4 = 64, 64×4 = 256.\nSo 324 is wrong; it should be 256.\nHence, the correct answer is (D) 324.","दी गई संख्या श्रृंखला में एक गलत संख्या दी गई है। गलत संख्या ज्ञात कीजिए।\n1, 4, 16, 64, 324",[],"पैटर्न: ×4।\n1×4 = 4, 4×4 = 16, 16×4 = 64, 64×4 = 256।\nअतः 324 गलत है; यह 256 होना चाहिए।\nअतः सही उत्तर (D) 324 है।","CGL, 20 Sep 2025, Shift 2"],["Sum of A and B is 100 percent more than the sum of C and D. C is 20 percent more than D. If A is 200 percent more than B and D = 500, then what is the value of A?",["1200","1650","1700","1450"],1,"D = 500, C = 600 ⇒ C + D = 1100. A + B = 2 × 1100 = 2200. A = 3B ⇒ B = 550, A = 1650.","A और B का योग, C और D के योग से 100 प्रतिशत अधिक है। C, D से 20 प्रतिशत अधिक है। यदि A, B से 200 प्रतिशत अधिक है और D = 500 है, तो A का मान क्या है?",[],"","CHSL 2025"],["A number was mistakenly increased by 25% instead of decreased by 20%. By what percent is the final result more than the CORRECT value?",["56.25%","50.5%","45%","60.25%"],0,"Let the number = 100. Correct value = 100 decreased by 20% = 80. Wrong value = 100 increased by 25% = 125. Difference = 125 − 80 = 45. Percentage more than the correct value = 45/80 × 100 = 56.25%. Answer: A (56.25%).","एक संख्या को 20% घटाने के बजाय गलती से 25% बढ़ा दिया गया। अंतिम परिणाम सही मान से कितने प्रतिशत अधिक है?",[],"माना संख्या = 100। सही मान = 100 में 20% की कमी = 80। गलत मान = 100 में 25% की वृद्धि = 125। अंतर = 125 − 80 = 45। सही मान से प्रतिशत अधिक = 45/80 × 100 = 56.25%। उत्तर: A (56.25%)।","CGL 2025"],["A value is increased by 30% and then decreased by an unknown percentage to return to the original value. What is the percentage decrease required?",["23.08%","26.92%","30.26%","20.22%"],0,"100 → 130. To return to 100, decrease = 30/130 × 100 = 23.08%.","किसी मान में 30% की वृद्धि की जाती है और फिर अज्ञात प्रतिशत की कमी की जाती है ताकि वह मूल मान पर वापस आ जाए। आवश्यक प्रतिशत कमी कितनी है?",[],"","CGL 2025"],["A is 20 percent more than B. B is 30 percent more than C. C is 10 percent less than D. D is 30 percent less than E. By how much percentage is A more/less than E?",["1.72 percent less","1.72 percent more","1.86 percent less","1.86 percent more"],0,"A = 1.2 × 1.3 × 0.9 × 0.7 E = 0.9828E ⇒ A is 1.72% less than E.","A, B से 20 प्रतिशत अधिक है। B, C से 30 प्रतिशत अधिक है। C, D से 10 प्रतिशत कम है। D, E से 30 प्रतिशत कम है। A, E से कितने प्रतिशत अधिक/कम है?",["1.72 प्रतिशत कम","1.72 प्रतिशत अधिक","1.86 प्रतिशत कम","1.86 प्रतिशत अधिक"],"","CHSL 2025"],["If 15% of a is equal to 25% of b, then find the ratio a : b.",["3 : 5","5 : 3","4 : 5","5 : 4"],1,"0.15a = 0.25b, so a/b = 0.25/0.15 = 25/15, giving a : b = 5 : 3. Answer: B (5 : 3).","यदि a का 15%, b के 25% के बराबर है, तो अनुपात a : b ज्ञात कीजिए।",[],"0.15a = 0.25b, अतः a/b = 0.25/0.15 = 25/15, जिससे a : b = 5 : 3। उत्तर: B (5 : 3)।","CGL 2025"],["A shopkeeper increases the price of a product by 10%. If the original price was Rs. 500, what is the new price?",["Rs. 520","Rs. 530","Rs. 540","Rs. 550"],3,"500 × 1.10 = Rs. 550.","एक दुकानदार किसी उत्पाद की कीमत में 10% की वृद्धि करता है। यदि मूल कीमत Rs. 500 थी, तो नई कीमत क्या है?",[],"","CHSL 2025"],["The Khetri mines, famous for copper, are located in which state?",["Jharkhand","Rajasthan","Madhya Pradesh","Odisha"],1,"The Khetri copper belt, including the Khetri and Kolihan mines, is located in the Jhunjhunu district of Rajasthan and is among the oldest and deepest copper mines in India.","तांबे के लिए प्रसिद्ध खेतड़ी खदानें किस राज्य में स्थित हैं?",["झारखंड","राजस्थान","मध्य प्रदेश","ओडिशा"],"","Practice Set"],["Which of the following statements is INCORRECT with reference to the development of ports in India?",["The policies of major ports are decided by the Central Government whereas the policy of minor ports is decided by State Governments.","Major ports handle more than 75% of the country's total port traffic.","The Major ports are used to handle only international cargo.","Many ports of India went to Pakistan after partition."],2,"The Major ports are used to handle only international cargo is INCORRECT with reference to the development of ports in India.","भारत में बंदरगाहों के विकास के संदर्भ में निम्नलिखित में से कौन-सा कथन गलत है?",["प्रमुख बंदरगाहों की नीतियाँ केंद्र सरकार द्वारा तय की जाती हैं जबकि छोटे बंदरगाहों की नीति राज्य सरकारों द्वारा तय की जाती है।","प्रमुख बंदरगाह देश के कुल बंदरगाह यातायात के 75% से अधिक का संचालन करते हैं।","प्रमुख बंदरगाहों का उपयोग केवल अंतरराष्ट्रीय माल के संचालन के लिए किया जाता है।","विभाजन के बाद भारत के कई बंदरगाह पाकिस्तान में चले गए।"],"","SSC CGL Tier-1 05/10/2026 Shift 1"],["The “Kyaukpyu Port” project, aimed at strategic maritime connectivity, is being developed by which country in Myanmar?",["Japan","India","China","USA"],2,"The Kyaukpyu Port project in Myanmar is being developed by China. It is part of China's Belt and Road Initiative, giving Beijing strategic access to the Indian Ocean. The deep-sea port is located on Ramree Island in Rakhine state.","रणनीतिक समुद्री संपर्क के उद्देश्य से \"क्याउकफ्यू बंदरगाह\" परियोजना म्यांमार में किस देश द्वारा विकसित की जा रही है?",["जापान","भारत","चीन","संयुक्त राज्य अमेरिका"],"","Delhi Police Constable 03/01/26 Shift 3"],["The Petrapole-Benapole rail link connects which of the following country?",["India-Bhutan","India-Nepal","India-Bangladesh","India-Myanmar"],2,"The Petrapole-Benapole rail link connects India and Bangladesh. It is an important cross-border connection supporting travel, trade and bilateral cooperation.","पेट्रापोल-बेनापोल रेल लिंक निम्नलिखित में से किन देशों को जोड़ता है?",["भारत-भूटान","भारत-नेपाल","भारत-बांग्लादेश","भारत-म्यांमार"],"","SSC CHSL 15/11/25 Shift 3"],["Which four metro cities are connected by India’s Golden Quadrilateral highway network?",["Bengaluru, Chennai, Hyderabad, Kochi","Delhi, Mumbai, Chennai, Kolkata","Ahmedabad, Pune, Nagpur, Bhubaneswar","Lucknow, Patna, Guwahati, Jaipur"],1,"The Golden Quadrilateral connects the four metros Delhi (north), Mumbai (west), Chennai (south) and Kolkata (east) through about 5,846 km of 4/6-lane highways.","भारत का स्वर्णिम चतुर्भुज राजमार्ग नेटवर्क किन चार महानगरों को जोड़ता है?",["बेंगलुरु, चेन्नई, हैदराबाद, कोच्चि","दिल्ली, मुंबई, चेन्नई, कोलकाता","अहमदाबाद, पुणे, नागपुर, भुवनेश्वर","लखनऊ, पटना, गुवाहाटी, जयपुर"],"","SSC CPO 10/12/25 Shift 1"],["Which is the longest national highway of India, running from Srinagar to Kanyakumari?",["NH-27","NH-44","NH-48","NH-52"],1,"National Highway-44 (about 3,745 km), running from Srinagar (J&K) to Kanyakumari (Tamil Nadu), is the longest national highway in India, passing through 11 states/UTs.","श्रीनगर से कन्याकुमारी तक जाने वाला भारत का सबसे लंबा राष्ट्रीय राजमार्ग कौन-सा है?",[],"","Practice Set"],["Arrange the parts to form a correct sentence: (1) The countdown ended. (2) The rocket launched. (3) It soared into the sky. (4) Everyone watched in silence.",["3-1-4-2","3-2-1-4","1-2-3-4","3-1-2-4"],2,"Sequence: 1 (countdown ended) -> 2 (rocket launched) -> 3 (It soared; 'It' refers to the rocket) -> 4 (everyone watched in silence).\nAnswer: 1-2-3-4.","",[],"","Selection Post Ph-XIV (12th), 24 Jul 2025, Shift 2"],["Arrange the parts to form a correct sentence: (1) She wrote her thoughts daily. (2) She bought a diary. (3) She kept it under her pillow. (4) It was leather-bound.",["1-3-2-4","2-4-1-3","3-1-2-4","1-4-2-3"],1,"Opening: 2 (She bought a diary) -> 4 ('It was leather-bound' describes the diary) -> 1 (wrote thoughts daily) -> 3 (kept it under her pillow).\nAnswer: 2-4-1-3.","",[],"","Selection Post Ph-XIV (12th), 28 Jul 2025, Shift 2"],["Arrange the sentences correctly: (1) He packed his bag. (2) He boarded the train. (3) He reached the station. (4) He left for his trip.",["1-2-3-4","1-4-3-2","4-1-3-2","1-3-2-4"],3,"Official key is D (1-3-2-4), but the natural order is 1 (packed bag) -> 4 (left for his trip) -> 3 (reached the station) -> 2 (boarded the train).\nLeaving must precede reaching the station, so option B looks more logical.","",[],"","Selection Post Ph-XIV (10th), 24 Jul 2025, Shift 1"],["Arrange the parts to form a correct sentence: P: the students Q: organized a campaign R: on plastic pollution S: last week at school",["PQRS","QPSR","QRPS","PRSQ"],0,"Correct order: PQRS.\nIt forms: \"The students organized a campaign on plastic pollution last week at school.\"\nSubject comes first, then the verb and its object, with modifiers placed where they make sense.","",[],"","Selection Post Ph-XIV (12th), 24 Jul 2025, Shift 2"],["Rearrange the parts of the sentence in the correct order.\nThe update\nP. ensuring security\nQ. enhanced encryption\nR. and data autonomy\nS. across user devices",["SRPQ","QRPS","PSRQ","SPQR"],1,"Correct order: QRPS.\nIt forms: \"The update enhanced encryption and data autonomy, ensuring security across user devices.\"\nSubject comes first, then the verb and its object, with modifiers placed where they make sense.","",[],"","Steno, 06 Aug 2025, Shift 1"],["Arrange the sentence parts:\n(A) my mother\n(B) bought\n(C) a beautiful saree\n(D) yesterday",["ABCD","CBAD","ACBD","BACD"],0,"Correct order: ABCD.\nIt forms: \"My mother bought a beautiful saree yesterday.\"\nSubject comes first, then the verb and its object, with modifiers placed where they make sense.","",[],"","Steno, 08 Aug 2025, Shift 1"],["Jhijhia' dance is related to which of the following Indian state?",["Maharashtra","Bihar","Himachal Pradesh","Karnataka"],1,"Jhijhia is a folk dance associated with Bihar. It is traditionally performed by women, especially during festive occasions, and is connected with prayers and rituals seeking relief from drought and other hardships.","'झिझिया' नृत्य निम्नलिखित में से किस भारतीय राज्य से संबंधित है?",["महाराष्ट्र","बिहार","हिमाचल प्रदेश","कर्नाटक"],"","SSC CHSL 14/11/25 Shift 3"]];
 </script>
 <script>
 (function(){
@@ -1154,7 +1430,11 @@ var FOLDERS = [];
       allF:'All',
       okF:'Correct',
       badF:'Wrong',
-      skipF:'Skipped'
+      skipF:'Skipped',
+      navHome:'Home',
+      navPinned:'Pinned',
+      navProgress:'Progress',
+      navProfile:'Profile'
     },
     hi:{
       joinWa:'WhatsApp Channel ज्वाइन करें',
@@ -1233,7 +1513,11 @@ var FOLDERS = [];
       allF:'सभी',
       okF:'सही',
       badF:'गलत',
-      skipF:'छोड़े गए'
+      skipF:'छोड़े गए',
+      navHome:'होम',
+      navPinned:'पिन्ड',
+      navProgress:'प्रोग्रेस',
+      navProfile:'प्रोफ़ाइल'
     }
   };
 
@@ -1248,7 +1532,7 @@ var FOLDERS = [];
     if(ix>=0){PINS.splice(ix,1);toast(uiLang()==='hi'?'Unpin ho gaya':'Folder unpinned');}
     else{PINS.unshift(fid);toast(uiLang()==='hi'?'📌 Sabse upar pin ho gaya!':'📌 Pinned to top!');}
     store('sts-pins',JSON.stringify(PINS));
-    renderHome();
+    renderHomeTabView();
   }
   function getDefaultTopId(){
     var cfg=(window.STS_ADMIN&&window.STS_ADMIN.getConfig)?window.STS_ADMIN.getConfig():null;
@@ -1295,6 +1579,158 @@ var FOLDERS = [];
     var prev=PROG[key];
     if(!prev||score>=prev.s){PROG[key]={s:Math.round(score*100)/100,m:maxScore};store('sts-prog',JSON.stringify(PROG));}
   }
+
+  /* ---------- User Profile, Streak, History, Saved Qs & Wrong Qs ---------- */
+  var USER_PROF={name:'Student',exam:'SSC & Railway Aspirant',goal:50};
+  try{var up=JSON.parse(store('sts-user-prof-v1')||'null');if(up)Object.assign(USER_PROF,up);}catch(e){}
+  function saveUserProf(){store('sts-user-prof-v1',JSON.stringify(USER_PROF));}
+
+  var STREAK={count:0,last:'',today:'',todayQ:0,totQ:0,totOk:0,totAtt:0};
+  try{var sk=JSON.parse(store('sts-streak-v1')||'null');if(sk)Object.assign(STREAK,sk);}catch(e){}
+  function todayKey(){
+    var d=new Date();
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  }
+  function yesterdayKey(){
+    var d=new Date(Date.now()-86400000);
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  }
+  function getLiveStreak(){
+    var td=todayKey(), yd=yesterdayKey();
+    if(STREAK.last===td || STREAK.last===yd)return STREAK.count||0;
+    return 0;
+  }
+  function getTodayQs(){return STREAK.today===todayKey()?(STREAK.todayQ||0):0;}
+  function recordStudyActivity(qsAdded, okAdded, attAdded){
+    var td=todayKey(), yd=yesterdayKey();
+    if(STREAK.today!==td){STREAK.today=td;STREAK.todayQ=0;}
+    STREAK.todayQ+=(qsAdded||0);
+    STREAK.totQ=(STREAK.totQ||0)+(qsAdded||0);
+    STREAK.totOk=(STREAK.totOk||0)+(okAdded||0);
+    STREAK.totAtt=(STREAK.totAtt||0)+(attAdded||0);
+    if(STREAK.last!==td){
+      if(STREAK.last===yd)STREAK.count=(STREAK.count||0)+1;
+      else STREAK.count=1;
+      STREAK.last=td;
+    }
+    store('sts-streak-v1',JSON.stringify(STREAK));
+    syncStreakUI();
+  }
+  function syncStreakUI(){
+    var el=$('topStreakNum');
+    if(el)el.textContent=String(getLiveStreak());
+  }
+
+  var HIST=[];
+  try{HIST=JSON.parse(store('sts-history-v1')||'[]');if(!Array.isArray(HIST))HIST=[];}catch(e){HIST=[];}
+  function addHistory(entry){
+    HIST.unshift(entry);
+    if(HIST.length>60)HIST.length=60;
+    store('sts-history-v1',JSON.stringify(HIST));
+  }
+
+  var LAST_SET=null;
+  try{LAST_SET=JSON.parse(store('sts-last-set-v1')||'null');}catch(e){LAST_SET=null;}
+  function saveLastSet(fi,subIdx,ti,si,lbl){
+    LAST_SET={fi:fi,subIdx:subIdx,ti:ti,si:si,lbl:lbl,ts:Date.now()};
+    store('sts-last-set-v1',JSON.stringify(LAST_SET));
+  }
+
+  var SAVED_QS=[];
+  try{SAVED_QS=JSON.parse(store('sts-saved-qs-v1')||'[]');if(!Array.isArray(SAVED_QS))SAVED_QS=[];}catch(e){SAVED_QS=[];}
+  function qFinger(q){return String((q&&q[0])||(q&&q[4])||'').slice(0,80)+'|'+String((q&&q[1]&&q[1][0])||'').slice(0,25);}
+  function isSavedQ(q){var k=qFinger(q);return SAVED_QS.some(function(x){return x.k===k;});}
+  function toggleSaveQ(q,fmt,ib,srcLbl){
+    var k=qFinger(q);
+    var ix=-1;
+    for(var i=0;i<SAVED_QS.length;i++){if(SAVED_QS[i].k===k){ix=i;break;}}
+    if(ix>=0){
+      SAVED_QS.splice(ix,1);
+      toast(uiLang()==='hi'?'Saved से हटाया गया':'Removed from Saved Qs');
+    }else{
+      SAVED_QS.unshift({k:k,q:q,fmt:fmt||'plain',ib:ib||null,src:srcLbl||'',ts:Date.now()});
+      if(SAVED_QS.length>200)SAVED_QS.length=200;
+      toast(uiLang()==='hi'?'★ Saved Qs में सेव हो गया!':'★ Saved to Bookmarked Qs!');
+    }
+    store('sts-saved-qs-v1',JSON.stringify(SAVED_QS));
+  }
+
+  var WRONG_QS=[];
+  try{WRONG_QS=JSON.parse(store('sts-wrong-qs-v1')||'[]');if(!Array.isArray(WRONG_QS))WRONG_QS=[];}catch(e){WRONG_QS=[];}
+  function pushWrongQs(list,fmt,ib,srcLbl){
+    if(!list||!list.length)return;
+    var map={};
+    WRONG_QS.forEach(function(x){map[x.k]=true;});
+    list.forEach(function(q){
+      var k=qFinger(q);
+      if(!map[k]){
+        map[k]=true;
+        WRONG_QS.unshift({k:k,q:q,fmt:fmt||'plain',ib:ib||null,src:srcLbl||'',ts:Date.now()});
+      }
+    });
+    if(WRONG_QS.length>200)WRONG_QS.length=200;
+    store('sts-wrong-qs-v1',JSON.stringify(WRONG_QS));
+  }
+  function removeFixedWrongQs(okList){
+    if(!okList||!okList.length||!WRONG_QS.length)return;
+    var okMap={};
+    okList.forEach(function(q){okMap[qFinger(q)]=true;});
+    WRONG_QS=WRONG_QS.filter(function(x){return !okMap[x.k];});
+    store('sts-wrong-qs-v1',JSON.stringify(WRONG_QS));
+  }
+
+  /* ---------- PWA 1-Tap Install Prompt Handler ---------- */
+  var DEFERRED_INSTALL=null;
+  function isStandalonePwa(){
+    try{return window.matchMedia('(display-mode: standalone)').matches || !!window.navigator.standalone;}catch(e){return false;}
+  }
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();
+    DEFERRED_INSTALL=e;
+    syncInstallBtns();
+  });
+  window.addEventListener('appinstalled',function(){
+    DEFERRED_INSTALL=null;
+    syncInstallBtns();
+    toast('📲 Shinchan Test Series App installed!');
+  });
+  function syncInstallBtns(){
+    var done=isStandalonePwa();
+    var qb=$('qpInstallBtn'), qt=$('qpInstallTxt');
+    if(qb)qb.classList.toggle('installed',done);
+    if(qt)qt.textContent=done?'App Ready':'Install App';
+    var nb=$('instNativeBtn');
+    if(nb)nb.hidden=!DEFERRED_INSTALL;
+  }
+  function triggerInstallApp(){
+    if(isStandalonePwa()){toast('✅ App is already installed on your phone!');return;}
+    if(DEFERRED_INSTALL){
+      var dp=DEFERRED_INSTALL;
+      DEFERRED_INSTALL=null;
+      dp.prompt();
+      if(dp.userChoice){
+        dp.userChoice.then(function(r){
+          if(r&&r.outcome==='accepted')toast('📲 Installing Shinchan App…');
+          syncInstallBtns();
+        }).catch(function(){});
+      }
+      return;
+    }
+    syncInstallBtns();
+    $('installModal').classList.add('on');
+  }
+
+  function shareSite(){
+    var url=location.origin+location.pathname;
+    var txt='SHINCHAN TEST SERIES — 15 Folders, 5,598 Sets & 1,36,135+ Free SSC/Railway PYQs: '+url;
+    if(navigator.share){
+      navigator.share({title:'SHINCHAN TEST SERIES',text:txt,url:url}).catch(function(){});
+    }else if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('🔗 Link copied to share!');}).catch(function(){toast(url);});
+    }else{
+      toast(url);
+    }
+  }
   function setKey(fi,ti,si){return FOLDERS[fi].id+':'+ti+':'+si;}
 
   /* ---------- precompute counts ---------- */
@@ -1330,6 +1766,9 @@ var FOLDERS = [];
   var ST={
     lang:(savedLang==='en'||savedLang==='hi'||savedLang==='both')?savedLang:'en',
     fz:(savedFz>=13&&savedFz<=24)?savedFz:17,
+    homeTab:'home',
+    virtualMode:null,
+    virtualMeta:null,
     cat:'All',
     fi:0,
     subIdx:-1,
@@ -1390,8 +1829,7 @@ var FOLDERS = [];
   $('heroLogo').appendChild(mkLogo('md'));
   $('modeLogo').appendChild(mkLogo('xl'));
   $('resLogo').appendChild(mkLogo('xl'));
-  $('homeBrand').href=BRAND.wa;
-  $('homeBrand').innerHTML='<img class="logo sm" src="'+BRAND.logo+'" alt=""><div class="brand-txt"><span class="brand-title">'+esc(BRAND.name)+'</span></div>';
+  $('homeBrand').innerHTML='<img class="logo sm" id="homeBrandLogo" src="'+BRAND.logo+'" alt=""><div class="brand-txt"><span class="brand-title">'+esc(BRAND.name)+'</span></div>';
   $('waPopupBtn').href=BRAND.wa;
   $('homeWaBtn').href=BRAND.wa;
   ['popupPowered','homePowered','topicsPowered','setsPowered','modePowered','resPowered'].forEach(setPowered);
@@ -1408,6 +1846,7 @@ var FOLDERS = [];
       var nm={light:'☀️ Warm Light',dark:'🌙 Dark Mode',white:'⬜ Pure White'}[t];
       toast('Theme: '+nm);
     }
+    if(ST && ST.homeTab==='profile')renderProfileTab();
   }
   Array.prototype.forEach.call(document.querySelectorAll('.themebtn'),function(b){
     b.addEventListener('click',function(){
@@ -1465,6 +1904,7 @@ var FOLDERS = [];
     }
   }
   function goBackToSets(){
+    if(ST.virtualMode){ST.virtualMode=null;goHomeNav();return;}
     closeDrawerRaw(); closeSubmitRaw(); closeExitRaw(); clearInterval(ST.timer);
     var k=-1;
     for(var i=NAV_STACK.length-1;i>=0;i--){
@@ -1529,8 +1969,10 @@ var FOLDERS = [];
       updateStartBtn();
     }
     if($('quiz').classList.contains('on')){
-      var f2=FOLDERS[ST.fi], t2=f2.topics[ST.ti], s2=curSetObj();
-      $('quizTopBrand').innerHTML='<img class="logo sm" src="'+BRAND.logo+'" alt=""><div class="brand-txt"><span class="brand-title">'+esc(BRAND.name)+'</span><span class="brand-sub">'+esc(setLabel(f2,t2,s2))+(ST.isRedo?' (Retry)':'')+'</span></div>';
+      if(!ST.virtualMode){
+        var f2=FOLDERS[ST.fi], t2=f2.topics[ST.ti], s2=curSetObj();
+        $('quizTopBrand').innerHTML='<img class="logo sm" src="'+BRAND.logo+'" alt=""><div class="brand-txt"><span class="brand-title">'+esc(BRAND.name)+'</span><span class="brand-sub">'+esc(setLabel(f2,t2,s2))+(ST.isRedo?' (Retry)':'')+'</span></div>';
+      }
       renderQuestion();
     }
   }
@@ -1549,29 +1991,162 @@ var FOLDERS = [];
   }
   bindLangSegs(document);
 
-  /* ---------- HOME SCREEN ---------- */
+  /* ---------- HOME, PINNED, PROGRESS & PROFILE TABS ---------- */
+  var FOLDER_ICONS={
+    'all-ssc-exams-subject-chapterwise-pyqs':'🏆',
+    'thundertest-ssc-cgl':'⚡',
+    'rrb-ntpc-grad-ug-2025-26-chapterwise':'🚆',
+    'pinnacle-railway-gk-gs':'🛡️',
+    'black-book-vocab':'📘',
+    'fatman-gs-book-practice':'🌍',
+    'ssc-english-chapterwise-pyq':'📖',
+    'aman-sir-error-pro-grammar':'✍️',
+    'ssc-cgl-15-years-vocab':'🔤',
+    'ssc-tier-2-english-pyq':'🎯',
+    'ssc-cgl-tier-1-sectional':'📊',
+    'static-gk-chapter-wise':'🎭',
+    'samudra-manthan-vocab':'🌊',
+    'sanjeev-thakur-idioms-phrases':'💭',
+    'ssc-english-vocabulary-exam-wise-question-bank':'📚'
+  };
+  var CAT_SVGS={
+    'All':'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+    'SSC PYQ':'<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>',
+    'Vocab':'<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    'GK / GS':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+    'English':'<svg viewBox="0 0 24 24"><path d="M4 20h16M7 16l5-12 5 12M9.2 11h5.6"/></svg>',
+    'Full Mocks':'<svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+    'Sectional':'<svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg>',
+    'RRB NTPC':'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 17l-2 4M16 17l2 4"/></svg>'
+  };
+
+  function getTodayQotd(){
+    var d=new Date();
+    var ix=((d.getFullYear()*372)+(d.getMonth()*31)+d.getDate()) % QOTD_BANK.length;
+    return {ix:ix, q:QOTD_BANK[ix], key:todayKey()};
+  }
+  function isQotdDoneToday(){return store('sts-qotd-done')===todayKey();}
+
+  function openQotdModal(){
+    var item=getTodayQotd(), q=item.q;
+    var doneAns=parseInt(store('sts-qotd-ans-'+item.key)||'-1',10);
+    $('qotdTag').textContent='🔥 Question of the Day · '+(q[7]||'SSC PYQ');
+    function paintQotd(){
+      var reveal=(doneAns>=0);
+      var qTxt='';
+      if(ST.lang==='hi' && q[4])qTxt=fmtRich(q[4]);
+      else if(ST.lang==='both' && q[4])qTxt=fmtRich(q[0])+'<div class="bi-hi">'+fmtRich(q[4])+'</div>';
+      else qTxt=fmtRich(q[0]);
+      var oEn=q[1]||[], oHi=(q[5]&&q[5].length)?q[5]:null;
+      var k=q[2];
+      var optsH=oEn.map(function(o,n){
+        var cls='opt', tag='';
+        if(reveal){
+          cls+=' lock';
+          if(n===k && n===doneAns){cls+=' ok';tag='<span class="tag">'+tr('bothAns')+'</span>';}
+          else if(n===k){cls+=' ok';tag='<span class="tag">'+tr('correct')+'</span>';}
+          else if(n===doneAns){cls+=' bad';tag='<span class="tag">'+tr('yourAns')+'</span>';}
+        }
+        var oc=(ST.lang==='hi'&&oHi&&oHi[n])?fmtRich(oHi[n]):((ST.lang==='both'&&oHi&&oHi[n]&&oHi[n]!==o)?(fmtRich(o)+'<span class="bi-hi-opt">'+fmtRich(oHi[n])+'</span>'):fmtRich(o));
+        return '<button type="button" class="'+cls+'" data-qn="'+n+'"'+(reveal?' disabled':'')+'><span class="ltr">'+LET.charAt(n)+'</span><span class="otx">'+oc+'</span>'+tag+'</button>';
+      }).join('');
+      var solH='';
+      if(reveal){
+        var exp=(ST.lang==='hi'&&q[6])?fmtRich(q[6]):((ST.lang==='both'&&q[6]&&q[6]!==q[3])?(fmtRich(q[3])+'<div class="bi-hi">'+fmtRich(q[6])+'</div>'):fmtRich(q[3]||q[6]||''));
+        solH='<div class="sol"><h4>'+tr('solution')+'</h4><div class="ans">'+tr('correctAns')+' <code>'+LET.charAt(k)+') '+fmtRich((ST.lang==='hi'&&oHi&&oHi[k])?oHi[k]:oEn[k])+'</code></div>'+(exp?'<div class="body plain">'+exp+'</div>':'')+'</div>';
+      }
+      $('qotdBody').innerHTML='<div class="qtext plain" style="margin-top:4px">'+qTxt+'</div><div class="opts">'+optsH+'</div>'+solH;
+      if(!reveal){
+        Array.prototype.forEach.call($('qotdBody').querySelectorAll('[data-qn]'),function(b){
+          b.onclick=function(){
+            doneAns=parseInt(b.getAttribute('data-qn'),10);
+            store('sts-qotd-done',item.key);
+            store('sts-qotd-ans-'+item.key,String(doneAns));
+            var isOk=(doneAns===k);
+            recordStudyActivity(1, isOk?1:0, 1);
+            toast(isOk?'✅ Sahi jawab! Streak updated 🔥':'❌ Galat — solution dekhein!');
+            paintQotd();
+            renderHome();
+          };
+        });
+      }
+    }
+    paintQotd();
+    $('qotdModal').classList.add('on');
+  }
+
+  function setHomeTab(tab){
+    ST.homeTab=tab;
+    ['home','pinned','progress','profile'].forEach(function(k){
+      var v=$('tab'+k.charAt(0).toUpperCase()+k.slice(1)+'View');
+      if(v)v.hidden=(k!==tab);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#bottomNav [data-htab]'),function(b){
+      b.classList.toggle('on',b.getAttribute('data-htab')===tab);
+    });
+    renderHomeTabView();
+    window.scrollTo(0,0);
+  }
+  function renderHomeTabView(){
+    syncStreakUI();
+    syncInstallBtns();
+    var pb=$('pinBadge');
+    if(pb){pb.hidden=!PINS.length;pb.textContent=String(PINS.length);}
+    if(ST.homeTab==='pinned')renderPinnedTab();
+    else if(ST.homeTab==='progress')renderProgressTab();
+    else if(ST.homeTab==='profile')renderProfileTab();
+    else renderHome();
+  }
+
+  function launchVirtualPractice(kind){
+    var src=(kind==='wrong')?WRONG_QS:SAVED_QS;
+    if(!src||!src.length){
+      toast(kind==='wrong'?'No wrong questions to retry yet!':'No bookmarked questions yet — tap ☆ during any quiz!');
+      return;
+    }
+    var qList=[], metaList=[];
+    src.forEach(function(x){
+      qList.push(x.q);
+      metaList.push({fmt:x.fmt||'plain',ib:x.ib||null,src:x.src||''});
+      if(x.ib)loadImgPack(x.ib).catch(function(){});
+    });
+    ST.virtualMode=kind;
+    ST.virtualMeta=metaList;
+    ST.mode='quiz'; ST.curQ=qList; ST.cur=0; ST.done=false; ST.rev=false; ST.isRedo=true;
+    ST.ans=[]; ST.seen=[]; ST.mark=[]; ST.qSec=[];
+    for(var i=0;i<qList.length;i++){ST.ans.push(-1);ST.seen.push(false);ST.mark.push(false);ST.qSec.push(0);}
+    ST.limit=0; ST.t0=Date.now(); ST.elapsed=0; ST._lastTick=Date.now();
+    var ttl=kind==='wrong'?'Wrong Questions Retry':'Saved / Bookmarked Qs';
+    $('quizTopBrand').innerHTML='<img class="logo sm" src="'+BRAND.logo+'" alt=""><div class="brand-txt"><span class="brand-title">'+esc(BRAND.name)+'</span><span class="brand-sub">'+esc(ttl)+' ('+qList.length+' Qs)</span></div>';
+    $('revFilters').hidden=true;
+    clearInterval(ST.timer);
+    ST.timer=setInterval(tick,500);
+    tick();
+    show('quiz');
+    navPush({view:'quiz',fi:0,subIdx:-1,ti:0,si:0,virtualMode:kind});
+    renderQuestion();
+  }
+
   function renderHome(){
+    syncStreakUI();
+    syncInstallBtns();
     if(!FOLDERS_READY){
-      $('homeStats').innerHTML=
-        '<div class="stat-mini"><b>15</b><span>'+tr('foldersStat')+'</span></div>'+
-        '<div class="stat-mini"><b>5,598</b><span>'+tr('sets')+'</span></div>'+
-        '<div class="stat-mini"><b>1,36,135</b><span>'+tr('questions')+'</span></div>';
+      $('heroSub').textContent='15 Folders · 5,598 Sets · 1,36,135 Free PYQs';
       $('homeContent').innerHTML='<div class="empty-box" id="homeLoadingBox">⚡ Loading test folders…</div>';
       return;
     }
     var totalS=0,totalQ=0;
     FOLDERS.forEach(function(f){totalS+=f._sets;totalQ+=f._q;});
-    $('homeStats').innerHTML=
-      '<div class="stat-mini"><b>'+FOLDERS.length+'</b><span>'+tr('foldersStat')+'</span></div>'+
-      '<div class="stat-mini"><b>'+totalS.toLocaleString('en-IN')+'</b><span>'+tr('sets')+'</span></div>'+
-      '<div class="stat-mini"><b>'+totalQ.toLocaleString('en-IN')+'</b><span>'+tr('questions')+'</span></div>';
+    $('heroHeading').innerHTML=(uiLang()==='hi')?'अपनी <em>टेस्ट सीरीज़</em> चुनें':'Choose your <em>test series</em>';
+    $('heroSub').textContent=FOLDERS.length+' '+tr('foldersStat')+' · '+totalS.toLocaleString('en-IN')+' '+tr('sets')+' · '+totalQ.toLocaleString('en-IN')+' Free PYQs';
 
     var cats=['All'];
     FOLDERS.forEach(function(f){if(f.category && cats.indexOf(f.category)<0)cats.push(f.category);});
     $('catRow').innerHTML=cats.map(function(c){
-      return '<button type="button" class="cat-pill'+(ST.cat===c?' on':'')+'" data-cat="'+esc(c)+'">'+(c==='All'?tr('all'):esc(c))+'</button>';
+      var ic=CAT_SVGS[c]||CAT_SVGS['All'];
+      return '<button type="button" class="cat-tab'+(ST.cat===c?' on':'')+'" data-cat="'+esc(c)+'">'+ic+'<span>'+(c==='All'?tr('all'):esc(c))+'</span></button>';
     }).join('');
-    Array.prototype.forEach.call($('catRow').querySelectorAll('.cat-pill'),function(b){
+    Array.prototype.forEach.call($('catRow').querySelectorAll('.cat-tab'),function(b){
       b.addEventListener('click',function(){ST.cat=b.getAttribute('data-cat');renderHome();});
     });
 
@@ -1589,33 +2164,27 @@ var FOLDERS = [];
     }));
 
     if(fList.length){
-      html+='<div class="sec-label"><span>'+tr('folders')+'</span><span>'+fList.length+'</span></div>';
+      html+='<div class="sec-label"><span>'+tr('folders')+'</span><span>'+fList.length+'</span></div><div class="fgrid2">';
       fList.forEach(function(f){
         var fi=FOLDERS.indexOf(f);
         var pinned=isPinned(f.id);
-        var chips='';
-        if(f.sections && f.sections.length){
-          chips+='<span class="chip">📚 '+f.sections.length+' '+tr('subjects')+'</span>';
-          chips+='<span class="chip">📂 '+f.topics.length+' '+tr('chapters')+'</span>';
-        }else if(!f.directSets){
-          chips+='<span class="chip">📂 '+f.topics.length+' '+tr('topics')+'</span>';
-        }
-        chips+='<span class="chip">📝 '+f._sets.toLocaleString('en-IN')+' '+tr('sets')+'</span>';
-        chips+='<span class="chip">🎯 '+f._q.toLocaleString('en-IN')+' '+tr('qs')+'</span>';
-        chips+='<span class="chip">+'+f.pos+' / −'+f.neg+'</span>';
-        var newBadge=f.isNew?'<span class="badge-ok" style="background:var(--acc-fill);color:var(--acc-on)">✨ NEW</span>':'';
-        var biBadge=f.bilingual?'<span class="badge-ok">🌐 '+tr('bilingual')+'</span>':'';
-        var pinBtn='<button type="button" class="pin-btn'+(pinned?' on':'')+'" data-pin="'+esc(f.id)+'" title="'+(pinned?'Unpin folder':'Pin folder to top')+'">'+(pinned?'📌 Pinned':'📌 Pin')+'</button>';
-        html+='<div class="folder-card'+(pinned?' pinned':'')+'" role="button" tabindex="0" data-fi="'+fi+'">'+
-          '<div class="fc-top"><div class="fc-badges-l">'+newBadge+'<span class="badge-acc">📁 '+esc(f.badge||f.category||'MOCK SERIES')+'</span>'+biBadge+'</div><div class="fc-right">'+pinBtn+'<span class="badge-soft">'+(f.setSize||25)+' '+tr('qs')+' / Set</span></div></div>'+
-          '<div class="fc-title">'+esc(f.name)+'</div>'+
-          '<div class="fc-sub">'+esc(f.subtitle||'')+'</div>'+
-          '<div class="fc-foot"><div class="meta-inline">'+chips+'</div><span class="cta-mini">'+tr('openFolder')+'</span></div>'+
+        var icHtml=(f.id==='all-ssc-exams-subject-chapterwise-pyqs')
+          ?('<img src="'+BRAND.logo+'" alt="">')
+          :(FOLDER_ICONS[f.id]||'📁');
+        var newTag=f.isNew?'<span class="fcard2-new">NEW</span>':'';
+        html+='<div class="fcard2'+(pinned?' pinned':'')+'" role="button" tabindex="0" data-fi="'+fi+'">'+
+          '<button type="button" class="fcard2-pin'+(pinned?' on':'')+'" data-pin="'+esc(f.id)+'" title="'+(pinned?'Unpin':'Pin to top')+'">📌</button>'+
+          '<div class="fcard2-ic">'+icHtml+'</div>'+
+          '<div class="fcard2-body">'+
+            '<div class="fcard2-title">'+esc(f.name)+'</div>'+
+            '<div class="fcard2-meta"><span>'+f._sets.toLocaleString('en-IN')+' sets</span>'+newTag+'</div>'+
+          '</div>'+
+          '<span class="fcard2-arr">›</span>'+
         '</div>';
       });
+      html+='</div>';
     }
 
-    /* Direct subject, topic/chapter & set search matches from Home (capped at 40) */
     if(q){
       var matches=[];
       FOLDERS.forEach(function(f,fi){
@@ -1675,13 +2244,30 @@ var FOLDERS = [];
     if(!html)html='<div class="empty-box">No matching folders, subjects, topics or sets found.</div>';
     $('homeContent').innerHTML=html;
 
-    Array.prototype.forEach.call($('homeContent').querySelectorAll('[data-pin]'),function(pb){
+    var qDone=isQotdDoneToday();
+    var qSlot=$('qotdHomeSlot');
+    if(qSlot){
+      qSlot.innerHTML='<button type="button" class="qotd-card" id="qotdLaunchBtn">'+
+        '<div class="qotd-ic">'+(qDone?'✅':'💡')+'</div>'+
+        '<div class="qotd-txt"><b>'+(uiLang()==='hi'?'आज का प्रश्न (Question of the Day)':'Question of the day')+'</b>'+
+        '<span>'+(qDone?(uiLang()==='hi'?'आज का सवाल पूरा हुआ — उत्तर देखने के लिए टैप करें':'Solved today — tap to view solution'):(uiLang()==='hi'?'रोज़ 1 नया SSC PYQ सवाल, तुरंत हल करें':'One quick SSC PYQ, new every day'))+'</span></div>'+
+        '<span class="qotd-go'+(qDone?' done':'')+'">'+(qDone?'Done ✓':'Play →')+'</span>'+
+      '</button>';
+      $('qotdLaunchBtn').onclick=openQotdModal;
+    }
+
+    bindHomeCardEvents($('homeContent'));
+  }
+
+  function bindHomeCardEvents(root){
+    Array.prototype.forEach.call(root.querySelectorAll('[data-pin]'),function(pb){
       pb.addEventListener('click',function(e){
         e.stopPropagation();
         togglePin(pb.getAttribute('data-pin'));
+        renderHomeTabView();
       });
     });
-    Array.prototype.forEach.call($('homeContent').querySelectorAll('[data-fi]'),function(b){
+    Array.prototype.forEach.call(root.querySelectorAll('[data-fi]'),function(b){
       b.addEventListener('click',function(e){
         if(e.target&&e.target.closest&&e.target.closest('[data-pin]'))return;
         openFolder(parseInt(b.getAttribute('data-fi'),10));
@@ -1694,7 +2280,7 @@ var FOLDERS = [];
         }
       });
     });
-    Array.prototype.forEach.call($('homeContent').querySelectorAll('[data-hfi]'),function(b){
+    Array.prototype.forEach.call(root.querySelectorAll('[data-hfi]'),function(b){
       b.addEventListener('click',function(){
         ST.fi=parseInt(b.getAttribute('data-hfi'),10);
         ST.subIdx=parseInt(b.getAttribute('data-hsbi'),10);
@@ -1705,7 +2291,7 @@ var FOLDERS = [];
         navPush({view:'topics',fi:ST.fi,subIdx:ST.subIdx,topicGrp:'All'});
       });
     });
-    Array.prototype.forEach.call($('homeContent').querySelectorAll('[data-mfi]'),function(b){
+    Array.prototype.forEach.call(root.querySelectorAll('[data-mfi]'),function(b){
       b.addEventListener('click',function(){
         ST.fi=parseInt(b.getAttribute('data-mfi'),10);
         var f=FOLDERS[ST.fi];
@@ -1717,7 +2303,7 @@ var FOLDERS = [];
         openTopic(ti);
       });
     });
-    Array.prototype.forEach.call($('homeContent').querySelectorAll('[data-sfi]'),function(b){
+    Array.prototype.forEach.call(root.querySelectorAll('[data-sfi]'),function(b){
       b.addEventListener('click',function(){
         ST.fi=parseInt(b.getAttribute('data-sfi'),10);
         ST.subIdx=-1;
@@ -1726,7 +2312,277 @@ var FOLDERS = [];
       });
     });
   }
+
+  function renderPinnedTab(){
+    var host=$('tabPinnedView');if(!host)return;
+    var pinnedFolders=FOLDERS.filter(function(f){return isPinned(f.id);});
+    var html='<div class="home-head"><h1>Pinned <em>&amp; Saved</em></h1><p>Apne favourite folders aur bookmarked questions yahan se turant kholein</p></div>';
+    html+='<div class="qgrid2">'+
+      '<button type="button" class="qtile" id="pinGoSaved"><div class="qtile-h"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>Saved Qs</span></div><div class="qtile-sub">'+SAVED_QS.length+' bookmarked</div></button>'+
+      '<button type="button" class="qtile" id="pinGoWrong"><div class="qtile-h"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Wrong Qs</span></div><div class="qtile-sub">'+WRONG_QS.length+' to retry</div></button>'+
+    '</div>';
+
+    html+='<div class="sec-label"><span>PINNED FOLDERS</span><span>'+pinnedFolders.length+'</span></div>';
+    if(pinnedFolders.length){
+      pinnedFolders.forEach(function(f){
+        var fi=FOLDERS.indexOf(f);
+        html+='<div class="folder-card pinned" role="button" tabindex="0" data-fi="'+fi+'">'+
+          '<div class="fc-top"><div class="fc-badges-l"><span class="badge-acc">📁 '+esc(f.badge||f.category)+'</span></div>'+
+          '<div class="fc-right"><button type="button" class="pin-btn on" data-pin="'+esc(f.id)+'">📌 Pinned</button></div></div>'+
+          '<div class="fc-title">'+esc(f.name)+'</div>'+
+          '<div class="fc-foot"><div class="meta-inline"><span class="chip">📝 '+f._sets.toLocaleString('en-IN')+' sets</span><span class="chip">🎯 '+f._q.toLocaleString('en-IN')+' Qs</span></div><span class="cta-mini">Open →</span></div>'+
+        '</div>';
+      });
+    }else{
+      html+='<div class="empty-box" style="margin-bottom:14px">Abhi koi folder pin nahi hai. Neeche kisi bhi folder ke <b>📌</b> par tap karke pin karein!</div>';
+    }
+
+    var others=FOLDERS.filter(function(f){return !isPinned(f.id);});
+    if(others.length){
+      html+='<div class="sec-label"><span>QUICK PIN MORE FOLDERS</span><span>'+others.length+'</span></div><div class="set-card-box">';
+      others.forEach(function(f){
+        var fi=FOLDERS.indexOf(f);
+        html+='<div class="set-row"><div class="set-row-l" style="cursor:pointer" data-fi="'+fi+'"><span style="font-size:18px">'+(FOLDER_ICONS[f.id]||'📁')+'</span><div><div class="set-row-t">'+esc(f.name)+'</div><div class="set-row-s">'+f._sets.toLocaleString('en-IN')+' sets · '+f._q.toLocaleString('en-IN')+' Qs</div></div></div><button type="button" class="pin-btn" data-pin="'+esc(f.id)+'">📌 Pin</button></div>';
+      });
+      html+='</div>';
+    }
+    host.innerHTML=html;
+    $('pinGoSaved').onclick=function(){launchVirtualPractice('saved');};
+    $('pinGoWrong').onclick=function(){launchVirtualPractice('wrong');};
+    bindHomeCardEvents(host);
+  }
+
+  function renderProgressTab(){
+    var host=$('tabProgressView');if(!host)return;
+    var setsDone=Object.keys(PROG).length;
+    var acc=STREAK.totAtt?Math.round((STREAK.totOk||0)*100/STREAK.totAtt):0;
+    var streakN=getLiveStreak();
+    var todayN=getTodayQs();
+    var goal=USER_PROF.goal||50;
+    var pct=Math.min(100,Math.round(todayN*100/goal));
+
+    var html='<div class="prof-hero">'+
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">'+
+        '<span class="badge-acc" style="background:rgba(255,255,255,.16);color:#fff">🔥 '+streakN+' Day Streak</span>'+
+        '<span style="font-size:12px;color:var(--hero-mut);font-weight:600">'+esc(USER_PROF.name||'Student')+'</span>'+
+      '</div>'+
+      '<div style="font-family:var(--serif);font-size:24px;font-weight:500;margin-bottom:14px">Keep the <em style="color:#ffd270">momentum</em> going!</div>'+
+      '<div class="prof-stats" style="grid-template-columns:repeat(3,1fr)">'+
+        '<div><b>'+setsDone+'</b><span>Sets Done</span></div>'+
+        '<div><b>'+acc+'%</b><span>Accuracy</span></div>'+
+        '<div><b>'+(STREAK.totQ||0).toLocaleString('en-IN')+'</b><span>Qs Solved</span></div>'+
+      '</div>'+
+      '<div class="goal-bar-wrap">'+
+        '<div class="goal-bar-lbl"><span>Today: '+todayN+' / '+goal+' Questions</span><span>'+pct+'%</span></div>'+
+        '<div class="goal-track"><div class="goal-fill" style="width:'+pct+'%"></div></div>'+
+      '</div>'+
+    '</div>';
+
+    var resSub=(LAST_SET&&LAST_SET.lbl)?LAST_SET.lbl:'Start your first set';
+    html+='<div class="sec-label"><span>⚡ QUICK ACTIONS</span></div>'+
+      '<div class="qgrid2">'+
+        '<button type="button" class="qtile" id="prResumeBtn"><div class="qtile-h"><svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Resume Last</span></div><div class="qtile-sub">'+esc(resSub.slice(0,38))+'</div></button>'+
+        '<button type="button" class="qtile" id="prWrongBtn"><div class="qtile-h"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Wrong Qs</span></div><div class="qtile-sub">'+WRONG_QS.length+' Qs to retry</div></button>'+
+        '<button type="button" class="qtile" id="prSavedBtn"><div class="qtile-h"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>Saved Qs</span></div><div class="qtile-sub">'+SAVED_QS.length+' bookmarked</div></button>'+
+        '<button type="button" class="qtile" id="prQotdBtn"><div class="qtile-h"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>Daily PYQ</span></div><div class="qtile-sub">'+(isQotdDoneToday()?'Solved today ✓':'Play today PYQ')+'</div></button>'+
+      '</div>';
+
+    html+='<div class="sec-label"><span>RECENT TESTS</span><span>'+HIST.length+'</span></div>';
+    if(HIST.length){
+      html+='<div class="set-card-box">';
+      HIST.slice(0,15).forEach(function(h,hi){
+        var dt=h.ts?new Date(h.ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';
+        html+='<button type="button" class="hist-row" data-hi="'+hi+'">'+
+          '<div style="min-width:0;flex:1"><div class="hist-t">'+esc(h.lbl||'Test')+'</div><div class="hist-s">'+esc(h.folder||'')+(dt?' · '+dt:'')+' · '+h.ok+'✓ '+h.bad+'✕</div></div>'+
+          '<span class="hist-sc '+(h.acc>=60?'hi':'lo')+'">'+h.s+'/'+h.m+' ('+h.acc+'%)</span>'+
+        '</button>';
+      });
+      html+='</div>';
+    }else{
+      html+='<div class="empty-box">Abhi tak koi test complete nahi kiya hai. Koi bhi set solve karein — yahan aapka score, accuracy aur history track hogi!</div>';
+    }
+
+    host.innerHTML=html;
+    $('prResumeBtn').onclick=function(){
+      if(LAST_SET && FOLDERS[LAST_SET.fi] && FOLDERS[LAST_SET.fi].topics[LAST_SET.ti] && FOLDERS[LAST_SET.fi].topics[LAST_SET.ti].sets[LAST_SET.si]){
+        ST.fi=LAST_SET.fi; ST.subIdx=LAST_SET.subIdx; ST.ti=LAST_SET.ti;
+        openMode(LAST_SET.si);
+      }else{setHomeTab('home');}
+    };
+    $('prWrongBtn').onclick=function(){launchVirtualPractice('wrong');};
+    $('prSavedBtn').onclick=function(){launchVirtualPractice('saved');};
+    $('prQotdBtn').onclick=openQotdModal;
+    Array.prototype.forEach.call(host.querySelectorAll('[data-hi]'),function(b){
+      b.onclick=function(){
+        var h=HIST[parseInt(b.getAttribute('data-hi'),10)];
+        if(h && FOLDERS[h.fi] && FOLDERS[h.fi].topics[h.ti] && FOLDERS[h.fi].topics[h.ti].sets[h.si]){
+          ST.fi=h.fi; ST.subIdx=(typeof h.subIdx==='number')?h.subIdx:-1; ST.ti=h.ti;
+          openMode(h.si);
+        }
+      };
+    });
+  }
+
+  function renderProfileTab(){
+    var host=$('tabProfileView');if(!host)return;
+    var setsDone=Object.keys(PROG).length;
+    var acc=STREAK.totAtt?Math.round((STREAK.totOk||0)*100/STREAK.totAtt):0;
+    var streakN=getLiveStreak();
+    var curTheme=document.documentElement.getAttribute('data-theme')||'light';
+    var nm=USER_PROF.name||'Student';
+    var initCh=nm.trim().charAt(0).toUpperCase()||'S';
+    var isAdm=window.STS_ADMIN&&window.STS_ADMIN.isAdmin&&window.STS_ADMIN.isAdmin();
+    var isVip=(window.STS_ADMIN&&window.STS_ADMIN.isSupaVip&&window.STS_ADMIN.isSupaVip()) || (window.SSC_KEY&&window.SSC_KEY.hasAccess&&window.SSC_KEY.hasAccess());
+    var statusSub=(USER_PROF.exam||'SSC & Railway Aspirant')+(isAdm?' · 🛡️ Admin':(isVip?' · ⭐ Unlocked':''));
+
+    var html='<div class="prof-hero">'+
+      '<div class="prof-top">'+
+        '<div class="prof-av">'+esc(initCh)+'</div>'+
+        '<div class="prof-info"><div class="prof-name">'+esc(nm)+'</div><div class="prof-sub">'+esc(statusSub)+'</div></div>'+
+        '<button type="button" class="prof-edit" id="pfEditBtn">Edit</button>'+
+      '</div>'+
+      '<div class="prof-stats">'+
+        '<div><b>'+setsDone+'</b><span>Sets</span></div>'+
+        '<div><b>'+(STREAK.totQ||0)+'</b><span>Qs</span></div>'+
+        '<div><b>'+acc+'%</b><span>Correct</span></div>'+
+        '<div><b>'+streakN+'</b><span>Day streak</span></div>'+
+      '</div>'+
+    '</div>';
+
+    html+='<div class="qgrid2">'+
+      '<button type="button" class="qtile" id="pfMyTests"><div class="qtile-h"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>My tests</span></div><div class="qtile-sub">'+HIST.length+' results</div></button>'+
+      '<button type="button" class="qtile" id="pfSavedQs"><div class="qtile-h"><svg viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg><span>Saved Qs</span></div><div class="qtile-sub">'+(SAVED_QS.length?SAVED_QS.length+' bookmarked':'Nothing saved yet')+'</div></button>'+
+      '<button type="button" class="qtile" id="pfPinned"><div class="qtile-h"><svg viewBox="0 0 24 24"><path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg><span>Pinned</span></div><div class="qtile-sub">'+PINS.length+' folders</div></button>'+
+      '<button type="button" class="qtile" id="pfWrongQs"><div class="qtile-h"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Wrong Qs</span></div><div class="qtile-sub">'+(WRONG_QS.length?WRONG_QS.length+' to retry':'All clear!')+'</div></button>'+
+    '</div>';
+
+    html+='<div class="set-sec-h">Settings</div><div class="set-card-box">'+
+      '<div class="set-row"><div class="set-row-l"><div class="set-row-t">Theme</div></div>'+
+        '<div class="seg3" id="pfThemeSeg">'+
+          '<button type="button" data-pt="light"'+(curTheme==='light'?' class="on"':'')+'>Light</button>'+
+          '<button type="button" data-pt="dark"'+(curTheme==='dark'?' class="on"':'')+'>Dark</button>'+
+          '<button type="button" data-pt="white"'+(curTheme==='white'?' class="on"':'')+'>White</button>'+
+        '</div>'+
+      '</div>'+
+      '<div class="set-row"><div class="set-row-l"><div class="set-row-t">Question language</div></div>'+
+        '<div class="seg3" id="pfLangSeg">'+
+          '<button type="button" data-pl="en"'+(ST.lang==='en'?' class="on"':'')+'>EN</button>'+
+          '<button type="button" data-pl="hi"'+(ST.lang==='hi'?' class="on"':'')+'>हिंदी</button>'+
+          '<button type="button" data-pl="both"'+(ST.lang==='both'?' class="on"':'')+'>EN/HIN</button>'+
+        '</div>'+
+      '</div>'+
+      '<div class="set-row"><div class="set-row-l"><div class="set-row-t">Text size</div></div>'+
+        '<div class="fz-seg"><button type="button" id="pfFzDown">A−</button><span style="padding:0 8px;font-size:12.5px;font-weight:700">'+ST.fz+'px</span><button type="button" id="pfFzUp">A+</button></div>'+
+      '</div>'+
+      '<div class="set-row"><div class="set-row-l"><div class="set-row-t">Daily goal</div></div>'+
+        '<div class="seg3" id="pfGoalSeg">'+
+          [25,50,100].map(function(g){return '<button type="button" data-pg="'+g+'"'+((USER_PROF.goal||50)===g?' class="on"':'')+'>'+g+' Qs</button>';}).join('')+
+        '</div>'+
+      '</div>'+
+      '<button type="button" class="set-row click" id="pfInstallRow">'+
+        '<div class="set-row-l"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg><div><div class="set-row-t">'+(isStandalonePwa()?'App Installed ✓':'Install app')+'</div><div class="set-row-s">'+(isStandalonePwa()?'Running in full-screen app mode':'Add it to your home screen')+'</div></div></div>'+
+        '<span class="t-arr">›</span>'+
+      '</button>'+
+    '</div>';
+
+    html+='<div class="set-sec-h">Account &amp; Your data</div><div class="set-card-box">'+
+      '<button type="button" class="set-row click" id="pfAcctRow">'+
+        '<div class="set-row-l"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><div><div class="set-row-t">Account &amp; VIP Status</div><div class="set-row-s">'+(isVip?'Ad-Free / Unlocked active':'Device ID, VIP Key or Login')+'</div></div></div>'+
+        '<span class="t-arr">›</span>'+
+      '</button>'+
+      (isAdm?'<button type="button" class="set-row click" id="pfAdmRow"><div class="set-row-l"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3z"/></svg><div><div class="set-row-t" style="color:var(--ok-ink)">🛡️ Admin Panel (No Ads)</div><div class="set-row-s">Manage VIP keys, Quiz Editor &amp; Site Controls</div></div></div><span class="t-arr">›</span></button>':'')+
+      '<button type="button" class="set-row click" id="pfBackupRow">'+
+        '<div class="set-row-l"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><div><div class="set-row-t">Back up progress</div><div class="set-row-s">Download your scores, pins &amp; saved Qs</div></div></div>'+
+        '<span class="t-arr">›</span>'+
+      '</button>'+
+      '<button type="button" class="set-row click" id="pfRestoreRow">'+
+        '<div class="set-row-l"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0-4 4m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><div><div class="set-row-t">Restore from backup</div><div class="set-row-s">Import saved JSON file on this device</div></div></div>'+
+        '<span class="t-arr">›</span>'+
+      '</button>'+
+      '<button type="button" class="set-row click" id="pfShareRow">'+
+        '<div class="set-row-l"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><div><div class="set-row-t">Share with Friends</div><div class="set-row-s">Send SHINCHAN TEST SERIES link</div></div></div>'+
+        '<span class="t-arr">›</span>'+
+      '</button>'+
+    '</div>';
+
+    host.innerHTML=html;
+
+    $('pfEditBtn').onclick=function(){
+      $('peName').value=USER_PROF.name||'';
+      $('peExam').value=USER_PROF.exam||'';
+      $('profEditModal').classList.add('on');
+    };
+    $('pfMyTests').onclick=function(){setHomeTab('progress');};
+    $('pfSavedQs').onclick=function(){launchVirtualPractice('saved');};
+    $('pfPinned').onclick=function(){setHomeTab('pinned');};
+    $('pfWrongQs').onclick=function(){launchVirtualPractice('wrong');};
+    Array.prototype.forEach.call($('pfThemeSeg').querySelectorAll('[data-pt]'),function(b){
+      b.onclick=function(){setTheme(b.getAttribute('data-pt'),true);};
+    });
+    Array.prototype.forEach.call($('pfLangSeg').querySelectorAll('[data-pl]'),function(b){
+      b.onclick=function(){setLang(b.getAttribute('data-pl'));renderProfileTab();};
+    });
+    $('pfFzDown').onclick=function(){changeFont(-1);renderProfileTab();};
+    $('pfFzUp').onclick=function(){changeFont(1);renderProfileTab();};
+    Array.prototype.forEach.call($('pfGoalSeg').querySelectorAll('[data-pg]'),function(b){
+      b.onclick=function(){USER_PROF.goal=parseInt(b.getAttribute('data-pg'),10);saveUserProf();toast('Daily goal: '+USER_PROF.goal+' Qs/day');renderProfileTab();};
+    });
+    $('pfInstallRow').onclick=triggerInstallApp;
+    $('pfAcctRow').onclick=function(){if(window.STS_ADMIN&&window.STS_ADMIN.openAccount)window.STS_ADMIN.openAccount();};
+    if($('pfAdmRow'))$('pfAdmRow').onclick=function(){if(window.STS_ADMIN&&window.STS_ADMIN.openAdmin)window.STS_ADMIN.openAdmin();};
+    $('pfBackupRow').onclick=function(){
+      var data={app:'SHINCHAN TEST SERIES',exported_at:new Date().toISOString(),prof:USER_PROF,streak:STREAK,prog:PROG,pins:PINS,hist:HIST,saved:SAVED_QS,wrong:WRONG_QS};
+      var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='shinchan_my_backup.json';a.click();
+      toast('Backup downloaded!');
+    };
+    $('pfRestoreRow').onclick=function(){$('userBackupImp').click();};
+    $('pfShareRow').onclick=shareSite;
+  }
+
   $('homeSearch').addEventListener('input',renderHome);
+  Array.prototype.forEach.call(document.querySelectorAll('#bottomNav [data-htab]'),function(b){
+    b.addEventListener('click',function(){setHomeTab(b.getAttribute('data-htab'));});
+  });
+  $('topStreakBtn').addEventListener('click',function(){setHomeTab('progress');});
+  $('topShareBtn').addEventListener('click',shareSite);
+  $('qpInstallBtn').addEventListener('click',triggerInstallApp);
+  $('instNativeBtn').addEventListener('click',triggerInstallApp);
+  $('instCloseBtn').addEventListener('click',function(){$('installModal').classList.remove('on');});
+  $('installModal').addEventListener('click',function(e){if(e.target===$('installModal'))$('installModal').classList.remove('on');});
+  $('qotdCloseBtn').addEventListener('click',function(){$('qotdModal').classList.remove('on');});
+  $('qotdModal').addEventListener('click',function(e){if(e.target===$('qotdModal'))$('qotdModal').classList.remove('on');});
+  $('peCancel').addEventListener('click',function(){$('profEditModal').classList.remove('on');});
+  $('profEditModal').addEventListener('click',function(e){if(e.target===$('profEditModal'))$('profEditModal').classList.remove('on');});
+  $('peSave').addEventListener('click',function(){
+    var n=$('peName').value.trim(), ex=$('peExam').value.trim();
+    if(n)USER_PROF.name=n;
+    if(ex)USER_PROF.exam=ex;
+    saveUserProf();
+    $('profEditModal').classList.remove('on');
+    toast('Profile updated!');
+    renderProfileTab();
+  });
+  $('userBackupImp').addEventListener('change',function(e){
+    var f=e.target.files[0];if(!f)return;
+    var fr=new FileReader();
+    fr.onload=function(){
+      try{
+        var j=JSON.parse(fr.result);
+        if(j.prof){Object.assign(USER_PROF,j.prof);saveUserProf();}
+        if(j.streak){Object.assign(STREAK,j.streak);store('sts-streak-v1',JSON.stringify(STREAK));}
+        if(j.prog&&typeof j.prog==='object'){Object.assign(PROG,j.prog);store('sts-prog',JSON.stringify(PROG));}
+        if(Array.isArray(j.pins)){PINS=j.pins;store('sts-pins',JSON.stringify(PINS));}
+        if(Array.isArray(j.hist)){HIST=j.hist;store('sts-history-v1',JSON.stringify(HIST));}
+        if(Array.isArray(j.saved)){SAVED_QS=j.saved;store('sts-saved-qs-v1',JSON.stringify(SAVED_QS));}
+        if(Array.isArray(j.wrong)){WRONG_QS=j.wrong;store('sts-wrong-qs-v1',JSON.stringify(WRONG_QS));}
+        toast('✅ Progress restored successfully!');
+        renderHomeTabView();
+      }catch(err){toast('Invalid backup JSON file');}
+    };
+    fr.readAsText(f);
+    e.target.value='';
+  });
 
   /* ---------- FOLDER / SUBJECTS / TOPICS SCREEN ---------- */
   function openFolder(fi){
@@ -2126,6 +2982,8 @@ var FOLDERS = [];
   /* ---------- QUIZ / TEST ENGINE ---------- */
   function beginSet(mode,qList,isRedo){
     var f=FOLDERS[ST.fi], t=f.topics[ST.ti], s=curSetObj();
+    ST.virtualMode=null; ST.virtualMeta=null;
+    saveLastSet(ST.fi,ST.subIdx,ST.ti,ST.si,setLabel(f,t,s));
     ST.mode=mode; ST.curQ=qList; ST.cur=0; ST.done=false; ST.rev=false; ST.isRedo=!!isRedo;
     ST.ans=[]; ST.seen=[]; ST.mark=[]; ST.qSec=[];
     for(var i=0;i<qList.length;i++){ST.ans.push(-1);ST.seen.push(false);ST.mark.push(false);ST.qSec.push(0);}
@@ -2202,7 +3060,9 @@ var FOLDERS = [];
 
   function renderQuestion(){
     var i=ST.cur, q=ST.curQ[i]; if(!q)return;
-    var f=FOLDERS[ST.fi], N=ST.curQ.length, isHtml=(f.fmt==='html');
+    var vMeta=(ST.virtualMode&&ST.virtualMeta)?ST.virtualMeta[i]:null;
+    var f=ST.virtualMode?{pos:2,neg:0.5,fmt:(vMeta?vMeta.fmt:'plain'),badge:(ST.virtualMode==='wrong'?'WRONG RETRY':'SAVED Qs')}:FOLDERS[ST.fi];
+    var N=ST.curQ.length, isHtml=(f.fmt==='html');
     ST.seen[i]=true;
     var reveal=ST.rev || (ST.mode==='quiz' && ST.ans[i]>=0);
     renderRevFilters();
@@ -2226,7 +3086,8 @@ var FOLDERS = [];
           '<button type="button" id="fzUp" title="Increase text size">A+</button>'+
         '</div>'+
         '<span class="qsec-t" id="qSecTimer" title="Time on this question">'+qSecVal+'</span>'+
-        ((window.STS_ADMIN&&window.STS_ADMIN.isAdmin&&window.STS_ADMIN.isAdmin())?'<button type="button" class="q-edit-btn" id="qAdminEditBtn">✏️ Edit</button>':'')+
+        '<button type="button" class="q-bm-btn'+(isSavedQ(q)?' on':'')+'" id="qBmBtn" title="Bookmark question">'+(isSavedQ(q)?'★':'☆')+'</button>'+
+        ((!ST.virtualMode&&window.STS_ADMIN&&window.STS_ADMIN.isAdmin&&window.STS_ADMIN.isAdmin())?'<button type="button" class="q-edit-btn" id="qAdminEditBtn">✏️ Edit</button>':'')+
       '</div>'+
     '</div>';
 
@@ -2243,7 +3104,7 @@ var FOLDERS = [];
       }
     }else{
       exBadge=f.badge||f.category||'MOCK';
-      exSub=curSetObj().name||'';
+      exSub=ST.virtualMode?(vMeta?vMeta.src:''):(curSetObj().name||'');
     }
     var langSegHtml='<div class="lang-seg" role="group" aria-label="Language">'+
       '<button type="button" data-lang="en"'+(ST.lang==='en'?' class="on"':'')+'>EN</button>'+
@@ -2255,7 +3116,7 @@ var FOLDERS = [];
       langSegHtml+
     '</div>';
     var media=(!isHtml && q[8] && typeof q[8]==='object')?q[8]:null;
-    var curIb=curSetObj().ib||null;
+    var curIb=ST.virtualMode?(vMeta?vMeta.ib:null):(curSetObj().ib||null);
 
     /* Optional Reading Comprehension / Cloze Passage box */
     var psgHtml='';
@@ -2376,6 +3237,13 @@ var FOLDERS = [];
     hydratePackImgs($('qwrap'));
     $('fzDown').addEventListener('click',function(){changeFont(-1);});
     $('fzUp').addEventListener('click',function(){changeFont(1);});
+    var qbm=$('qBmBtn');
+    if(qbm)qbm.addEventListener('click',function(){
+      var srcLbl=ST.virtualMode?(vMeta?vMeta.src:''):setLabel(FOLDERS[ST.fi],FOLDERS[ST.fi].topics[ST.ti],curSetObj());
+      toggleSaveQ(q,f.fmt,curIb,srcLbl);
+      qbm.classList.toggle('on',isSavedQ(q));
+      qbm.textContent=isSavedQ(q)?'★':'☆';
+    });
     var qaeb=$('qAdminEditBtn');
     if(qaeb)qaeb.addEventListener('click',function(){
       if(window.STS_ADMIN&&window.STS_ADMIN.editLiveQuestion){
@@ -2496,7 +3364,7 @@ var FOLDERS = [];
 
   /* ---------- submit & result ---------- */
   function counts(){
-    var f=FOLDERS[ST.fi], N=ST.curQ.length, c={att:0,ok:0,bad:0,skip:0,score:0,ded:0,max:N*f.pos};
+    var f=ST.virtualMode?{pos:2,neg:0.5}:FOLDERS[ST.fi], N=ST.curQ.length, c={att:0,ok:0,bad:0,skip:0,score:0,ded:0,max:N*f.pos};
     for(var i=0;i<N;i++){
       var st=qStat(i);
       if(st==='skip')c.skip++;
@@ -2510,7 +3378,7 @@ var FOLDERS = [];
   }
   function tile(n,l,cls){return '<div class="tile"><div class="n '+(cls||'')+'">'+n+'</div><div class="l">'+l+'</div></div>';}
   function openSubmitRaw(){
-    var f=FOLDERS[ST.fi], c=counts(), un=ST.curQ.length-c.att;
+    var f=ST.virtualMode?{neg:0.5}:FOLDERS[ST.fi], c=counts(), un=ST.curQ.length-c.att;
     $('sNote').innerHTML=f.neg>0
       ?(uiLang()==='hi'?'छोड़े गए प्रश्नों के <b>0</b> अंक। गलत उत्तर पर <b>−'+f.neg+'</b> नेगेटिव मार्किंग है।':'Unattempted questions get <b>0</b>. Wrong answers deduct <b>−'+f.neg+'</b> marks.')
       :'Unattempted questions get <b>0</b>. No negative marking.';
@@ -2548,9 +3416,30 @@ var FOLDERS = [];
       return;
     }
     ST.done=true; clearInterval(ST.timer); closeSubmitRaw(); closeDrawerRaw(); closeExitRaw();
-    var f=FOLDERS[ST.fi], t=f.topics[ST.ti], s=curSetObj(), c=counts(), N=ST.curQ.length;
-    if(!ST.isRedo) saveProg(setKey(ST.fi,ST.ti,ST.si),c.score,c.max);
-    $('resSub').textContent=setLabel(f,t,s)+(ST.isRedo?' (Retry)':'');
+    var c=counts(), N=ST.curQ.length;
+    var f=ST.virtualMode?{pos:2,neg:0.5,fmt:'plain',name:(ST.virtualMode==='wrong'?'Wrong Qs Practice':'Saved Qs Practice')}:FOLDERS[ST.fi];
+    var t=ST.virtualMode?null:f.topics[ST.ti];
+    var s=ST.virtualMode?null:curSetObj();
+    var lbl=ST.virtualMode?f.name:(setLabel(f,t,s)+(ST.isRedo?' (Retry)':''));
+    var accPct=c.att?Math.round(c.ok*100/c.att):0;
+    recordStudyActivity(c.att, c.ok, c.att);
+    var badList=[], okList=[];
+    for(var qi=0;qi<N;qi++){
+      var qst=qStat(qi);
+      if(qst==='bad')badList.push(ST.curQ[qi]);
+      else if(qst==='ok')okList.push(ST.curQ[qi]);
+    }
+    if(ST.virtualMode==='wrong'){
+      removeFixedWrongQs(okList);
+    }else if(!ST.virtualMode){
+      if(badList.length)pushWrongQs(badList, f.fmt, s.ib||null, setLabel(f,t,s));
+      if(okList.length)removeFixedWrongQs(okList);
+      if(!ST.isRedo){
+        saveProg(setKey(ST.fi,ST.ti,ST.si),c.score,c.max);
+        addHistory({fi:ST.fi,subIdx:ST.subIdx,ti:ST.ti,si:ST.si,lbl:setLabel(f,t,s),folder:f.name,s:Math.round(c.score*100)/100,m:c.max,ok:c.ok,bad:c.bad,acc:accPct,ts:Date.now()});
+      }
+    }
+    $('resSub').textContent=lbl;
     $('rScore').innerHTML=esc(fmtMarks(c.score).replace('-','−'))+'<small>/ '+esc(fmtMarks(c.max))+'</small>';
     $('rTime').textContent='⏱ Time: '+Math.floor(ST.elapsed/60)+'m '+Math.floor(ST.elapsed%60)+'s';
     var acc=c.att?Math.round(c.ok*100/c.att):0;
@@ -2576,11 +3465,26 @@ var FOLDERS = [];
     renderQuestion();
   });
   $('rRedo').addEventListener('click',function(){
-    var missed=[];
-    for(var i=0;i<ST.curQ.length;i++){if(qStat(i)!=='ok')missed.push(ST.curQ[i]);}
-    if(missed.length)beginSet(ST.mode,missed,true);
+    var missed=[], mMeta=[];
+    for(var i=0;i<ST.curQ.length;i++){
+      if(qStat(i)!=='ok'){
+        missed.push(ST.curQ[i]);
+        if(ST.virtualMode&&ST.virtualMeta)mMeta.push(ST.virtualMeta[i]);
+      }
+    }
+    if(!missed.length)return;
+    if(ST.virtualMode){
+      ST.virtualMeta=mMeta; ST.curQ=missed; ST.cur=0; ST.done=false; ST.rev=false;
+      ST.ans=[]; ST.seen=[]; ST.mark=[]; ST.qSec=[];
+      for(var j=0;j<missed.length;j++){ST.ans.push(-1);ST.seen.push(false);ST.mark.push(false);ST.qSec.push(0);}
+      ST.t0=Date.now(); ST.elapsed=0; ST._lastTick=Date.now();
+      clearInterval(ST.timer); ST.timer=setInterval(tick,500); tick(); show('quiz'); renderQuestion();
+      return;
+    }
+    beginSet(ST.mode,missed,true);
   });
   $('rRetake').addEventListener('click',function(){
+    if(ST.virtualMode){launchVirtualPractice(ST.virtualMode);return;}
     var s=curSetObj();
     if(s.ib)loadImgPack(s.ib).catch(function(){});
     var loads=[loadBank(s.bk)];
@@ -2666,7 +3570,7 @@ var FOLDERS = [];
 
     clearInterval(ST.timer);
     if(st.view==='home'){
-      renderHome(); show('home');
+      renderHomeTabView(); show('home');
     }else if(st.view==='topics'){
       if(FOLDERS_READY && FOLDERS[st.fi]){
         ST.fi=st.fi; ST.subIdx=(typeof st.subIdx==='number')?st.subIdx:-1;
@@ -2763,6 +3667,7 @@ var FOLDERS = [];
     getFolders:function(){return FOLDERS;},
     isReady:function(){return FOLDERS_READY;},
     renderHome:renderHome,
+    refreshHub:renderHomeTabView,
     setKey:setKey,
     loadBankRaw:function(id){return fetchGzJson('data/'+id+'.gz');},
     getEdits:function(){return QUIZ_EDITS;},
@@ -3122,7 +4027,7 @@ var FOLDERS = [];
     + '.pu-help svg{width:14px;height:14px;color:#E8A317;flex:0 0 auto}'
     + '.pu-renew{font-size:11.8px;color:#AC9B81;margin:18px 0 0;line-height:1.6}'
     + '.pu-foot{margin-top:11px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#8A7A5F;font-weight:600}'
-    + '#skgChip{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:99980;display:none;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;border:1px solid rgba(201,136,52,.45);background:var(--card,#fffdf8);color:var(--ink,#1a1613);font:700 12.5px/1 Inter,system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.22);cursor:pointer}'
+    + '#skgChip{position:fixed;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:99980;display:none;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;border:1px solid rgba(201,136,52,.45);background:var(--card,#fffdf8);color:var(--ink,#1a1613);font:700 12.5px/1 Inter,system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.22);cursor:pointer}'
     + '#skgChip.on{display:flex}'
     + '#skgChip .dot{width:8px;height:8px;border-radius:50%;background:#c98834;box-shadow:0 0 0 3px rgba(201,136,52,.18)}'
     + '#skgChip.live .dot{background:#2e9e63;box-shadow:0 0 0 3px rgba(46,158,99,.2)}'
@@ -3678,6 +4583,7 @@ var FOLDERS = [];
 
   function syncFootBtns(){
     var ab=$('homeAdminBtn'), acb=$('homeAcctBtn');
+    if(window.STS_APP&&window.STS_APP.refreshHub)window.STS_APP.refreshHub();
     if(ab){
       var adm=isAdmin();
       ab.hidden=!adm;
@@ -4304,7 +5210,7 @@ var FOLDERS = [];
       }
       secTimer=setTimeout(function(){secTaps=0;},2500);
     }
-    var hl=$('heroLogo');
+    var hl=$('homeBrand');
     if(hl)hl.addEventListener('click',onSecretTap);
     var hp=$('homePowered');
     if(hp)hp.addEventListener('click',function(e){
