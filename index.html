@@ -14,8 +14,10 @@
 <script>
 (function(){
   var d='light';
-  try{var s=localStorage.getItem('sts-theme');if(s==='dark'||s==='light')d=s;}catch(e){}
+  try{var s=localStorage.getItem('sts-theme');if(s==='dark'||s==='light'||s==='white')d=s;}catch(e){}
   document.documentElement.setAttribute('data-theme',d);
+  var mc=document.querySelector('meta[name="theme-color"]');
+  if(mc)mc.setAttribute('content',d==='dark'?'#14110e':(d==='white'?'#ffffff':'#f5f1ea'));
   try{var fz=parseInt(localStorage.getItem('sts-fz'),10);if(fz>=13&&fz<=24)document.documentElement.style.setProperty('--qz',fz+'px');}catch(e){}
 })();
 </script>
@@ -32,6 +34,11 @@
   --scrim:rgba(24,16,8,.56); --shadow:0 14px 44px rgba(70,45,10,.11);
   --shadow-sm:0 4px 18px rgba(70,45,10,.07);
   --hero1:#17110d; --hero2:#4a2414; --hero-ink:#ffffff; --hero-mut:#e8d9cc; --dot-nv:#ffffff;
+  --q-band:#f4efe6; --q-badge:#bd3309; --q-badge-ink:#ffffff;
+  --save-bg:#ff5722; --save-ink:#ffffff;
+  --timer-bg:#1a1613; --timer-ink:#ffffff;
+  --lang-on:#1a1613; --lang-on-ink:#ffffff;
+  --mark-bg:#fcf0c2; --mark-ink:#7c4a03; --mark-line:#e4c062;
   --qz:17px;
   --serif:'Fraunces',Georgia,'Times New Roman',serif;
   --sans:'Inter','Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -49,7 +56,33 @@
   --scrim:rgba(0,0,0,.74); --shadow:0 14px 44px rgba(0,0,0,.55);
   --shadow-sm:0 4px 18px rgba(0,0,0,.35);
   --hero1:#0c0a08; --hero2:#55291a; --hero-ink:#ffffff; --hero-mut:#e8d9cc; --dot-nv:#2b251f;
+  --q-band:#2b251f; --q-badge:#ff7a4d; --q-badge-ink:#1b0f09;
+  --save-bg:#ff7a4d; --save-ink:#1b0f09;
+  --timer-bg:#f4ede3; --timer-ink:#14110e;
+  --lang-on:#f4ede3; --lang-on-ink:#14110e;
+  --mark-bg:#3b3114; --mark-ink:#f6e4a8; --mark-line:#786221;
 }
+[data-theme="white"]{
+  --bg:#f8fafc; --bg2:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+  --opt:#f1f5f9; --opt-h:#e2e8f0; --acc:#2563eb; --acc-ink:#1d4ed8; --acc-t:#eff6ff;
+  --ok:#15803d; --ok-ink:#15803d; --ok-t:#dcfce7; --ok-line:#86efac;
+  --bad:#dc2626; --bad-ink:#dc2626; --bad-t:#fee2e2; --bad-line:#fca5a5;
+  --acc-on:#ffffff; --acc-fill:#2563eb;
+  --warn-t:#f3e8ff; --warn-ink:#6d28d9;
+  --btn:#0f172a; --btn-ink:#ffffff; --ghost:#ffffff;
+  --wa:#12803f; --wa-ink:#ffffff;
+  --scrim:rgba(15,23,42,.52); --shadow:0 12px 36px rgba(15,23,42,.08);
+  --shadow-sm:0 2px 12px rgba(15,23,42,.05);
+  --hero1:#0f172a; --hero2:#1e3a8a; --hero-ink:#ffffff; --hero-mut:#cbd5e1; --dot-nv:#ffffff;
+  --q-band:#eef4ff; --q-badge:#6d28d9; --q-badge-ink:#ffffff;
+  --save-bg:#2563eb; --save-ink:#ffffff;
+  --timer-bg:#0f172a; --timer-ink:#ffffff;
+  --lang-on:#2563eb; --lang-on-ink:#ffffff;
+  --mark-bg:#f3e8ff; --mark-ink:#6d28d9; --mark-line:#c4b5fd;
+}
+[data-theme="white"] body{background:#f8fafc;background-image:none}
+[data-theme="white"] .top{background:rgba(255,255,255,.94)}
+[data-theme="white"] .bottom{background:rgba(255,255,255,.96)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
 body{
@@ -118,13 +151,16 @@ img{max-width:100%;height:auto}
 .fz-seg button:active{transform:scale(.94)}
 
 .timer{
-  flex:none;min-width:74px;text-align:center;font-family:var(--mono);font-weight:700;font-size:14px;
-  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 11px;
+  flex:none;min-width:68px;text-align:center;font-family:var(--mono);font-weight:700;font-size:13.5px;
+  background:var(--timer-bg);color:var(--timer-ink);border:1px solid transparent;border-radius:999px;padding:7px 13px;
+  letter-spacing:.02em;
 }
-.timer.low{color:var(--bad-ink);border-color:var(--bad-line);background:var(--bad-t)}
-.theme-ico-moon{display:none}
+.timer.low{color:#fff;border-color:var(--bad);background:var(--bad)}
+.theme-ico-moon,.theme-ico-white{display:none}
 [data-theme="dark"] .theme-ico-sun{display:none}
 [data-theme="dark"] .theme-ico-moon{display:block}
+[data-theme="white"] .theme-ico-sun{display:none}
+[data-theme="white"] .theme-ico-white{display:block}
 @media (max-width:460px){
   .top{padding-left:10px;padding-right:10px}
   .top-inner{gap:6px}
@@ -138,7 +174,7 @@ img{max-width:100%;height:auto}
 
 /* ---------- layout containers ---------- */
 .hub-wrap{max-width:780px;margin:0 auto;padding:16px 14px 48px}
-.wrap{max-width:780px;margin:0 auto;padding:14px 14px 120px}
+.wrap{max-width:780px;margin:0 auto;padding:12px 14px 156px}
 .center{display:flex;align-items:center;justify-content:center;padding:22px 16px;min-height:100vh;min-height:100dvh}
 
 /* ---------- cards / panels ---------- */
@@ -302,7 +338,29 @@ h1.t em,h2.t em,.serif-em{font-style:italic;color:var(--acc-ink)}
 .powered a,.powered span.nm{color:var(--acc-ink);text-decoration:none;font-weight:700}
 
 /* ---------- question card ---------- */
-.qcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 16px 16px;box-shadow:var(--shadow)}
+.qmeta-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 12px;flex-wrap:wrap}
+.qmeta-l{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.qmeta-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
+.qnum-txt{font-weight:800;font-size:16px;color:var(--ink);letter-spacing:-.01em}
+.mk-pos{display:inline-flex;align-items:center;background:var(--ok-t);color:var(--ok-ink);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;font-family:var(--mono)}
+.mk-neg{display:inline-flex;align-items:center;background:var(--bad-t);color:var(--bad-ink);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;font-family:var(--mono)}
+.qsec-t{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--muted);padding:0 2px}
+.mark-chip{display:inline-flex;align-items:center;gap:3px;background:var(--mark-bg);color:var(--mark-ink);border:1px solid var(--mark-line);border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700}
+
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:0;box-shadow:var(--shadow);overflow:hidden}
+.qcard-band{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  background:var(--q-band);border-bottom:1px solid var(--line);padding:11px 14px;
+}
+.qband-l{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1}
+.q-exam-pill{
+  display:inline-flex;align-items:center;background:var(--q-badge);color:var(--q-badge-ink);
+  border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap;
+}
+.q-exam-sub{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.3;word-break:break-word}
+.qcard-band .lang-seg{background:var(--card);border-color:var(--line)}
+.qcard-band .lang-seg button.on{background:var(--lang-on);color:var(--lang-on-ink)}
+.qcard-body{padding:16px 16px 18px}
 .qtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .qtop-l{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .qtools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -343,15 +401,16 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
 
 .opts{display:flex;flex-direction:column;gap:10px}
 .opt{
-  display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--opt);
-  border:1.5px solid transparent;border-radius:16px;padding:12px 14px;cursor:pointer;
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);
+  border:1.5px solid var(--line);border-radius:15px;padding:12px 14px;cursor:pointer;
   font-size:calc(var(--qz) - 1px);min-height:54px;color:var(--ink);transition:background .12s,border-color .12s;
 }
-.opt:hover:not(.lock){background:var(--opt-h)}
+.opt:hover:not(.lock){background:var(--opt);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
 .opt .ltr{
-  flex:none;width:33px;height:33px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);
-  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13.5px;color:var(--ink);
+  flex:none;width:32px;height:32px;border-radius:50%;background:var(--opt);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13.5px;color:var(--muted);
 }
+.opt.sel .otx{font-weight:600}
 .opt .otx{flex:1;min-width:0;word-break:break-word;overflow-wrap:anywhere;line-height:1.45}
 .opt .tag{flex:none;font-size:11px;font-weight:700;color:#fff;border-radius:7px;padding:4px 8px}
 .opt.sel{border-color:var(--acc);background:var(--acc-t)}
@@ -467,9 +526,16 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
   background:var(--bg);background:color-mix(in srgb,var(--bg) 94%,transparent);
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);
 }
-.bottom .row{max-width:780px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:center}
-.nb{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:13px 8px;font-weight:700;font-size:15px;cursor:pointer;min-height:48px}
+.bottom-inner{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.bottom .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:center}
+.bottom .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:center}
+.nb{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:11px 8px;font-weight:700;font-size:14.5px;cursor:pointer;min-height:44px;transition:transform .1s,border-color .14s,background .14s}
+.nb:active:not(:disabled){transform:scale(.98)}
+.nb.sm{padding:9px 8px;min-height:40px;font-size:13.5px;border-radius:12px}
 .nb.dark{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.nb.save{background:var(--save-bg);color:var(--save-ink);border-color:var(--save-bg)}
+.nb.sub-ok{background:var(--ok-t);color:var(--ok-ink);border-color:var(--ok-line)}
+.nb.mark-on{background:var(--mark-bg);color:var(--mark-ink);border-color:var(--mark-line)}
 .nb:disabled{opacity:.4;cursor:not-allowed}
 .counter{text-align:center;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;min-height:48px;display:flex;align-items:center;justify-content:center}
 
@@ -490,6 +556,10 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
 .i-un{background:var(--bad-t);border-color:var(--bad)!important}
 .i-nv{background:var(--dot-nv)}
 .i-cur{background:var(--acc);border-color:var(--acc)!important}
+.i-mrk{background:var(--mark-bg);border-color:var(--mark-ink)!important}
+.pn.mrk{background:var(--mark-bg);border-color:var(--mark-ink);color:var(--mark-ink);position:relative}
+.pn.ans.mrk{background:var(--ok);border-color:var(--ok);color:#fff}
+.pn.mrk::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--mark-ink);box-shadow:0 0 0 1.5px var(--card)}
 .pgrid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:16px;align-content:start}
 .pn{aspect-ratio:1/1;border-radius:12px;border:1.5px solid var(--line);background:var(--opt);font-weight:700;font-size:14.5px;cursor:pointer;color:var(--ink)}
 .pn.ans{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -531,7 +601,7 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
 .filters button.on{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
 .empty-box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 18px;text-align:center;color:var(--muted);font-size:15px}
 .wa-footer-btn{margin-top:20px}
-@media (min-width:700px){.qcard{padding:24px 24px 22px}}
+@media (min-width:700px){.qcard-band{padding:12px 22px}.qcard-body{padding:20px 22px 22px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -562,7 +632,7 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
   <header class="top"><div class="top-inner">
     <a class="brand" id="homeBrand" target="_blank" rel="noopener noreferrer"></a>
     <div class="lang-seg" role="group" aria-label="Language"><button type="button" data-lang="en" class="on">EN</button><button type="button" data-lang="hi">हिंदी</button><button type="button" data-lang="both">EN/HIN</button></div>
-    <button class="iconbtn themebtn" type="button" aria-label="Toggle dark / light mode"><svg class="theme-ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg><svg class="theme-ico-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
+    <button class="iconbtn themebtn" type="button" aria-label="Switch theme: Warm Light, Dark, Pure White" title="Theme: Light / Dark / White"><svg class="theme-ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg><svg class="theme-ico-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="theme-ico-white" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg></button>
   </div></header>
 
   <main class="hub-wrap">
@@ -609,7 +679,7 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
     </div>
     <button class="iconbtn" type="button" id="topicsHomeBtn" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5M5 9.5V20h14V9.5"/></svg></button>
     <div class="lang-seg" role="group" aria-label="Language"><button type="button" data-lang="en" class="on">EN</button><button type="button" data-lang="hi">हिंदी</button><button type="button" data-lang="both">EN/HIN</button></div>
-    <button class="iconbtn themebtn" type="button" aria-label="Toggle dark / light mode"><svg class="theme-ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg><svg class="theme-ico-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
+    <button class="iconbtn themebtn" type="button" aria-label="Switch theme: Warm Light, Dark, Pure White" title="Theme: Light / Dark / White"><svg class="theme-ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg><svg class="theme-ico-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="theme-ico-white" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg></button>
   </div></header>
 
   <main class="hub-wrap">
@@ -637,7 +707,7 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
     </div>
     <button class="iconbtn" type="button" id="setsHomeBtn" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5M5 9.5V20h14V9.5"/></svg></button>
     <div class="lang-seg" role="group" aria-label="Language"><button type="button" data-lang="en" class="on">EN</button><button type="button" data-lang="hi">हिंदी</button><button type="button" data-lang="both">EN/HIN</button></div>
-    <button class="iconbtn themebtn" type="button" aria-label="Toggle dark / light mode"><svg class="theme-ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg><svg class="theme-ico-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
+    <button class="iconbtn themebtn" type="button" aria-label="Switch theme: Warm Light, Dark, Pure White" title="Theme: Light / Dark / White"><svg class="theme-ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg><svg class="theme-ico-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="theme-ico-white" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg></button>
   </div></header>
 
   <main class="hub-wrap">
@@ -660,7 +730,7 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
       <button class="iconbtn" type="button" id="modeBackBtn" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
       <div style="display:flex;gap:6px;align-items:center">
         <div class="lang-seg" role="group" aria-label="Language"><button type="button" data-lang="en" class="on">EN</button><button type="button" data-lang="hi">हिंदी</button><button type="button" data-lang="both">EN/HIN</button></div>
-        <button class="iconbtn themebtn" type="button" aria-label="Toggle dark / light mode"><svg class="theme-ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg><svg class="theme-ico-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
+        <button class="iconbtn themebtn" type="button" aria-label="Switch theme: Warm Light, Dark, Pure White" title="Theme: Light / Dark / White"><svg class="theme-ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg><svg class="theme-ico-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="theme-ico-white" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg></button>
       </div>
     </div>
     <div class="logo-wrap" id="modeLogo"></div>
@@ -685,16 +755,16 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
 <!-- ================= QUIZ / TEST / REVIEW ================= -->
 <section id="quiz" class="screen">
   <header class="top"><div class="top-inner">
-    <button class="iconbtn" type="button" id="menuBtn" aria-label="Question palette"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="brand center-b" id="quizTopBrand"></div>
-    <button class="iconbtn themebtn" type="button" aria-label="Toggle dark / light mode"><svg class="theme-ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg><svg class="theme-ico-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
+    <div class="brand" id="quizTopBrand"></div>
     <div class="timer" id="timer">00:00</div>
+    <button class="iconbtn themebtn" type="button" aria-label="Switch theme: Warm Light, Dark, Pure White" title="Theme: Light / Dark / White"><svg class="theme-ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg><svg class="theme-ico-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="theme-ico-white" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg></button>
+    <button class="iconbtn" type="button" id="menuBtn" aria-label="Question palette" title="Question Palette"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="8.5" cy="8.5" r="2.2"/><circle cx="15.5" cy="8.5" r="2.2"/><circle cx="8.5" cy="15.5" r="2.2"/><circle cx="15.5" cy="15.5" r="2.2"/></svg></button>
   </div></header>
   <main class="wrap">
     <div class="filters" id="revFilters" hidden></div>
     <div id="qwrap"></div>
   </main>
-  <nav class="bottom"><div class="row" id="navrow"></div></nav>
+  <nav class="bottom"><div class="bottom-inner" id="navrow"></div></nav>
 </section>
 
 <!-- ================= RESULT ================= -->
@@ -725,6 +795,7 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
   <div class="legend" id="drawerLegend">
     <span><i class="i-ans"></i>Answered</span>
     <span><i class="i-un"></i>Unanswered</span>
+    <span><i class="i-mrk"></i>Marked</span>
     <span><i class="i-nv"></i>Not visited</span>
     <span><i class="i-cur"></i>Current</span>
   </div>
@@ -1048,6 +1119,10 @@ var FOLDERS = [];
       skip:'Skip',
       finish:'Finish',
       submit:'Submit',
+      mark:'Mark',
+      marked:'★ Marked',
+      clear:'Clear',
+      saveNext:'Save & Next ›',
       solution:'Solution',
       correctAns:'✅ Correct Answer:',
       correct:'Correct',
@@ -1123,6 +1198,10 @@ var FOLDERS = [];
       skip:'छोड़ें',
       finish:'समाप्त',
       submit:'सबमिट',
+      mark:'मार्क',
+      marked:'★ मार्क्ड',
+      clear:'क्लियर',
+      saveNext:'सेव & अगला ›',
       solution:'व्याख्या (Solution)',
       correctAns:'✅ सही उत्तर:',
       correct:'सही',
@@ -1263,6 +1342,8 @@ var FOLDERS = [];
     curQ:[],
     cur:0,
     ans:[],
+    mark:[],
+    qSec:[],
     seen:[],
     t0:0,
     elapsed:0,
@@ -1316,14 +1397,24 @@ var FOLDERS = [];
   ['popupPowered','homePowered','topicsPowered','setsPowered','modePowered','resPowered'].forEach(setPowered);
 
   /* ---------- theme & font size ---------- */
-  function setTheme(t){
+  var THEME_CYCLE=['light','dark','white'];
+  function setTheme(t,announce){
+    if(THEME_CYCLE.indexOf(t)<0)t='light';
     document.documentElement.setAttribute('data-theme',t);
     store('sts-theme',t);
     var mc=document.querySelector('meta[name="theme-color"]');
-    if(mc)mc.setAttribute('content',t==='dark'?'#14110e':'#f5f1ea');
+    if(mc)mc.setAttribute('content',t==='dark'?'#14110e':(t==='white'?'#ffffff':'#f5f1ea'));
+    if(announce){
+      var nm={light:'☀️ Warm Light',dark:'🌙 Dark Mode',white:'⬜ Pure White'}[t];
+      toast('Theme: '+nm);
+    }
   }
   Array.prototype.forEach.call(document.querySelectorAll('.themebtn'),function(b){
-    b.addEventListener('click',function(){setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');});
+    b.addEventListener('click',function(){
+      var cur=document.documentElement.getAttribute('data-theme')||'light';
+      var nxt=THEME_CYCLE[(THEME_CYCLE.indexOf(cur)+1)%THEME_CYCLE.length];
+      setTheme(nxt,true);
+    });
   });
 
   function changeFont(delta){
@@ -2036,10 +2127,10 @@ var FOLDERS = [];
   function beginSet(mode,qList,isRedo){
     var f=FOLDERS[ST.fi], t=f.topics[ST.ti], s=curSetObj();
     ST.mode=mode; ST.curQ=qList; ST.cur=0; ST.done=false; ST.rev=false; ST.isRedo=!!isRedo;
-    ST.ans=[]; ST.seen=[];
-    for(var i=0;i<qList.length;i++){ST.ans.push(-1);ST.seen.push(false);}
+    ST.ans=[]; ST.seen=[]; ST.mark=[]; ST.qSec=[];
+    for(var i=0;i<qList.length;i++){ST.ans.push(-1);ST.seen.push(false);ST.mark.push(false);ST.qSec.push(0);}
     ST.limit=isRedo?Math.round(qList.length*(f.secPerQ||36)):setDurationSec(f,s);
-    ST.t0=Date.now(); ST.elapsed=0;
+    ST.t0=Date.now(); ST.elapsed=0; ST._lastTick=Date.now();
     $('quizTopBrand').innerHTML='<img class="logo sm" src="'+BRAND.logo+'" alt=""><div class="brand-txt"><span class="brand-title">'+esc(BRAND.name)+'</span><span class="brand-sub">'+esc(setLabel(f,t,s))+(isRedo?' (Retry)':'')+'</span></div>';
     $('revFilters').hidden=true;
     clearInterval(ST.timer);
@@ -2056,7 +2147,15 @@ var FOLDERS = [];
   }
   function tick(){
     if(ST.done||ST.rev)return;
-    var el=(Date.now()-ST.t0)/1000; ST.elapsed=el;
+    var now=Date.now();
+    var dt=Math.max(0,(now-(ST._lastTick||now))/1000);
+    ST._lastTick=now;
+    if(ST.qSec && ST.cur>=0 && ST.cur<ST.qSec.length){
+      ST.qSec[ST.cur]+=dt;
+      var qst=$('qSecTimer');
+      if(qst)qst.textContent=clock(ST.qSec[ST.cur]);
+    }
+    var el=(now-ST.t0)/1000; ST.elapsed=el;
     var tm=$('timer');
     if(ST.mode==='test' && ST.limit>0){
       var left=ST.limit-el;
@@ -2108,30 +2207,53 @@ var FOLDERS = [];
     var reveal=ST.rev || (ST.mode==='quiz' && ST.ans[i]>=0);
     renderRevFilters();
 
-    var pillHtml='';
+    var qNumHtml='';
     if(ST.rev){
       var st=qStat(i);
       var lbl={ok:tr('correct').toUpperCase(),bad:tr('badF').toUpperCase(),skip:tr('skipF').toUpperCase()}[st];
-      pillHtml='<span class="pill '+st+'">Q'+(i+1)+' / '+N+' · '+lbl+'</span>';
+      qNumHtml='<span class="pill '+st+'">Q'+(i+1)+' / '+N+' · '+lbl+'</span>';
     }else{
-      pillHtml='<span class="pill">'+tr('qOf').replace('{a}',i+1).replace('{b}',N)+'</span>';
+      qNumHtml='<span class="qnum-txt">'+(uiLang()==='hi'?'प्रश्न ':'Question ')+(i+1)+' / '+N+'</span>';
     }
-    var mkHtml='<span class="mk-pill">+'+f.pos+' / −'+f.neg+'</span>';
-    var toolsHtml='<div class="qtools">'+
-      '<div class="lang-seg" role="group" aria-label="Language">'+
-        '<button type="button" data-lang="en"'+(ST.lang==='en'?' class="on"':'')+'>EN</button>'+
-        '<button type="button" data-lang="hi"'+(ST.lang==='hi'?' class="on"':'')+'>हिंदी</button>'+
-        '<button type="button" data-lang="both"'+(ST.lang==='both'?' class="on"':'')+'>EN/HIN</button>'+
+    var markBadge=(ST.mark && ST.mark[i])?'<span class="mark-chip">★ '+(uiLang()==='hi'?'मार्क्ड':'Marked')+'</span>':'';
+    var mkHtml='<span class="mk-pos">+'+f.pos+'</span>'+(f.neg>0?'<span class="mk-neg">−'+f.neg+'</span>':'');
+    var qSecVal=clock((ST.qSec && ST.qSec[i])||0);
+    var metaStripHtml='<div class="qmeta-strip">'+
+      '<div class="qmeta-l">'+qNumHtml+mkHtml+markBadge+'</div>'+
+      '<div class="qmeta-r">'+
+        '<div class="fz-seg" role="group" aria-label="Text size">'+
+          '<button type="button" id="fzDown" title="Decrease text size">A−</button>'+
+          '<button type="button" id="fzUp" title="Increase text size">A+</button>'+
+        '</div>'+
+        '<span class="qsec-t" id="qSecTimer" title="Time on this question">'+qSecVal+'</span>'+
+        ((window.STS_ADMIN&&window.STS_ADMIN.isAdmin&&window.STS_ADMIN.isAdmin())?'<button type="button" class="q-edit-btn" id="qAdminEditBtn">✏️ Edit</button>':'')+
       '</div>'+
-      '<div class="fz-seg" role="group" aria-label="Text size">'+
-        '<button type="button" id="fzDown" title="Decrease text size">A−</button>'+
-        '<button type="button" id="fzUp" title="Increase text size">A+</button>'+
-      '</div>'+
-      ((window.STS_ADMIN&&window.STS_ADMIN.isAdmin&&window.STS_ADMIN.isAdmin())?'<button type="button" class="q-edit-btn" id="qAdminEditBtn">✏️ Edit</button>':'')+
     '</div>';
 
-    var qTag=isHtml?q[4]:q[7];
-    var tagHtml=qTag?'<div class="q-tag-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg><span>'+esc(qTag)+'</span></div>':'';
+    var qTag=String((isHtml?q[4]:q[7])||'').trim();
+    var exBadge='', exSub='';
+    if(qTag){
+      var mSep=qTag.match(/^([^·,|—-]+?)\s*[·,|—-]\s*(.+)$/);
+      if(mSep && mSep[1].trim().length<=24){
+        exBadge=mSep[1].trim(); exSub=mSep[2].trim();
+      }else{
+        var mEx=qTag.match(/^((?:SSC|RRB|Delhi Police|DP)\s+[A-Za-z0-9-]+|(?:CGL|CHSL|MTS|CPO|Steno|GD|Selection Post|NTPC)(?:\s+Tier-[12])?(?:\s+20\d{2})?)\s+(.+)$/i);
+        if(mEx){exBadge=mEx[1].trim(); exSub=mEx[2].trim();}
+        else{exBadge=qTag; exSub='';}
+      }
+    }else{
+      exBadge=f.badge||f.category||'MOCK';
+      exSub=curSetObj().name||'';
+    }
+    var langSegHtml='<div class="lang-seg" role="group" aria-label="Language">'+
+      '<button type="button" data-lang="en"'+(ST.lang==='en'?' class="on"':'')+'>EN</button>'+
+      '<button type="button" data-lang="hi"'+(ST.lang==='hi'?' class="on"':'')+'>हिंदी</button>'+
+      '<button type="button" data-lang="both"'+(ST.lang==='both'?' class="on"':'')+'>EN/HIN</button>'+
+    '</div>';
+    var cardBandHtml='<div class="qcard-band">'+
+      '<div class="qband-l"><span class="q-exam-pill">'+esc(exBadge)+'</span>'+(exSub?'<span class="q-exam-sub">'+esc(exSub)+'</span>':'')+'</div>'+
+      langSegHtml+
+    '</div>';
     var media=(!isHtml && q[8] && typeof q[8]==='object')?q[8]:null;
     var curIb=curSetObj().ib||null;
 
@@ -2240,13 +2362,15 @@ var FOLDERS = [];
         (expHtml?'<div class="body'+(isHtml?'':' plain')+'">'+expHtml+'</div>':'')+'</div>';
     }
 
-    $('qwrap').innerHTML='<div class="qcard">'+
-      '<div class="qtop"><div class="qtop-l">'+pillHtml+mkHtml+'</div>'+toolsHtml+'</div>'+
-      tagHtml+
-      psgHtml+
-      '<div class="qtext'+(isHtml?'':' plain')+'">'+qTextHtml+'</div>'+
-      '<div class="opts" id="opts">'+optsHtml+'</div>'+solHtml+
-    '</div>';
+    $('qwrap').innerHTML=metaStripHtml+
+      '<div class="qcard">'+
+        cardBandHtml+
+        '<div class="qcard-body">'+
+          psgHtml+
+          '<div class="qtext'+(isHtml?'':' plain')+'">'+qTextHtml+'</div>'+
+          '<div class="opts" id="opts">'+optsHtml+'</div>'+solHtml+
+        '</div>'+
+      '</div>';
 
     bindLangSegs($('qwrap'));
     hydratePackImgs($('qwrap'));
@@ -2286,18 +2410,39 @@ var FOLDERS = [];
     var r=$('navrow'), i=ST.cur, N=ST.curQ.length;
     if(ST.rev){
       var L=ST.order, p=L.indexOf(i);
-      r.innerHTML='<button class="nb" id="bPrev"'+(p<=0?' disabled':'')+'>'+tr('prev')+'</button>'+
+      r.innerHTML='<div class="row">'+
+        '<button class="nb" id="bPrev"'+(p<=0?' disabled':'')+'>‹ '+tr('prev')+'</button>'+
         '<div class="counter">'+(p+1)+' / '+L.length+'</div>'+
-        '<button class="nb dark" id="bNext"'+(p>=L.length-1?' disabled':'')+'>'+tr('next')+'</button>';
+        '<button class="nb save" id="bNext"'+(p>=L.length-1?' disabled':'')+'>'+tr('next')+' ›</button>'+
+      '</div>';
       $('bPrev').onclick=function(){if(p>0){ST.cur=L[p-1];renderQuestion();window.scrollTo(0,0);}};
       $('bNext').onclick=function(){if(p<L.length-1){ST.cur=L[p+1];renderQuestion();window.scrollTo(0,0);}};
       return;
     }
-    var last=i>=N-1, answered=ST.ans[i]>=0;
-    var nl=last?tr('finish'):(ST.mode==='quiz'&&!answered?tr('skip'):tr('next'));
-    r.innerHTML='<button class="nb" id="bPrev"'+(i===0?' disabled':'')+'>'+tr('prev')+'</button>'+
-      '<button class="nb" id="bSub">'+tr('submit')+'</button>'+
-      '<button class="nb dark" id="bNext">'+nl+'</button>';
+    var last=i>=N-1, answered=ST.ans[i]>=0, marked=!!(ST.mark&&ST.mark[i]);
+    var canClear=(ST.mode==='test' && answered);
+    var nl=last?(tr('finish')+' ✓'):(ST.mode==='quiz'?(answered?(tr('next')+' ›'):(tr('skip')+' ›')):tr('saveNext'));
+    r.innerHTML=
+      '<div class="row">'+
+        '<button type="button" class="nb sm'+(marked?' mark-on':'')+'" id="bMark">'+(marked?tr('marked'):tr('mark'))+'</button>'+
+        '<button type="button" class="nb sm" id="bClear"'+(canClear?'':' disabled')+'>'+tr('clear')+'</button>'+
+        '<button type="button" class="nb sm sub-ok" id="bSub">'+tr('submit')+'</button>'+
+      '</div>'+
+      '<div class="row2">'+
+        '<button type="button" class="nb" id="bPrev"'+(i===0?' disabled':'')+'>‹ '+tr('prev')+'</button>'+
+        '<button type="button" class="nb save" id="bNext">'+nl+'</button>'+
+      '</div>';
+    $('bMark').onclick=function(){
+      ST.mark[i]=!ST.mark[i];
+      toast(ST.mark[i]?(uiLang()==='hi'?'★ रिव्यू के लिए मार्क किया':'★ Marked for review'):(uiLang()==='hi'?'मार्क हटाया गया':'Mark removed'));
+      renderQuestion();
+    };
+    $('bClear').onclick=function(){
+      if(ST.mode==='test' && ST.ans[i]>=0){
+        ST.ans[i]=-1;
+        renderQuestion();
+      }
+    };
     $('bPrev').onclick=function(){if(i>0){ST.cur=i-1;renderQuestion();window.scrollTo(0,0);}};
     $('bNext').onclick=function(){if(last)openSubmit();else{ST.cur=i+1;renderQuestion();window.scrollTo(0,0);}};
     $('bSub').onclick=openSubmit;
@@ -2313,6 +2458,7 @@ var FOLDERS = [];
         if(ST.rev||ST.mode==='quiz') c+=(qStat(i)==='ok'?' ans':' bad');
         else c+=' ans';
       }else if(ST.seen[i]) c+=' un';
+      if(ST.mark && ST.mark[i]) c+=' mrk';
       if(i===ST.cur) c+=' cur';
       h+='<button type="button" class="'+c+'" data-i="'+i+'">'+(i+1)+'</button>';
     }
