@@ -1,0 +1,19 @@
+SHINCHAN TEST SERIES — FAST-DEPLOY v5 (267 FILES instead of 12,688!)
+====================================================================
+
+WHY v4 FAILED TO DEPLOY IN CLOUDFLARE DASHBOARD:
+  v4 had 12,688 individual files (12,461 tiny ~1 KB WebP images).
+  Browser-based Direct Upload in Cloudflare hangs/stalls while unzipping,
+  hashing, and batch-uploading 12,000+ tiny files.
+
+WHAT CHANGED IN v5:
+  - ALL 12,461 WebP diagrams packed (zero quality loss, byte-for-byte identical!)
+    into just 35 binary shards (<= 1.2 MB each) + 5 tiny .idx.gz maps inside imgpacks/!
+  - Total files dropped from 12,688 -> ~267 files (98% fewer files!).
+  - Every single feature from v4 is preserved:
+      * ALL SSC EXAMS SUBJECT CHAPTERWISE PYQ's pinned #1 by default
+      * Folder Pin / Unpin button on every folder card
+      * Hidden Admin Panel (?admin=1, #admin, or 5 rapid taps on logo / footer)
+      * Reliable Clipboard Copy + VIP Key Auto-Unlock + In-Memory Fallback
+      * 24h Access Key Gate (vplink.in/RrkE) + Supabase Ready schema
+      * Service Worker bumped to sts-shell-v10
