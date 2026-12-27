@@ -1,14 +1,23 @@
 'use strict';
-var SHELL_CACHE = 'sts-shell-v18';
+var SHELL_CACHE = 'sts-shell-v19';
 var DATA_CACHE = 'sts-data-v1';
-var SHELL_URLS = ['./', './index.html', './folders_v7.gz', './unlock.html', './gatecfg.js', './manifest.json', './assets/logo.png'];
+var SHELL_URLS = ['./', './folders_v7.gz', './gatecfg.js', './manifest.json', './assets/logo.png'];
+
+function cleanResponse(res) {
+  if (!res || !res.redirected) return res;
+  return new Response(res.body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers: res.headers
+  });
+}
 
 self.addEventListener('install', function(e) {
   e.waitUntil(
     caches.open(SHELL_CACHE).then(function(c) {
       return Promise.all(SHELL_URLS.map(function(u) {
         return fetch(u, { cache: 'no-store', credentials: 'same-origin' }).then(function(res) {
-          if (res && res.ok) return c.put(u, res);
+          if (res && res.ok) return c.put(u, cleanResponse(res));
         }).catch(function() {});
       }));
     }).then(function() { return self.skipWaiting(); })
@@ -41,17 +50,21 @@ self.addEventListener('fetch', function(e) {
   if (url.origin !== self.location.origin) return;
 
   var p = url.pathname;
-  // Network-first with cache:'no-store' for HTML, folders index, unlock, config & manifest
+  // Never intercept unlock page (Cloudflare Pages 308 redirects /unlock.html -> /unlock,
+  // which causes Chrome ERR_FAILED if intercepted by a Service Worker!)
+  if (p.indexOf('unlock') >= 0) return;
+
+  // Network-first with redirect-safe response for HTML, folders index, config & manifest
   if (p.endsWith('/') || p.endsWith('/index.html') || p.endsWith('/manifest.json') ||
-      p.indexOf('folders') >= 0 || p.endsWith('/unlock.html') || p.endsWith('/unlock') ||
-      p.endsWith('/gatecfg.js')) {
+      p.indexOf('folders') >= 0 || p.endsWith('/gatecfg.js')) {
     e.respondWith(
       fetch(req.url, { cache: 'no-store', credentials: 'same-origin' }).then(function(res) {
-        if (res && res.ok) {
-          var clone = res.clone();
+        var safe = cleanResponse(res);
+        if (safe && safe.ok) {
+          var clone = safe.clone();
           caches.open(SHELL_CACHE).then(function(c) { c.put(req, clone); });
         }
-        return res;
+        return safe;
       }).catch(function() {
         return caches.match(req);
       })
@@ -74,4 +87,4 @@ self.addEventListener('fetch', function(e) {
     );
   }
 });
-// v18-pages
+// v19-chrome-unlock-fix
