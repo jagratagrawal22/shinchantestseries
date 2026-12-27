@@ -8,7 +8,7 @@
       site pure Static Mode me bina kisi error ke chalegi.
    ========================================================================= */
 
-window.SSC_SHOP_URL = "https://vplink.in/I85H";
+window.SSC_SHOP_URL = "https://vplink.in/qT8SsP";
 
 window.SSC_GATECFG = {
   shopUrl:       window.SSC_SHOP_URL,
