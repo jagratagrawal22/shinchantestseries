@@ -5079,10 +5079,13 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
   function getSbSess(){try{return JSON.parse(lsGet(SB_SESS_K)||'null');}catch(e){return null;}}
   function setSbSess(s){if(s)lsSet(SB_SESS_K,JSON.stringify(s)); else lsDel(SB_SESS_K);}
 
-  var SITE_CFG={ads_enabled:true, shop_url:(window.SSC_SHOP_URL||'https://vplink.in/RrkE'), default_pinned_folder:'all-ssc-exams-subject-chapterwise-pyqs', announcement:''};
+  var SITE_CFG={ads_enabled:true, shop_url:(window.SSC_SHOP_URL||'https://vplink.in/9jJG'), default_pinned_folder:'all-ssc-exams-subject-chapterwise-pyqs', announcement:''};
   try{
     var lc=JSON.parse(lsGet(CFG_LOCAL_K)||'null');
-    if(lc)Object.assign(SITE_CFG,lc);
+    if(lc){
+      if(lc.shop_url==='https://vplink.in/RrkE')lc.shop_url=window.SSC_SHOP_URL||'https://vplink.in/9jJG';
+      Object.assign(SITE_CFG,lc);
+    }
   }catch(e){}
   function saveLocalCfg(){lsSet(CFG_LOCAL_K,JSON.stringify(SITE_CFG));}
 
@@ -5855,3 +5858,4 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
 </body>
 
 </html>
+<!-- v17-pages -->

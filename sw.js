@@ -1,5 +1,5 @@
 'use strict';
-var SHELL_CACHE = 'sts-shell-v16';
+var SHELL_CACHE = 'sts-shell-v17';
 var DATA_CACHE = 'sts-data-v1';
 var SHELL_URLS = ['./', './index.html', './folders_v7.gz', './unlock.html', './gatecfg.js', './manifest.json', './assets/logo.png'];
 
@@ -41,9 +41,10 @@ self.addEventListener('fetch', function(e) {
   if (url.origin !== self.location.origin) return;
 
   var p = url.pathname;
-  // Network-first with cache:'no-store' for HTML, folders index, config & manifest
+  // Network-first with cache:'no-store' for HTML, folders index, unlock, config & manifest
   if (p.endsWith('/') || p.endsWith('/index.html') || p.endsWith('/manifest.json') ||
-      p.indexOf('folders') >= 0 || p.endsWith('/unlock.html') || p.endsWith('/gatecfg.js')) {
+      p.indexOf('folders') >= 0 || p.endsWith('/unlock.html') || p.endsWith('/unlock') ||
+      p.endsWith('/gatecfg.js')) {
     e.respondWith(
       fetch(req.url, { cache: 'no-store', credentials: 'same-origin' }).then(function(res) {
         if (res && res.ok) {
@@ -73,3 +74,4 @@ self.addEventListener('fetch', function(e) {
     );
   }
 });
+// v17-pages
