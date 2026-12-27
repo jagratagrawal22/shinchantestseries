@@ -1,3 +1,4 @@
+# Cloudflare Pages headers — shinchantestseries.pages.dev (v18)
 /*
   Cache-Control: public, max-age=0, must-revalidate
 
@@ -19,7 +20,11 @@
 
 /unlock.html
   ! Cache-Control
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: no-store, no-cache, max-age=0, must-revalidate
+
+/unlock
+  ! Cache-Control
+  Cache-Control: no-store, no-cache, max-age=0, must-revalidate
 
 /gatecfg.js
   ! Cache-Control

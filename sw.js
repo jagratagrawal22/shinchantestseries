@@ -1,5 +1,5 @@
 'use strict';
-var SHELL_CACHE = 'sts-shell-v17';
+var SHELL_CACHE = 'sts-shell-v18';
 var DATA_CACHE = 'sts-data-v1';
 var SHELL_URLS = ['./', './index.html', './folders_v7.gz', './unlock.html', './gatecfg.js', './manifest.json', './assets/logo.png'];
 
@@ -74,4 +74,4 @@ self.addEventListener('fetch', function(e) {
     );
   }
 });
-// v17-pages
+// v18-pages

@@ -1,14 +1,14 @@
 /* =========================================================================
    SHINCHAN TEST SERIES — GATE, ADMIN & SUPABASE CONFIG (Cloudflare Pages)
    =========================================================================
-   1) SSC_SHOP_URL: vplink.in short link (Destination: https://shinchan.testseries45.pages.dev/unlock.html).
+   1) SSC_SHOP_URL: vplink.in short link (Destination: https://shinchantestseries.pages.dev/unlock.html).
    2) adminPassHash: Static-mode Admin passcode ka SHA-256 hash.
       Default passcode: SHINCHAN@2026
    3) STS_SUPABASE: Optional Free Backend (Supabase) — khali chhodne par
       site pure Static Mode me bina kisi error ke chalegi.
    ========================================================================= */
 
-window.SSC_SHOP_URL = "https://vplink.in/9jJG";
+window.SSC_SHOP_URL = "https://vplink.in/I85H";
 
 window.SSC_GATECFG = {
   shopUrl:       window.SSC_SHOP_URL,
@@ -25,4 +25,4 @@ window.STS_SUPABASE = {
   url:     "",  // Example: "https://xxxxxxxx.supabase.co"
   anonKey: ""   // Public anon key ONLY (never service_role key!)
 };
-// v17-pages
+// v18-pages
