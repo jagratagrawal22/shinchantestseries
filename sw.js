@@ -1,5 +1,5 @@
 'use strict';
-var SHELL_CACHE = 'sts-shell-v19';
+var SHELL_CACHE = 'sts-shell-v20';
 var DATA_CACHE = 'sts-data-v1';
 var SHELL_URLS = ['./', './folders_v7.gz', './gatecfg.js', './manifest.json', './assets/logo.png'];
 
@@ -87,4 +87,4 @@ self.addEventListener('fetch', function(e) {
     );
   }
 });
-// v19-chrome-unlock-fix
+// v20-vocab-pro
