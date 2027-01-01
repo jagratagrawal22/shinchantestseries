@@ -493,6 +493,25 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
 .sol-pts ul{margin:0;padding-left:18px;font-size:calc(var(--qz) - 2px);line-height:1.55}
 .sol-pts li{margin:3px 0}
 .cat-row.sub-pills{margin-top:-2px;margin-bottom:12px}
+.era-bar{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+  margin:0 0 14px;
+}
+.era-col{
+  border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:14px;padding:10px 6px;cursor:pointer;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  box-shadow:var(--shadow-sm);transition:border-color .15s,background .15s,color .15s,transform .1s;
+  min-width:0;
+}
+.era-col:hover{border-color:var(--acc)}
+.era-col:active{transform:scale(.97)}
+.era-col b{font-size:13.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.era-col span{font-size:11px;font-weight:600;color:var(--muted);font-family:var(--mono);line-height:1.15}
+.era-col.on{background:var(--save-bg);border-color:var(--save-bg);color:var(--save-ink);box-shadow:0 6px 16px color-mix(in srgb,var(--save-bg) 32%,transparent)}
+.era-col.on span{color:var(--save-ink);opacity:.9}
+.topic-card.dim-empty{opacity:.58}
+@media (max-width:380px){.era-bar{gap:6px}.era-col{padding:9px 4px;border-radius:12px}.era-col b{font-size:12px}.era-col span{font-size:10px}}
 
 /* ---------- Design 3: Soft Pearl Glass, Story Rings, Rapid Drill & Floating Dock ---------- */
 .hub-wrap{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
@@ -1189,6 +1208,7 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
 
   <main class="hub-wrap">
     <div class="hero-banner" id="folderBanner"></div>
+    <div class="era-bar" id="topicEraBar" hidden></div>
     <div class="search-wrap">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input type="search" class="search-in" id="topicSearch" placeholder="Search subject or topic...">
@@ -1217,6 +1237,7 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
 
   <main class="hub-wrap">
     <div class="hero-banner" id="topicBanner"></div>
+    <div class="era-bar" id="setEraBar" hidden></div>
     <div class="search-wrap" id="setSearchWrap" hidden>
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input type="search" class="search-in" id="setSearch" placeholder="Search set or date...">
@@ -1601,23 +1622,24 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     return BANK_PROM[id];
   }
 
-  var PASSAGES_CACHE=null, PASSAGES_PROM=null;
-  function loadPassages(){
+  var PASSAGES_MAP={}, PASSAGES_PROM_MAP={};
+  function loadPassages(pf){
+    var key=pf||'PM_PASSAGES';
     if(window.SSC_KEY && !window.SSC_KEY.hasAccess()){
       window.SSC_KEY.openUnlock(false);
       return Promise.reject(new Error('24-hour Access Key required.'));
     }
-    if(PASSAGES_CACHE)return Promise.resolve(PASSAGES_CACHE);
-    if(PASSAGES_PROM)return PASSAGES_PROM;
-    PASSAGES_PROM=fetchGzJson('data/PM_PASSAGES.gz').then(function(arr){
-      PASSAGES_CACHE=arr;
-      PASSAGES_PROM=null;
+    if(PASSAGES_MAP[key])return Promise.resolve(PASSAGES_MAP[key]);
+    if(PASSAGES_PROM_MAP[key])return PASSAGES_PROM_MAP[key];
+    PASSAGES_PROM_MAP[key]=fetchGzJson('data/'+key+'.gz').then(function(arr){
+      PASSAGES_MAP[key]=arr;
+      delete PASSAGES_PROM_MAP[key];
       return arr;
     },function(err){
-      PASSAGES_PROM=null;
+      delete PASSAGES_PROM_MAP[key];
       throw err;
     });
-    return PASSAGES_PROM;
+    return PASSAGES_PROM_MAP[key];
   }
 
   /* ---------- HTML Bilingual Filter Helper ---------- */
@@ -1843,20 +1865,20 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
   }
   function getDefaultTopId(){
     var cfg=(window.STS_ADMIN&&window.STS_ADMIN.getConfig)?window.STS_ADMIN.getConfig():null;
-    return (cfg&&cfg.default_pinned_folder)||'all-ssc-exams-subject-chapterwise-pyqs';
+    return (cfg&&cfg.default_pinned_folder)||'ssc-question-bank-60k';
   }
   function sortFoldersByPin(arr){
     var defId=getDefaultTopId();
-    var secId='rrb-ntpc-grad-ug-2025-26-chapterwise';
+    var rankIds=[defId,'all-ssc-exams-subject-chapterwise-pyqs','rrb-ntpc-grad-ug-2025-26-chapterwise'];
     return arr.slice().sort(function(a,b){
       var pa=PINS.indexOf(a.id), pb=PINS.indexOf(b.id);
       if(pa>=0 && pb>=0)return pa-pb;
       if(pa>=0)return -1;
       if(pb>=0)return 1;
-      if(a.id===defId && b.id!==defId)return -1;
-      if(b.id===defId && a.id!==defId)return 1;
-      if(a.id===secId && b.id!==secId)return -1;
-      if(b.id===secId && a.id!==secId)return 1;
+      var ra=rankIds.indexOf(a.id), rb=rankIds.indexOf(b.id);
+      if(ra>=0 && rb>=0)return ra-rb;
+      if(ra>=0)return -1;
+      if(rb>=0)return 1;
       return FOLDERS.indexOf(a)-FOLDERS.indexOf(b);
     });
   }
@@ -2032,7 +2054,7 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
 
   function shareSite(){
     var url=location.origin+location.pathname;
-    var txt='SHINCHAN TEST SERIES — 16 Folders, 6,374 Sets & 1,50,089+ Free SSC/Railway PYQs: '+url;
+    var txt='SHINCHAN TEST SERIES — 17 Folders, 9,024 Sets & 2,10,650+ Free SSC/Railway PYQs: '+url;
     if(navigator.share){
       navigator.share({title:'SHINCHAN TEST SERIES',text:txt,url:url}).catch(function(){});
     }else if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -2083,6 +2105,7 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     fi:0,
     subIdx:-1,
     topicGrp:'All',
+    yearEra:'all',
     ti:0,
     setExam:'All',
     si:0,
@@ -2353,6 +2376,7 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
 
   /* ---------- HOME, STORY RINGS, RAPID DRILL, PINNED, PROGRESS & PROFILE ---------- */
   var FOLDER_ICONS={
+    'ssc-question-bank-60k':'🏆',
     'all-ssc-exams-subject-chapterwise-pyqs':'🏆',
     'thundertest-ssc-cgl':'⚡',
     'rrb-ntpc-grad-ug-2025-26-chapterwise':'🚆',
@@ -3256,9 +3280,60 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
   });
 
   /* ---------- FOLDER / SUBJECTS / TOPICS SCREEN ---------- */
+  function eraMatch(f,s){
+    if(!f || !f.hasYearFilter || !ST.yearEra || ST.yearEra==='all')return true;
+    return s.era===ST.yearEra;
+  }
+  function calcEraCounts(f,topicIndices){
+    var c={all:0,new:0,old:0};
+    var list=topicIndices||f.topics.map(function(_,i){return i;});
+    for(var i=0;i<list.length;i++){
+      var t=f.topics[list[i]];
+      if(!t)continue;
+      for(var j=0;j<t.sets.length;j++){
+        var s=t.sets[j], n=s.n||0;
+        c.all+=n;
+        if(s.era==='new')c.new+=n;
+        else if(s.era==='old')c.old+=n;
+      }
+    }
+    return c;
+  }
+  function renderEraBar(elId,f,topicIndices,onChange){
+    var bar=$(elId);
+    if(!bar)return;
+    if(!f || !f.hasYearFilter){
+      bar.hidden=true;
+      bar.innerHTML='';
+      return;
+    }
+    var cnt=calcEraCounts(f,topicIndices);
+    var opts=[
+      {k:'all', lbl:'All', n:cnt.all},
+      {k:'new', lbl:'2025-26', n:cnt.new},
+      {k:'old', lbl:'2025 से पहले', n:cnt.old}
+    ];
+    bar.hidden=false;
+    bar.innerHTML=opts.map(function(o){
+      return '<button type="button" class="era-col'+(ST.yearEra===o.k?' on':'')+'" data-era="'+o.k+'" aria-pressed="'+(ST.yearEra===o.k?'true':'false')+'">'+
+        '<b>'+o.lbl+'</b>'+
+        '<span>'+o.n.toLocaleString('en-IN')+' '+tr('qs')+'</span>'+
+      '</button>';
+    }).join('');
+    Array.prototype.forEach.call(bar.querySelectorAll('[data-era]'),function(btn){
+      btn.addEventListener('click',function(){
+        var nv=btn.getAttribute('data-era');
+        if(nv===ST.yearEra)return;
+        ST.yearEra=nv;
+        onChange();
+      });
+    });
+  }
+
   function openFolder(fi){
     ST.fi=fi;
     ST.subIdx=-1;
+    ST.yearEra='all';
     var f=FOLDERS[fi];
     if(f.directSets){
       ST.ti=0;
@@ -3276,9 +3351,14 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
 
   function renderTopicCard(ti,displayNum){
     var f=FOLDERS[ST.fi], t=f.topics[ti];
-    var doneCount=0;
-    for(var s=0;s<t.sets.length;s++){if(PROG[setKey(ST.fi,ti,s)])doneCount++;}
-    var doneBadge=doneCount?' • <span style="color:var(--ok-ink);font-weight:700">✓ '+doneCount+'/'+t.sets.length+'</span>':'';
+    var mSets=0, mQs=0, doneCount=0;
+    for(var s=0;s<t.sets.length;s++){
+      if(!eraMatch(f,t.sets[s]))continue;
+      mSets++;
+      mQs+=(t.sets[s].n||0);
+      if(PROG[setKey(ST.fi,ti,s)])doneCount++;
+    }
+    var doneBadge=doneCount?' • <span style="color:var(--ok-ink);font-weight:700">✓ '+doneCount+'/'+mSets+'</span>':'';
     var pgBadge=t.pg?' • '+esc(t.pg):'';
     var sub=altName(t);
     var icHtml=t.icon?'<div class="t-ic subj">'+t.icon+'</div>':'<div class="t-ic">'+pad(displayNum)+'</div>';
@@ -3286,7 +3366,7 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
       icHtml+
       '<div class="t-body"><div class="t-name">'+esc(dispName(t))+'</div>'+
       (sub?'<div class="t-hi">'+esc(sub)+'</div>':'')+
-      '<div class="t-meta">'+t._q.toLocaleString('en-IN')+' '+tr('qs')+' • '+t.sets.length+' '+tr('sets')+pgBadge+doneBadge+'</div></div>'+
+      '<div class="t-meta">'+mQs.toLocaleString('en-IN')+' '+tr('qs')+' • '+mSets+' '+tr('sets')+pgBadge+doneBadge+'</div></div>'+
       '<span class="t-arr">›</span></button>';
   }
 
@@ -3298,7 +3378,15 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
       $('topicFilterRow').hidden=true;
       $('topicSearch').placeholder=tr('searchSubj');
       $('topicsTopTitle').textContent=f.name;
-      $('topicsTopSub').textContent=f.sections.length+' '+tr('subjects')+' • '+f.topics.length+' '+tr('chapters');
+
+      var visCh=0, visSets=0, visQs=0;
+      f.topics.forEach(function(t){
+        var ts=0, tq=0;
+        for(var j=0;j<t.sets.length;j++){if(eraMatch(f,t.sets[j])){ts++; tq+=(t.sets[j].n||0);}}
+        if(ts>0){visCh++; visSets+=ts; visQs+=tq;}
+      });
+
+      $('topicsTopSub').textContent=f.sections.length+' '+tr('subjects')+' • '+visCh+' '+tr('chapters');
       var biBadge=f.bilingual?'<span class="badge-ok">🌐 '+tr('bilingual')+'</span>':'';
       $('folderBanner').innerHTML=
         '<div class="hero-top" style="margin-bottom:10px"><div class="fcard3-logo" style="width:50px;height:50px">'+getFolderLogoSvg(f.id,f.category,f.name)+'</div><div style="min-width:0;flex:1"><div class="fc-badges-l" style="margin-bottom:5px"><span class="badge-acc">'+esc(f.badge||f.category)+'</span>'+biBadge+'</div>'+
@@ -3306,20 +3394,24 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
         '<p style="margin:0 0 12px">'+esc(f.subtitle||'')+'</p>'+
         '<div class="meta-inline">'+
           '<span class="chip">📚 '+f.sections.length+' '+tr('subjects')+'</span>'+
-          '<span class="chip">📂 '+f.topics.length+' '+tr('chapters')+'</span>'+
-          '<span class="chip">📝 '+f._sets.toLocaleString('en-IN')+' '+tr('sets')+'</span>'+
-          '<span class="chip">🎯 '+f._q.toLocaleString('en-IN')+' '+tr('qs')+'</span>'+
+          '<span class="chip">📂 '+visCh+' '+tr('chapters')+'</span>'+
+          '<span class="chip">📝 '+visSets.toLocaleString('en-IN')+' '+tr('sets')+'</span>'+
+          '<span class="chip">🎯 '+visQs.toLocaleString('en-IN')+' '+tr('qs')+'</span>'+
           '<span class="chip">+'+f.pos+' / −'+f.neg+'</span>'+
         '</div>';
+
+      renderEraBar('topicEraBar',f,null,renderTopics);
 
       if(q){
         var matched=[];
         f.topics.forEach(function(t,ti){
+          var hasAny=t.sets.some(function(s){return eraMatch(f,s);});
+          if(!hasAny)return;
           var hay=(t.name+' '+(t.hi||'')+' '+(t.pg||'')).toLowerCase();
           if(hay.indexOf(q)>=0)matched.push(ti);
         });
         $('topicsLabel').textContent=tr('matchingChapters');
-        $('topicsCountLabel').textContent=matched.length+' / '+f.topics.length;
+        $('topicsCountLabel').textContent=matched.length+' / '+visCh;
         if(!matched.length){$('topicGrid').innerHTML='<div class="empty-box" style="grid-column:1/-1">No matching chapters found.</div>';return;}
         $('topicGrid').innerHTML=matched.map(function(ti,k){return renderTopicCard(ti,k+1);}).join('');
         Array.prototype.forEach.call($('topicGrid').querySelectorAll('[data-ti]'),function(b){
@@ -3335,23 +3427,35 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
       $('topicsLabel').textContent=tr('allSubjects');
       $('topicsCountLabel').textContent=f.sections.length+' '+tr('subjects');
       $('topicGrid').innerHTML=f.sections.map(function(sec,sbi){
-        var doneSets=0;
+        var sCh=0, sSets=0, sQs=0, doneSets=0;
         sec.ch.forEach(function(ci){
-          var t=f.topics[ci];
-          for(var s=0;s<t.sets.length;s++){if(PROG[setKey(ST.fi,ci,s)])doneSets++;}
+          var t=f.topics[ci], cs=0;
+          for(var s=0;s<t.sets.length;s++){
+            if(!eraMatch(f,t.sets[s]))continue;
+            cs++; sSets++; sQs+=(t.sets[s].n||0);
+            if(PROG[setKey(ST.fi,ci,s)])doneSets++;
+          }
+          if(cs>0)sCh++;
         });
-        var doneBadge=doneSets?' • <span style="color:var(--ok-ink);font-weight:700">✓ '+doneSets+'/'+sec._sets+'</span>':'';
+        var doneBadge=doneSets?' • <span style="color:var(--ok-ink);font-weight:700">✓ '+doneSets+'/'+sSets+'</span>':'';
         var ic=sec.icon||SUBJ_ICONS[sec.name]||'📚';
         var sub=altName(sec);
-        return '<button type="button" class="topic-card" data-sbi="'+sbi+'">'+
+        var metaLine=sSets>0
+          ?(sCh+' '+tr('chapters')+' • '+sSets+' '+tr('sets')+' • '+sQs.toLocaleString('en-IN')+' '+tr('qs')+doneBadge)
+          :(uiLang()==='hi'?'0 प्रश्न • 2025-26 में उपलब्ध':'0 Qs • Available in 2025-26');
+        return '<button type="button" class="topic-card'+(sSets===0?' dim-empty':'')+'" data-sbi="'+sbi+'" data-empty="'+(sSets===0?'1':'0')+'">'+
           '<div class="t-ic subj">'+ic+'</div>'+
           '<div class="t-body"><div class="t-name">'+esc(dispName(sec))+'</div>'+
           (sub?'<div class="t-hi">'+esc(sub)+'</div>':'')+
-          '<div class="t-meta">'+sec.ch.length+' '+tr('chapters')+' • '+sec._sets+' '+tr('sets')+' • '+sec._q.toLocaleString('en-IN')+' '+tr('qs')+doneBadge+'</div></div>'+
+          '<div class="t-meta">'+metaLine+'</div></div>'+
           '<span class="t-arr">›</span></button>';
       }).join('');
       Array.prototype.forEach.call($('topicGrid').querySelectorAll('[data-sbi]'),function(b){
         b.addEventListener('click',function(){
+          if(b.getAttribute('data-empty')==='1'){
+            toast(uiLang()==='hi'?'इस सेक्शन के प्रश्न 2025-26 / All में उपलब्ध हैं!':'These questions are available under All / 2025-26!');
+            return;
+          }
           ST.subIdx=parseInt(b.getAttribute('data-sbi'),10);
           ST.topicGrp='All';
           $('topicSearch').value='';
@@ -3366,7 +3470,6 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     $('topicSearch').placeholder=tr('searchTopic');
     var indices=[], titleTxt=f.name, subTxt=f.topics.length+' '+tr('topics')+' • '+f._sets+' '+tr('sets');
     var bannerTitle=f.name, bannerBadge='📁 '+(f.badge||f.category);
-    var totalCh=f.topics.length, totalSecSets=f._sets, totalSecQ=f._q;
 
     if(f.sections && ST.subIdx>=0){
       var sec=f.sections[ST.subIdx];
@@ -3375,10 +3478,17 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
       subTxt=f.name;
       bannerTitle=dispName(sec)+(altName(sec)?' ('+altName(sec)+')':'');
       bannerBadge=(sec.icon||SUBJ_ICONS[sec.name]||'📚')+' '+f.name;
-      totalCh=indices.length; totalSecSets=sec._sets; totalSecQ=sec._q;
     }else{
       for(var ii=0;ii<f.topics.length;ii++)indices.push(ii);
     }
+
+    var totalCh=0, totalSecSets=0, totalSecQ=0;
+    var eraIndices=indices.filter(function(ti){
+      var t=f.topics[ti], cs=0, cq=0;
+      for(var j=0;j<t.sets.length;j++){if(eraMatch(f,t.sets[j])){cs++; cq+=(t.sets[j].n||0);}}
+      if(cs>0){totalCh++; totalSecSets+=cs; totalSecQ+=cq; return true;}
+      return false;
+    });
 
     $('topicsTopTitle').textContent=titleTxt;
     $('topicsTopSub').textContent=subTxt;
@@ -3392,6 +3502,8 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
         '<span class="chip">🎯 '+totalSecQ.toLocaleString('en-IN')+' '+tr('qs')+'</span>'+
         '<span class="chip">+'+f.pos+' / −'+f.neg+'</span>'+
       '</div>';
+
+    renderEraBar('topicEraBar',f,indices,renderTopics);
 
     var tGroups=[];
     if(f.flatSections && f.sections && ST.subIdx>=0){
@@ -3419,16 +3531,22 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
       tfRow.innerHTML='';
     }
 
-    var list=indices.filter(function(ti){
+    var list=eraIndices.filter(function(ti){
       var t=f.topics[ti];
       if(tGroups.length>1 && ST.topicGrp!=='All' && t.grp!==ST.topicGrp)return false;
       if(!q)return true;
       return (t.name+' '+(t.hi||'')+' '+(t.grp||'')).toLowerCase().indexOf(q)>=0;
     });
     $('topicsLabel').textContent=f.sections?tr('allChapters'):tr('allTopics');
-    $('topicsCountLabel').textContent=list.length+' / '+indices.length;
+    $('topicsCountLabel').textContent=list.length+' / '+eraIndices.length;
 
-    if(!list.length){$('topicGrid').innerHTML='<div class="empty-box" style="grid-column:1/-1">No matching topics found.</div>';return;}
+    if(!list.length){
+      var emptyMsg=(f.hasYearFilter && ST.yearEra!=='all' && !q)
+        ?(uiLang()==='hi'?'इस ईयर कैटेगरी में कोई चैप्टर नहीं है — ऊपर All या 2025-26 चुनें।':'No chapters in this year filter — tap All or 2025-26 above.')
+        :'No matching topics found.';
+      $('topicGrid').innerHTML='<div class="empty-box" style="grid-column:1/-1">'+emptyMsg+'</div>';
+      return;
+    }
     $('topicGrid').innerHTML=list.map(function(ti,k){return renderTopicCard(ti,k+1);}).join('');
     Array.prototype.forEach.call($('topicGrid').querySelectorAll('[data-ti]'),function(b){
       b.addEventListener('click',function(){openTopic(parseInt(b.getAttribute('data-ti'),10));});
@@ -3465,16 +3583,20 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
   function renderSets(){
     var f=FOLDERS[ST.fi], t=f.topics[ST.ti], sz=f.setSize||25;
     var biB=f.bilingual?'<span class="badge-ok">🌐 '+tr('bilingual')+'</span>':'';
+    var eraAllList=t.sets.map(function(s,si){return{s:s,si:si};}).filter(function(x){return eraMatch(f,x.s);});
+    var eraQTotal=0;
+    eraAllList.forEach(function(x){eraQTotal+=(x.s.n||0);});
+
     if(f.directSets){
       $('setsTopTitle').textContent=f.name;
-      $('setsTopSub').textContent=t.sets.length+' '+tr('sets')+' • '+t._q.toLocaleString('en-IN')+' '+tr('qs');
+      $('setsTopSub').textContent=eraAllList.length+' '+tr('sets')+' • '+eraQTotal.toLocaleString('en-IN')+' '+tr('qs');
       $('topicBanner').innerHTML=
         '<div class="hero-top" style="margin-bottom:10px"><div class="fcard3-logo" style="width:50px;height:50px">'+getFolderLogoSvg(f.id,f.category,f.name)+'</div><div style="min-width:0;flex:1"><div class="fc-badges-l" style="margin-bottom:5px"><span class="badge-acc">'+esc(f.badge||f.category)+'</span>'+biB+'</div>'+
         '<h1 style="font-size:21px;margin:0">'+esc(f.name)+'</h1></div></div>'+
         '<p style="margin:0 0 12px">'+esc(f.subtitle||'')+'</p>'+
         '<div class="meta-inline">'+
-          '<span class="chip">📝 '+t.sets.length+' '+tr('sets')+'</span>'+
-          '<span class="chip">🎯 '+t._q.toLocaleString('en-IN')+' '+tr('qs')+'</span>'+
+          '<span class="chip">📝 '+eraAllList.length+' '+tr('sets')+'</span>'+
+          '<span class="chip">🎯 '+eraQTotal.toLocaleString('en-IN')+' '+tr('qs')+'</span>'+
           '<span class="chip">'+sz+' '+tr('qs')+' / Set</span>'+
           '<span class="chip">+'+f.pos+' / −'+f.neg+'</span>'+
         '</div>';
@@ -3490,16 +3612,18 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
         '<h1 style="font-size:22px;margin:0 0 6px">'+esc(dispName(t))+'</h1>'+
         altSub+
         '<div class="meta-inline">'+
-          '<span class="chip">📝 '+t.sets.length+' '+tr('sets')+'</span>'+
-          '<span class="chip">🎯 '+t._q.toLocaleString('en-IN')+' '+tr('qs')+'</span>'+
+          '<span class="chip">📝 '+eraAllList.length+' '+tr('sets')+'</span>'+
+          '<span class="chip">🎯 '+eraQTotal.toLocaleString('en-IN')+' '+tr('qs')+'</span>'+
           pgChip+
           '<span class="chip">+'+f.pos+' / −'+f.neg+'</span>'+
         '</div>';
     }
 
+    renderEraBar('setEraBar',f,[ST.ti],renderSets);
+
     var examList=[], seenEx={};
-    t.sets.forEach(function(s){
-      if(s.exam && !seenEx[s.exam]){seenEx[s.exam]=true; examList.push(s.exam);}
+    eraAllList.forEach(function(x){
+      if(x.s.exam && !seenEx[x.s.exam]){seenEx[x.s.exam]=true; examList.push(x.s.exam);}
     });
     var sfRow=$('setFilterRow');
     var useExamPills=(examList.length>1);
@@ -3522,12 +3646,12 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
       sfRow.innerHTML='';
     }
 
-    var showSearch=f.directSets || t.sets.length>10 || useExamPills;
+    var showSearch=f.directSets || eraAllList.length>10 || useExamPills;
     $('setSearchWrap').hidden=!showSearch;
     $('setSearch').placeholder=useExamPills?(uiLang()==='hi'?'सेट या परीक्षा खोजें...':'Search set or exam...'):tr('searchSet');
     var q=showSearch?$('setSearch').value.trim().toLowerCase():'';
 
-    var list=t.sets.map(function(s,si){return{s:s,si:si};}).filter(function(x){
+    var list=eraAllList.filter(function(x){
       if(useExamPills && ST.setExam!=='All' && x.s.exam!==ST.setExam)return false;
       if(!q)return true;
       var hay=(x.s.name+' '+(x.s.sub||'')+' '+(x.s.exam||'')).toLowerCase();
@@ -3535,22 +3659,29 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     });
 
     $('setsLabel').textContent=tr('selectSet');
-    $('setsCountLabel').textContent=list.length+' / '+t.sets.length+' '+tr('sets');
+    $('setsCountLabel').textContent=list.length+' / '+eraAllList.length+' '+tr('sets');
 
-    if(!list.length){$('setGrid').innerHTML='<div class="empty-box" style="grid-column:1/-1">No matching sets found.</div>';return;}
+    if(!list.length){
+      var emSets=(f.hasYearFilter && ST.yearEra!=='all' && !q)
+        ?(uiLang()==='hi'?'इस चैप्टर में इस ईयर कैटेगरी के प्रश्न नहीं हैं — ऊपर All चुनें।':'No sets for this year filter in this chapter — tap All above.')
+        :'No matching sets found.';
+      $('setGrid').innerHTML='<div class="empty-box" style="grid-column:1/-1">'+emSets+'</div>';
+      return;
+    }
 
     var PAGE_SZ=48;
-    var curKey=ST.fi+':'+ST.ti+':'+ST.setExam+':'+q;
+    var curKey=ST.fi+':'+ST.ti+':'+ST.yearEra+':'+ST.setExam+':'+q;
     if(ST._setPageKey!==curKey){ST._setPageKey=curKey; ST._setLimit=PAGE_SZ;}
     var shown=list.slice(0,ST._setLimit);
-    var cardsHtml=shown.map(function(x){
+    var cardsHtml=shown.map(function(x,dispIdx){
       var s=x.s, si=x.si;
       var p=PROG[setKey(ST.fi,ST.ti,si)];
       var statBadge=p?'<span class="badge-ok">✓ '+p.s+'/'+p.m+'</span>':'<span class="badge-soft">'+s.n+' '+tr('qs')+'</span>';
       var mins=Math.max(1,Math.round(setDurationSec(f,s)/60));
       var subHtml=s.sub?'<div class="set-sub">'+esc(s.sub)+'</div>':'';
+      var setTitle=(f.hasYearFilter && ST.yearEra!=='all')?('Set '+(dispIdx+1)):s.name;
       return '<button type="button" class="set-card" data-si="'+si+'">'+
-        '<div class="set-head"><span class="set-num">'+esc(s.name)+'</span>'+statBadge+'</div>'+
+        '<div class="set-head"><span class="set-num">'+esc(setTitle)+'</span>'+statBadge+'</div>'+
         subHtml+
         '<div class="set-range">'+s.n+' '+tr('qs')+' • '+mins+' '+tr('min')+'</div>'+
         '<div class="set-foot"><span>'+fmtMarks(s.n*f.pos)+' '+tr('marks')+'</span><span>Start →</span></div>'+
@@ -3636,7 +3767,7 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     sb.disabled=true; sb.textContent=tr('loading');
     if(s.ib)loadImgPack(s.ib).catch(function(){});
     var loads=[loadBank(s.bk)];
-    if(s.psg)loads.push(loadPassages());
+    if(s.psg)loads.push(loadPassages(FOLDERS[ST.fi]&&FOLDERS[ST.fi].psgFile));
     var skey=setKey(ST.fi,ST.ti,ST.si);
     if(window.STS_ADMIN&&window.STS_ADMIN.fetchSetEdit){loads.push(window.STS_ADMIN.fetchSetEdit(skey).catch(function(){return null;}));}
     Promise.all(loads).then(function(res){
@@ -3791,8 +3922,9 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
 
     /* Optional Reading Comprehension / Cloze Passage box */
     var psgHtml='';
-    if(media && media.p!=null && PASSAGES_CACHE && PASSAGES_CACHE[media.p]){
-      var po=PASSAGES_CACHE[media.p];
+    var curPsgArr=PASSAGES_MAP[(f&&f.psgFile)||'PM_PASSAGES']||PASSAGES_MAP['PM_PASSAGES']||null;
+    if(media && media.p!=null && curPsgArr && curPsgArr[media.p]){
+      var po=curPsgArr[media.p];
       var pTitle=(po.t===1)?(uiLang()==='hi'?'📄 गद्यांश (Reading Passage)':'📄 Reading Passage'):(uiLang()==='hi'?'📄 क्लोज़ पैसेज (Cloze Passage)':'📄 Cloze Passage');
       psgHtml='<div class="psg-box"><div class="psg-hdr"><span>'+pTitle+'</span></div><div class="psg-body">'+esc(po.x||'')+'</div></div>';
     }
@@ -3812,7 +3944,11 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
         qTextHtml=qEnT?fmtRich(qEnT):((!media||media.i==null)&&qHiT?fmtRich(qHiT):'');
       }
       if(media && media.i!=null && curIb){
-        qTextHtml+='<div class="qimg-wrap">'+imgTagHtml(curIb,media.i,'','Question Diagram')+'</div>';
+        if(Array.isArray(media.i)){
+          qTextHtml+='<div class="qimg-wrap">'+media.i.map(function(mid){return imgTagHtml(curIb,mid,'','Question Diagram');}).join('')+'</div>';
+        }else{
+          qTextHtml+='<div class="qimg-wrap">'+imgTagHtml(curIb,media.i,'','Question Diagram')+'</div>';
+        }
       }
     }
 
@@ -3833,7 +3969,8 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
       if(isHtml){
         optContent=renderHtmlLang(o,ST.lang);
       }else if(optImgs && optImgs[n]!=null){
-        optContent=imgTagHtml(curIb,optImgs[n],'oimg','Option '+LET.charAt(n));
+        var oExtra=(o&&String(o).trim())?('<div style="margin-top:4px">'+fmtRich(o)+'</div>'):'';
+        optContent=imgTagHtml(curIb,optImgs[n],'oimg','Option '+LET.charAt(n))+oExtra;
       }else{
         if(ST.lang==='hi' && optsHi && optsHi[n]) optContent=fmtRich(optsHi[n]);
         else if(ST.lang==='both' && optsHi && optsHi[n] && optsHi[n]!==o) optContent=fmtRich(o)+'<span class="bi-hi-opt">'+fmtRich(optsHi[n])+'</span>';
@@ -4159,7 +4296,7 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     var s=curSetObj();
     if(s.ib)loadImgPack(s.ib).catch(function(){});
     var loads=[loadBank(s.bk)];
-    if(s.psg)loads.push(loadPassages());
+    if(s.psg)loads.push(loadPassages(FOLDERS[ST.fi]&&FOLDERS[ST.fi].psgFile));
     var skey=setKey(ST.fi,ST.ti,ST.si);
     if(window.STS_ADMIN&&window.STS_ADMIN.fetchSetEdit){loads.push(window.STS_ADMIN.fetchSetEdit(skey).catch(function(){return null;}));}
     Promise.all(loads).then(function(res){
@@ -4312,7 +4449,7 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
         '</div>';
       return;
     }
-    fetchGzJson('folders_v7.gz?v=8',true).then(function(arr){
+    fetchGzJson('folders_v7.gz?v=9',true).then(function(arr){
       initFolders(arr);
       renderHomeTabView();
     }).catch(function(err){
@@ -5155,11 +5292,12 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
   function getSbSess(){try{return JSON.parse(lsGet(SB_SESS_K)||'null');}catch(e){return null;}}
   function setSbSess(s){if(s)lsSet(SB_SESS_K,JSON.stringify(s)); else lsDel(SB_SESS_K);}
 
-  var SITE_CFG={ads_enabled:true, shop_url:(window.SSC_SHOP_URL||'https://vplink.in/I85H'), default_pinned_folder:'all-ssc-exams-subject-chapterwise-pyqs', announcement:''};
+  var SITE_CFG={ads_enabled:true, shop_url:(window.SSC_SHOP_URL||'https://vplink.in/I85H'), default_pinned_folder:'ssc-question-bank-60k', announcement:''};
   try{
     var lc=JSON.parse(lsGet(CFG_LOCAL_K)||'null');
     if(lc){
       if(lc.shop_url==='https://vplink.in/RrkE'||lc.shop_url==='https://vplink.in/9jJG')lc.shop_url=window.SSC_SHOP_URL||'https://vplink.in/I85H';
+      if(lc.default_pinned_folder==='all-ssc-exams-subject-chapterwise-pyqs')lc.default_pinned_folder='ssc-question-bank-60k';
       Object.assign(SITE_CFG,lc);
     }
   }catch(e){}
@@ -5934,4 +6072,4 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
 </body>
 
 </html>
-<!-- v21-wa-gate -->
+<!-- v22-ssc-60k-bank -->
