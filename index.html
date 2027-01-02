@@ -493,25 +493,24 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
 .sol-pts ul{margin:0;padding-left:18px;font-size:calc(var(--qz) - 2px);line-height:1.55}
 .sol-pts li{margin:3px 0}
 .cat-row.sub-pills{margin-top:-2px;margin-bottom:12px}
-.era-bar{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
-  margin:0 0 14px;
-}
-.era-col{
+.era-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 14px}
+.era-btn{
   border:1.5px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:14px;padding:10px 6px;cursor:pointer;text-align:center;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  box-shadow:var(--shadow-sm);transition:border-color .15s,background .15s,color .15s,transform .1s;
-  min-width:0;
+  border-radius:15px;padding:10px 6px;min-height:54px;cursor:pointer;text-align:center;
+  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  transition:border-color .14s,background .14s,color .14s,transform .1s,box-shadow .14s;
 }
-.era-col:hover{border-color:var(--acc)}
-.era-col:active{transform:scale(.97)}
-.era-col b{font-size:13.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.era-col span{font-size:11px;font-weight:600;color:var(--muted);font-family:var(--mono);line-height:1.15}
-.era-col.on{background:var(--save-bg);border-color:var(--save-bg);color:var(--save-ink);box-shadow:0 6px 16px color-mix(in srgb,var(--save-bg) 32%,transparent)}
-.era-col.on span{color:var(--save-ink);opacity:.9}
-.topic-card.dim-empty{opacity:.58}
-@media (max-width:380px){.era-bar{gap:6px}.era-col{padding:9px 4px;border-radius:12px}.era-col b{font-size:12px}.era-col span{font-size:10px}}
+.era-btn:hover{border-color:var(--acc)}
+.era-btn:active{transform:scale(.97)}
+.era-btn b{font-size:13.5px;font-weight:800;line-height:1.2;white-space:nowrap}
+.era-btn span{font-size:11px;font-weight:600;color:var(--muted);font-family:var(--mono);line-height:1.1}
+.era-btn.on{
+  background:var(--save-bg);border-color:var(--save-bg);color:var(--save-ink);
+  box-shadow:0 6px 16px color-mix(in srgb,var(--save-bg) 34%,transparent);
+}
+.era-btn.on span{color:var(--save-ink);opacity:.92}
+.topic-card.dim-empty{opacity:.52}
+@media(max-width:380px){.era-btn{padding:9px 4px;min-height:50px}.era-btn b{font-size:12.5px}.era-btn span{font-size:10.5px}}
 
 /* ---------- Design 3: Soft Pearl Glass, Story Rings, Rapid Drill & Floating Dock ---------- */
 .hub-wrap{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
@@ -1052,6 +1051,60 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
 .wa-footer-btn{margin-top:20px}
 @media (min-width:700px){.qcard-band{padding:12px 22px}.qcard-body{padding:20px 22px 22px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- v23 Saved Result, Attempt History & Lazy Cache UI ---------- */
+.set-card.has-res{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.set-att-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:1px}
+.att-pill{
+  display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;
+  padding:2px 8px;border-radius:999px;background:var(--ok-t);color:var(--ok-ink);
+}
+.set-foot.saved-ft{color:var(--ok-ink)}
+.mode-saved-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+  background:var(--ok-t);border:1.5px solid color-mix(in srgb,var(--ok) 45%,transparent);
+  color:var(--ok-ink);border-radius:16px;padding:12px 14px;margin:0 0 14px;
+  cursor:pointer;text-align:left;transition:transform .12s;
+}
+.mode-saved-bar:active{transform:scale(.99)}
+.mode-saved-bar b{display:block;font-size:14px;line-height:1.25}
+.mode-saved-bar span{display:block;font-size:12px;opacity:.88;margin-top:2px}
+.mode-saved-bar .ms-go{flex:none;font-size:12.5px;font-weight:800;white-space:nowrap}
+.res-att-badge{
+  display:inline-flex;align-items:center;gap:6px;margin:0 auto 10px;
+  background:var(--acc-t);color:var(--acc-ink);font-size:12px;font-weight:700;
+  padding:4px 12px;border-radius:999px;
+}
+.att-hist-box{
+  margin-top:18px;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;box-shadow:var(--shadow-sm);text-align:left;
+}
+.att-hist-hdr{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:13px 15px;border-bottom:1px solid var(--line);
+  font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;
+}
+.att-hist-list{max-height:310px;overflow-y:auto}
+.att-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+  padding:12px 15px;border:0;border-bottom:1px solid var(--line);background:transparent;
+  color:var(--ink);cursor:pointer;text-align:left;transition:background .12s;
+}
+.att-row:last-child{border-bottom:0}
+.att-row:hover{background:var(--opt)}
+.att-row.active{background:var(--acc-t)}
+.att-row-l{min-width:0;flex:1}
+.att-row-t{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.att-row-s{font-size:12px;color:var(--muted);margin-top:2px}
+.att-tag{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--opt);color:var(--muted)}
+.att-tag.cur{background:var(--acc);color:#fff}
+.att-tag.best{background:var(--ok-t);color:var(--ok-ink)}
+.att-row-r{flex:none;text-align:right}
+.att-sc{display:block;font-size:14.5px;font-weight:800}
+.att-sc.hi{color:var(--ok-ink)}
+.att-sc.lo{color:var(--bad-ink)}
+.att-acc{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.nb.back-res{flex:none;padding:0 13px;font-size:13.5px}
+.lazy-sentinel{grid-column:1/-1;text-align:center;padding:8px 0}
 </style>
 </head>
 <body class="lang-en">
@@ -1208,11 +1261,11 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
 
   <main class="hub-wrap">
     <div class="hero-banner" id="folderBanner"></div>
-    <div class="era-bar" id="topicEraBar" hidden></div>
     <div class="search-wrap">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input type="search" class="search-in" id="topicSearch" placeholder="Search subject or topic...">
     </div>
+    <div id="topicEraWrap" hidden></div>
     <div class="cat-row sub-pills" id="topicFilterRow" hidden></div>
     <div class="sec-label"><span id="topicsLabel">ALL TOPICS</span><span id="topicsCountLabel"></span></div>
     <div class="topic-grid" id="topicGrid"></div>
@@ -1237,11 +1290,11 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
 
   <main class="hub-wrap">
     <div class="hero-banner" id="topicBanner"></div>
-    <div class="era-bar" id="setEraBar" hidden></div>
     <div class="search-wrap" id="setSearchWrap" hidden>
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input type="search" class="search-in" id="setSearch" placeholder="Search set or date...">
     </div>
+    <div id="setEraWrap" hidden></div>
     <div class="cat-row sub-pills" id="setFilterRow" hidden></div>
     <div class="sec-label"><span id="setsLabel">SELECT A SET</span><span id="setsCountLabel"></span></div>
     <div class="set-grid" id="setGrid"></div>
@@ -1263,6 +1316,7 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
     <h2 class="t" id="modeTitle">Choose your <em>mode</em></h2>
     <p class="sub" id="modeSub"></p>
     <div class="meta-chips" id="modeChips"></div>
+    <div id="modeSavedSlot" hidden></div>
     <button class="modecard q" type="button" role="radio" aria-checked="false" id="pickQuiz">
       <span class="ic">⚡</span>
       <span><h3 id="qmTitle">Quiz Mode</h3><p id="qmDesc">Instant feedback — right/wrong shown immediately with solution.</p></span>
@@ -1298,7 +1352,8 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
   <div class="rwrap">
     <div class="logo-wrap" id="resLogo"></div>
     <h2 class="t" id="resHeading" style="font-size:34px;margin-top:2px">Test <em>Complete!</em></h2>
-    <p class="sub" id="resSub" style="margin-bottom:10px"></p>
+    <p class="sub" id="resSub" style="margin-bottom:8px"></p>
+    <div style="text-align:center"><span class="res-att-badge" id="rAttBadge" hidden></span></div>
     <span class="timechip" id="rTime"></span>
     <div class="hero-res"><div class="big" id="rScore"></div><div class="lab" id="rLab">FINAL SCORE</div></div>
     <div class="rgrid" id="rGrid"></div>
@@ -1307,6 +1362,7 @@ body.lang-en .qcard .hi,body.lang-en .qcard .lang-hi{display:none!important}
     <button class="btn ghost" type="button" id="rRetake">🔄 Retake This Set</button>
     <button class="btn ghost" type="button" id="rSets">📚 Choose Another Set</button>
     <button class="btn ghost" type="button" id="rHome">🏠 Back to Home</button>
+    <div id="resAttemptHist" hidden></div>
     <div class="powered" id="resPowered"></div>
   </div>
 </section>
@@ -1475,7 +1531,220 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     'Full Mocks':'📋','Subject-wise Tests':'📚'
   };
 
-  /* ---------- On-demand Static Split Loader + 4-Bank LRU Cache ---------- */
+  /* ---------- Persistent IndexedDB Cache & Test Attempt History (v23) ---------- */
+  function debounceFn(fn, wait){
+    var t=null;
+    return function(){
+      var args=arguments, ctx=this;
+      clearTimeout(t);
+      t=setTimeout(function(){fn.apply(ctx,args);}, wait||120);
+    };
+  }
+
+  var STS_IDB=(function(){
+    var DB_NAME='sts_app_db_v1', DB_VER=1, dbProm=null, FB_KEY='sts-att-fallback-v1';
+    function openDB(){
+      if(dbProm)return dbProm;
+      if(typeof indexedDB==='undefined')return Promise.reject(new Error('no-idb'));
+      dbProm=new Promise(function(resolve,reject){
+        try{
+          var req=indexedDB.open(DB_NAME, DB_VER);
+          req.onupgradeneeded=function(ev){
+            var db=ev.target.result;
+            if(!db.objectStoreNames.contains('cache')){
+              db.createObjectStore('cache',{keyPath:'k'});
+            }
+            if(!db.objectStoreNames.contains('attempts')){
+              var as=db.createObjectStore('attempts',{keyPath:'id'});
+              as.createIndex('skey','skey',{unique:false});
+              as.createIndex('ts','ts',{unique:false});
+            }
+          };
+          req.onsuccess=function(){resolve(req.result);};
+          req.onerror=function(){dbProm=null;reject(req.error||new Error('idb-open-err'));};
+        }catch(err){dbProm=null;reject(err);}
+      });
+      return dbProm;
+    }
+    function fbLoad(){
+      try{var a=JSON.parse(store(FB_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}
+    }
+    function fbSave(arr){
+      try{if(arr.length>35)arr=arr.slice(0,35);store(FB_KEY,JSON.stringify(arr));}catch(e){}
+    }
+    function cacheGet(k){
+      return openDB().then(function(db){
+        return new Promise(function(resolve){
+          try{
+            var tx=db.transaction('cache','readonly');
+            var r=tx.objectStore('cache').get(k);
+            r.onsuccess=function(){resolve(r.result?r.result.v:null);};
+            r.onerror=function(){resolve(null);};
+          }catch(e){resolve(null);}
+        });
+      }).catch(function(){return null;});
+    }
+    function pruneCache(db, prefix, maxKeep){
+      if(!prefix||!maxKeep)return;
+      try{
+        var tx=db.transaction('cache','readwrite');
+        var st=tx.objectStore('cache');
+        var rows=[];
+        var cur=st.openCursor();
+        cur.onsuccess=function(e){
+          var c=e.target.result;
+          if(c){
+            if(String(c.key).indexOf(prefix)===0){rows.push({k:c.key,ts:c.value.ts||0});}
+            c.continue();
+          }else if(rows.length>maxKeep){
+            rows.sort(function(a,b){return a.ts-b.ts;});
+            var drop=rows.length-maxKeep;
+            for(var i=0;i<drop;i++)st.delete(rows[i].k);
+          }
+        };
+      }catch(e){}
+    }
+    function cacheSet(k, v, prefix, maxKeep){
+      return openDB().then(function(db){
+        return new Promise(function(resolve){
+          try{
+            var tx=db.transaction('cache','readwrite');
+            tx.objectStore('cache').put({k:k,v:v,ts:Date.now()});
+            tx.oncomplete=function(){
+              if(prefix&&maxKeep)setTimeout(function(){pruneCache(db,prefix,maxKeep);},300);
+              resolve(true);
+            };
+            tx.onerror=function(){resolve(false);};
+          }catch(e){resolve(false);}
+        });
+      }).catch(function(){return false;});
+    }
+    function clearDataCache(){
+      return openDB().then(function(db){
+        return new Promise(function(resolve){
+          try{
+            var tx=db.transaction('cache','readwrite');
+            tx.objectStore('cache').clear();
+            tx.oncomplete=function(){resolve(true);};
+            tx.onerror=function(){resolve(false);};
+          }catch(e){resolve(false);}
+        });
+      }).catch(function(){return false;});
+    }
+    function saveAttempt(rec){
+      return openDB().then(function(db){
+        return new Promise(function(resolve){
+          try{
+            var tx=db.transaction('attempts','readwrite');
+            tx.objectStore('attempts').put(rec);
+            tx.oncomplete=function(){resolve(true);};
+            tx.onerror=function(){resolve(false);};
+          }catch(e){resolve(false);}
+        });
+      }).catch(function(){
+        var arr=fbLoad().filter(function(x){return x.id!==rec.id;});
+        arr.unshift(rec); fbSave(arr);
+        return true;
+      });
+    }
+    function getAttemptsBySet(skey){
+      return openDB().then(function(db){
+        return new Promise(function(resolve){
+          try{
+            var tx=db.transaction('attempts','readonly');
+            var idx=tx.objectStore('attempts').index('skey');
+            var r=idx.getAll(skey);
+            r.onsuccess=function(){
+              var arr=(r.result||[]).slice();
+              arr.sort(function(a,b){return (b.ts||0)-(a.ts||0);});
+              resolve(arr);
+            };
+            r.onerror=function(){resolve([]);};
+          }catch(e){resolve([]);}
+        });
+      }).catch(function(){
+        return fbLoad().filter(function(x){return x.skey===skey;}).sort(function(a,b){return (b.ts||0)-(a.ts||0);});
+      });
+    }
+    function getAttemptById(id){
+      if(!id)return Promise.resolve(null);
+      return openDB().then(function(db){
+        return new Promise(function(resolve){
+          try{
+            var tx=db.transaction('attempts','readonly');
+            var r=tx.objectStore('attempts').get(id);
+            r.onsuccess=function(){resolve(r.result||null);};
+            r.onerror=function(){resolve(null);};
+          }catch(e){resolve(null);}
+        });
+      }).catch(function(){
+        var arr=fbLoad();
+        for(var i=0;i<arr.length;i++){if(arr[i].id===id)return arr[i];}
+        return null;
+      });
+    }
+    function getAllAttempts(){
+      return openDB().then(function(db){
+        return new Promise(function(resolve){
+          try{
+            var tx=db.transaction('attempts','readonly');
+            var r=tx.objectStore('attempts').getAll();
+            r.onsuccess=function(){
+              var arr=(r.result||[]).slice();
+              arr.sort(function(a,b){return (b.ts||0)-(a.ts||0);});
+              resolve(arr);
+            };
+            r.onerror=function(){resolve([]);};
+          }catch(e){resolve([]);}
+        });
+      }).catch(function(){return fbLoad();});
+    }
+    function importAttempts(arr){
+      if(!Array.isArray(arr)||!arr.length)return Promise.resolve(0);
+      return openDB().then(function(db){
+        return new Promise(function(resolve){
+          try{
+            var tx=db.transaction('attempts','readwrite');
+            var st=tx.objectStore('attempts');
+            arr.forEach(function(rec){if(rec&&rec.id&&rec.skey)st.put(rec);});
+            tx.oncomplete=function(){resolve(arr.length);};
+            tx.onerror=function(){resolve(0);};
+          }catch(e){resolve(0);}
+        });
+      }).catch(function(){
+        var cur=fbLoad(), map={};
+        cur.forEach(function(x){map[x.id]=x;});
+        arr.forEach(function(x){if(x&&x.id)map[x.id]=x;});
+        var merged=Object.keys(map).map(function(k){return map[k];}).sort(function(a,b){return (b.ts||0)-(a.ts||0);});
+        fbSave(merged);
+        return arr.length;
+      });
+    }
+    function getStats(){
+      return openDB().then(function(db){
+        return new Promise(function(resolve){
+          try{
+            var tx=db.transaction(['cache','attempts'],'readonly');
+            var cReq=tx.objectStore('cache').count();
+            var aReq=tx.objectStore('attempts').count();
+            var out={cached:0,attempts:0};
+            cReq.onsuccess=function(){out.cached=cReq.result||0;};
+            aReq.onsuccess=function(){out.attempts=aReq.result||0;};
+            tx.oncomplete=function(){resolve(out);};
+            tx.onerror=function(){resolve(out);};
+          }catch(e){resolve({cached:0,attempts:0});}
+        });
+      }).catch(function(){return {cached:0,attempts:fbLoad().length};});
+    }
+    return {
+      cacheGet:cacheGet, cacheSet:cacheSet, clearDataCache:clearDataCache,
+      saveAttempt:saveAttempt, getAttemptsBySet:getAttemptsBySet,
+      getAttemptById:getAttemptById, getAllAttempts:getAllAttempts,
+      importAttempts:importAttempts, getStats:getStats
+    };
+  })();
+
+  /* ---------- On-demand Lazy Split Loader + RAM & IndexedDB Multi-Layer Cache ---------- */
   var BANK_CACHE={}, BANK_PROM={}, BANK_ORDER=[], MAX_RAM_BANKS=4;
   function fetchGzJson(url,noCache){
     var opts=noCache?{cache:'no-store',credentials:'same-origin'}:undefined;
@@ -1509,10 +1778,18 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     if(!pid)return Promise.resolve(null);
     if(IMG_IDX_CACHE[pid])return Promise.resolve(IMG_IDX_CACHE[pid]);
     if(IMG_IDX_PROM[pid])return IMG_IDX_PROM[pid];
-    IMG_IDX_PROM[pid]=fetchGzJson('imgpacks/'+pid+'.idx.gz').then(function(map){
-      IMG_IDX_CACHE[pid]=map;
-      delete IMG_IDX_PROM[pid];
-      return map;
+    IMG_IDX_PROM[pid]=STS_IDB.cacheGet('imgidx:'+pid).then(function(cached){
+      if(cached){
+        IMG_IDX_CACHE[pid]=cached;
+        delete IMG_IDX_PROM[pid];
+        return cached;
+      }
+      return fetchGzJson('imgpacks/'+pid+'.idx.gz').then(function(map){
+        IMG_IDX_CACHE[pid]=map;
+        STS_IDB.cacheSet('imgidx:'+pid, map, 'imgidx:', 12);
+        delete IMG_IDX_PROM[pid];
+        return map;
+      });
     }).catch(function(err){
       delete IMG_IDX_PROM[pid];
       throw err;
@@ -1564,30 +1841,47 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     var ck=pid+':'+idx;
     var cached=IMG_BLOB_CACHE[ck];
     var cAttr=cls?' class="'+cls+'"':'';
-    if(cached)return '<img'+cAttr+' decoding="async" src="'+cached+'" alt="'+esc(alt||'Diagram')+'">';
-    return '<img'+cAttr+' decoding="async" data-imgp="'+esc(ck)+'" src="'+BLANK_IMG+'" alt="'+esc(alt||'Diagram')+'">';
+    if(cached)return '<img'+cAttr+' decoding="async" loading="lazy" src="'+cached+'" alt="'+esc(alt||'Diagram')+'">';
+    return '<img'+cAttr+' decoding="async" loading="lazy" data-imgp="'+esc(ck)+'" src="'+BLANK_IMG+'" alt="'+esc(alt||'Diagram')+'">';
+  }
+  function hydrateOnePackImg(el){
+    var spec=el.getAttribute('data-imgp');
+    if(!spec || el._stsLoading)return;
+    el._stsLoading=true;
+    var sep=spec.indexOf(':');
+    if(sep<0)return;
+    var pid=spec.slice(0,sep), id=spec.slice(sep+1);
+    el.style.minHeight='24px';
+    resolvePackImg(pid,id).then(function(url){
+      el.src=url;
+      el.removeAttribute('data-imgp');
+      el.style.minHeight='';
+      el._stsLoading=false;
+    }).catch(function(){
+      el._stsLoading=false;
+      el.alt='Diagram failed (tap to retry)';
+      el.style.minHeight='';
+      el.onclick=function(){el.onclick=null;hydrateOnePackImg(el);};
+    });
+  }
+  var _IMG_IO=null;
+  if(typeof IntersectionObserver!=='undefined'){
+    _IMG_IO=new IntersectionObserver(function(entries){
+      for(var i=0;i<entries.length;i++){
+        if(entries[i].isIntersecting){
+          var el=entries[i].target;
+          _IMG_IO.unobserve(el);
+          hydrateOnePackImg(el);
+        }
+      }
+    },{rootMargin:'220px 0px'});
   }
   function hydratePackImgs(root){
     if(!root)return;
     var els=root.querySelectorAll('img[data-imgp]');
     for(var i=0;i<els.length;i++){
-      (function(el){
-        var spec=el.getAttribute('data-imgp');
-        if(!spec)return;
-        var sep=spec.indexOf(':');
-        if(sep<0)return;
-        var pid=spec.slice(0,sep), id=spec.slice(sep+1);
-        el.style.minHeight='24px';
-        resolvePackImg(pid,id).then(function(url){
-          el.src=url;
-          el.removeAttribute('data-imgp');
-          el.style.minHeight='';
-        }).catch(function(){
-          el.alt='Diagram failed (tap to retry)';
-          el.style.minHeight='';
-          el.onclick=function(){el.onclick=null;hydratePackImgs(el.parentNode||document);};
-        });
-      })(els[i]);
+      if(_IMG_IO){_IMG_IO.observe(els[i]);}
+      else{hydrateOnePackImg(els[i]);}
     }
   }
   function getImgUrl(pid,idx){
@@ -1610,36 +1904,54 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     }
     if(BANK_CACHE[id]){touchBankLRU(id);return Promise.resolve(BANK_CACHE[id]);}
     if(BANK_PROM[id])return BANK_PROM[id];
-    BANK_PROM[id]=fetchGzJson('data/'+id+'.gz').then(function(obj){
-      BANK_CACHE[id]=obj;
-      touchBankLRU(id);
-      delete BANK_PROM[id];
-      return obj;
-    },function(err){
+    BANK_PROM[id]=STS_IDB.cacheGet('bank:'+id).then(function(cached){
+      if(cached){
+        BANK_CACHE[id]=cached;
+        touchBankLRU(id);
+        delete BANK_PROM[id];
+        return cached;
+      }
+      return fetchGzJson('data/'+id+'.gz').then(function(obj){
+        BANK_CACHE[id]=obj;
+        touchBankLRU(id);
+        STS_IDB.cacheSet('bank:'+id, obj, 'bank:', 60);
+        delete BANK_PROM[id];
+        return obj;
+      });
+    }).catch(function(err){
       delete BANK_PROM[id];
       throw err;
     });
     return BANK_PROM[id];
   }
 
-  var PASSAGES_MAP={}, PASSAGES_PROM_MAP={};
-  function loadPassages(pf){
-    var key=pf||'PM_PASSAGES';
+  var PASSAGES_MAP={}, PASSAGES_PROMS={};
+  function psgKeyOf(s){return (s && typeof s.psg==='string')?s.psg:'PM_PASSAGES';}
+  function loadPassages(psgKey){
     if(window.SSC_KEY && !window.SSC_KEY.hasAccess()){
       window.SSC_KEY.openUnlock(false);
       return Promise.reject(new Error('24-hour Access Key required.'));
     }
-    if(PASSAGES_MAP[key])return Promise.resolve(PASSAGES_MAP[key]);
-    if(PASSAGES_PROM_MAP[key])return PASSAGES_PROM_MAP[key];
-    PASSAGES_PROM_MAP[key]=fetchGzJson('data/'+key+'.gz').then(function(arr){
-      PASSAGES_MAP[key]=arr;
-      delete PASSAGES_PROM_MAP[key];
-      return arr;
-    },function(err){
-      delete PASSAGES_PROM_MAP[key];
+    var k=(typeof psgKey==='string' && psgKey)?psgKey:'PM_PASSAGES';
+    if(PASSAGES_MAP[k])return Promise.resolve(PASSAGES_MAP[k]);
+    if(PASSAGES_PROMS[k])return PASSAGES_PROMS[k];
+    PASSAGES_PROMS[k]=STS_IDB.cacheGet('psg:'+k).then(function(cached){
+      if(cached){
+        PASSAGES_MAP[k]=cached;
+        delete PASSAGES_PROMS[k];
+        return cached;
+      }
+      return fetchGzJson('data/'+k+'.gz').then(function(arr){
+        PASSAGES_MAP[k]=arr;
+        STS_IDB.cacheSet('psg:'+k, arr, 'psg:', 15);
+        delete PASSAGES_PROMS[k];
+        return arr;
+      });
+    }).catch(function(err){
+      delete PASSAGES_PROMS[k];
       throw err;
     });
-    return PASSAGES_PROM_MAP[key];
+    return PASSAGES_PROMS[k];
   }
 
   /* ---------- HTML Bilingual Filter Helper ---------- */
@@ -1865,20 +2177,23 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
   }
   function getDefaultTopId(){
     var cfg=(window.STS_ADMIN&&window.STS_ADMIN.getConfig)?window.STS_ADMIN.getConfig():null;
-    return (cfg&&cfg.default_pinned_folder)||'ssc-question-bank-60k';
+    return (cfg&&cfg.default_pinned_folder)||'ssc-complete-question-bank';
   }
   function sortFoldersByPin(arr){
     var defId=getDefaultTopId();
-    var rankIds=[defId,'all-ssc-exams-subject-chapterwise-pyqs','rrb-ntpc-grad-ug-2025-26-chapterwise'];
+    var secId='all-ssc-exams-subject-chapterwise-pyqs';
+    var trdId='rrb-ntpc-grad-ug-2025-26-chapterwise';
     return arr.slice().sort(function(a,b){
       var pa=PINS.indexOf(a.id), pb=PINS.indexOf(b.id);
       if(pa>=0 && pb>=0)return pa-pb;
       if(pa>=0)return -1;
       if(pb>=0)return 1;
-      var ra=rankIds.indexOf(a.id), rb=rankIds.indexOf(b.id);
-      if(ra>=0 && rb>=0)return ra-rb;
-      if(ra>=0)return -1;
-      if(rb>=0)return 1;
+      if(a.id===defId && b.id!==defId)return -1;
+      if(b.id===defId && a.id!==defId)return 1;
+      if(a.id===secId && b.id!==secId)return -1;
+      if(b.id===secId && a.id!==secId)return 1;
+      if(a.id===trdId && b.id!==trdId)return -1;
+      if(b.id===trdId && a.id!==trdId)return 1;
       return FOLDERS.indexOf(a)-FOLDERS.indexOf(b);
     });
   }
@@ -1957,8 +2272,51 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
   try{HIST=JSON.parse(store('sts-history-v1')||'[]');if(!Array.isArray(HIST))HIST=[];}catch(e){HIST=[];}
   function addHistory(entry){
     HIST.unshift(entry);
-    if(HIST.length>60)HIST.length=60;
+    if(HIST.length>120)HIST.length=120;
     store('sts-history-v1',JSON.stringify(HIST));
+  }
+
+  /* Lightweight per-set attempt summary index (synced with IndexedDB attempts) */
+  var ATT_SUMMARY={};
+  try{ATT_SUMMARY=JSON.parse(store('sts-att-summary-v1')||'{}')||{};}catch(e){ATT_SUMMARY={};}
+  function saveAttSummary(){store('sts-att-summary-v1',JSON.stringify(ATT_SUMMARY));}
+  function recordAttSummary(rec){
+    var cur=ATT_SUMMARY[rec.skey];
+    var bestS=(cur && typeof cur.bestS==='number')?Math.max(cur.bestS, rec.s):rec.s;
+    ATT_SUMMARY[rec.skey]={
+      n:(cur?(cur.n||0):0)+1,
+      lastId:rec.id,
+      lastTs:rec.ts,
+      lastS:rec.s,
+      lastAcc:rec.acc,
+      lastOk:rec.ok,
+      lastBad:rec.bad,
+      bestS:Math.round(bestS*100)/100,
+      m:rec.m
+    };
+    saveAttSummary();
+  }
+  function rebuildAttSummaryFromList(arr){
+    if(!Array.isArray(arr))return;
+    var map={};
+    arr.slice().sort(function(a,b){return (a.ts||0)-(b.ts||0);}).forEach(function(rec){
+      if(!rec||!rec.skey)return;
+      var cur=map[rec.skey];
+      var bestS=(cur && typeof cur.bestS==='number')?Math.max(cur.bestS, rec.s):rec.s;
+      map[rec.skey]={
+        n:(cur?(cur.n||0):0)+1,
+        lastId:rec.id,
+        lastTs:rec.ts,
+        lastS:rec.s,
+        lastAcc:rec.acc,
+        lastOk:rec.ok,
+        lastBad:rec.bad,
+        bestS:Math.round(bestS*100)/100,
+        m:rec.m
+      };
+    });
+    ATT_SUMMARY=map;
+    saveAttSummary();
   }
 
   var LAST_SET=null;
@@ -2054,7 +2412,7 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
 
   function shareSite(){
     var url=location.origin+location.pathname;
-    var txt='SHINCHAN TEST SERIES — 17 Folders, 9,024 Sets & 2,10,650+ Free SSC/Railway PYQs: '+url;
+    var txt='SHINCHAN TEST SERIES — 17 Folders, 8,986 Sets & 2,10,650+ Free SSC/Railway PYQs: '+url;
     if(navigator.share){
       navigator.share({title:'SHINCHAN TEST SERIES',text:txt,url:url}).catch(function(){});
     }else if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -2103,9 +2461,9 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     virtualMeta:null,
     cat:'All',
     fi:0,
+    era:'all',
     subIdx:-1,
     topicGrp:'All',
-    yearEra:'all',
     ti:0,
     setExam:'All',
     si:0,
@@ -2376,7 +2734,7 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
 
   /* ---------- HOME, STORY RINGS, RAPID DRILL, PINNED, PROGRESS & PROFILE ---------- */
   var FOLDER_ICONS={
-    'ssc-question-bank-60k':'🏆',
+    'ssc-complete-question-bank':'🏛️',
     'all-ssc-exams-subject-chapterwise-pyqs':'🏆',
     'thundertest-ssc-cgl':'⚡',
     'rrb-ntpc-grad-ug-2025-26-chapterwise':'🚆',
@@ -3039,13 +3397,14 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
         '<button type="button" class="qtile" id="prSprintBtn"><div class="qtile-h"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>10-Q Sprint</span></div><div class="qtile-sub">5-Min Speed Drill</div></button>'+
       '</div>';
 
-    html+='<div class="sec-label"><span>RECENT TESTS</span><span>'+HIST.length+'</span></div>';
+    html+='<div class="sec-label"><span>RECENT TESTS (SAVED)</span><span>'+HIST.length+'</span></div>';
     if(HIST.length){
       html+='<div class="set-card-box">';
-      HIST.slice(0,15).forEach(function(h,hi){
+      HIST.slice(0,25).forEach(function(h,hi){
         var dt=h.ts?new Date(h.ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';
+        var hasSaved=!!(h.attId || (h.skey && ATT_SUMMARY[h.skey]));
         html+='<button type="button" class="hist-row" data-hi="'+hi+'">'+
-          '<div style="min-width:0;flex:1"><div class="hist-t">'+esc(h.lbl||'Test')+'</div><div class="hist-s">'+esc(h.folder||'')+(dt?' · '+dt:'')+' · '+h.ok+'✓ '+h.bad+'✕</div></div>'+
+          '<div style="min-width:0;flex:1"><div class="hist-t">'+esc(h.lbl||'Test')+'</div><div class="hist-s">'+esc(h.folder||'')+(dt?' · '+dt:'')+' · '+h.ok+'✓ '+h.bad+'✕'+(hasSaved?' · 📖 Result & Solutions':'')+'</div></div>'+
           '<span class="hist-sc '+(h.acc>=60?'hi':'lo')+'">'+h.s+'/'+h.m+' ('+h.acc+'%)</span>'+
         '</button>';
       });
@@ -3069,7 +3428,13 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
         var h=HIST[parseInt(b.getAttribute('data-hi'),10)];
         if(h && FOLDERS[h.fi] && FOLDERS[h.fi].topics[h.ti] && FOLDERS[h.fi].topics[h.ti].sets[h.si]){
           ST.fi=h.fi; ST.subIdx=(typeof h.subIdx==='number')?h.subIdx:-1; ST.ti=h.ti;
-          openMode(h.si);
+          var sk=h.skey||setKey(h.fi,h.ti,h.si);
+          var targetId=h.attId||(ATT_SUMMARY[sk]&&ATT_SUMMARY[sk].lastId)||null;
+          if(targetId){
+            openSavedResult(h.fi, ST.subIdx, h.ti, h.si, targetId, false);
+          }else{
+            openMode(h.si);
+          }
         }
       };
     });
@@ -3152,6 +3517,10 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
         '<div class="set-row-l"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0-4 4m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><div><div class="set-row-t">Restore from backup</div><div class="set-row-s">Import saved JSON file on this device</div></div></div>'+
         '<span class="t-arr">›</span>'+
       '</button>'+
+      '<button type="button" class="set-row click" id="pfCacheRow">'+
+        '<div class="set-row-l"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg><div><div class="set-row-t">Offline Cache &amp; Saved Tests</div><div class="set-row-s" id="pfCacheSub">Checking phone cache…</div></div></div>'+
+        '<span class="t-arr">Clear</span>'+
+      '</button>'+
       '<button type="button" class="set-row click" id="pfShareRow">'+
         '<div class="set-row-l"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><div><div class="set-row-t">Share with Friends</div><div class="set-row-s">Send SHINCHAN TEST SERIES link</div></div></div>'+
         '<span class="t-arr">›</span>'+
@@ -3183,18 +3552,36 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     $('pfInstallRow').onclick=triggerInstallApp;
     $('pfAcctRow').onclick=function(){if(window.STS_ADMIN&&window.STS_ADMIN.openAccount)window.STS_ADMIN.openAccount();};
     if($('pfAdmRow'))$('pfAdmRow').onclick=function(){if(window.STS_ADMIN&&window.STS_ADMIN.openAdmin)window.STS_ADMIN.openAdmin();};
+    STS_IDB.getStats().then(function(st){
+      var el=$('pfCacheSub');
+      if(el)el.textContent=st.cached+' cached packs · '+st.attempts+' saved attempts (Tap to clear cache only)';
+    });
+    $('pfCacheRow').onclick=function(){
+      BANK_CACHE={}; BANK_ORDER=[]; PASSAGES_MAP={}; IMG_IDX_CACHE={};
+      STS_IDB.clearDataCache().then(function(){
+        if(window.caches){
+          caches.keys().then(function(ks){
+            ks.forEach(function(k){if(k.indexOf('sts-data')===0)caches.delete(k);});
+          }).catch(function(){});
+        }
+        toast('✅ Offline data cache cleared (Saved test history safe!)');
+        renderProfileTab();
+      });
+    };
     $('pfBackupRow').onclick=function(){
-      var data={app:'SHINCHAN TEST SERIES',exported_at:new Date().toISOString(),prof:USER_PROF,streak:STREAK,prog:PROG,pins:PINS,hist:HIST,saved:SAVED_QS,wrong:WRONG_QS};
-      var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='shinchan_my_backup.json';a.click();
-      toast('Backup downloaded!');
+      STS_IDB.getAllAttempts().then(function(atts){
+        var data={app:'SHINCHAN TEST SERIES',exported_at:new Date().toISOString(),prof:USER_PROF,streak:STREAK,prog:PROG,pins:PINS,hist:HIST,saved:SAVED_QS,wrong:WRONG_QS,attempts:atts};
+        var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+        var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='shinchan_my_backup.json';a.click();
+        toast('Backup downloaded ('+atts.length+' saved attempts included)!');
+      });
     };
     $('pfRestoreRow').onclick=function(){$('userBackupImp').click();};
     $('pfShareRow').onclick=shareSite;
   }
 
   /* Home Event Wiring */
-  $('homeSearch').addEventListener('input',renderHome);
+  $('homeSearch').addEventListener('input',debounceFn(renderHome,120));
   $('homeFiltToggle').addEventListener('click',function(){
     SHOW_CAT_FILT=!SHOW_CAT_FILT;
     $('homeFiltToggle').classList.toggle('on',SHOW_CAT_FILT);
@@ -3271,6 +3658,14 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
         if(Array.isArray(j.hist)){HIST=j.hist;store('sts-history-v1',JSON.stringify(HIST));}
         if(Array.isArray(j.saved)){SAVED_QS=j.saved;store('sts-saved-qs-v1',JSON.stringify(SAVED_QS));}
         if(Array.isArray(j.wrong)){WRONG_QS=j.wrong;store('sts-wrong-qs-v1',JSON.stringify(WRONG_QS));}
+        if(Array.isArray(j.attempts) && j.attempts.length){
+          STS_IDB.importAttempts(j.attempts).then(function(){
+            return STS_IDB.getAllAttempts();
+          }).then(function(all){
+            rebuildAttSummaryFromList(all);
+            renderHomeTabView();
+          });
+        }
         toast('✅ Progress restored successfully!');
         renderHomeTabView();
       }catch(err){toast('Invalid backup JSON file');}
@@ -3280,85 +3675,83 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
   });
 
   /* ---------- FOLDER / SUBJECTS / TOPICS SCREEN ---------- */
-  function eraMatch(f,s){
-    if(!f || !f.hasYearFilter || !ST.yearEra || ST.yearEra==='all')return true;
-    return s.era===ST.yearEra;
+  function setMatchesEra(s,era){
+    if(!era || era==='all')return true;
+    return s.era===era;
   }
-  function calcEraCounts(f,topicIndices){
-    var c={all:0,new:0,old:0};
-    var list=topicIndices||f.topics.map(function(_,i){return i;});
-    for(var i=0;i<list.length;i++){
-      var t=f.topics[list[i]];
-      if(!t)continue;
-      for(var j=0;j<t.sets.length;j++){
-        var s=t.sets[j], n=s.n||0;
-        c.all+=n;
-        if(s.era==='new')c.new+=n;
-        else if(s.era==='old')c.old+=n;
-      }
-    }
-    return c;
+  function activeEra(f){return (f && f.eraFilter)?(ST.era||'all'):'all';}
+  function eraStatsForTopics(f,indices){
+    var res={all:{q:0,s:0,c:0},'25':{q:0,s:0,c:0},old:{q:0,s:0,c:0}};
+    indices.forEach(function(ti){
+      var t=f.topics[ti]; if(!t)return;
+      var hA=0, h25=0, hO=0;
+      t.sets.forEach(function(s){
+        var n=s.n||0;
+        res.all.q+=n; res.all.s++; hA=1;
+        if(s.era==='25'){res['25'].q+=n; res['25'].s++; h25=1;}
+        else if(s.era==='old'){res.old.q+=n; res.old.s++; hO=1;}
+      });
+      if(hA)res.all.c++;
+      if(h25)res['25'].c++;
+      if(hO)res.old.c++;
+    });
+    return res;
   }
-  function renderEraBar(elId,f,topicIndices,onChange){
-    var bar=$(elId);
-    if(!bar)return;
-    if(!f || !f.hasYearFilter){
-      bar.hidden=true;
-      bar.innerHTML='';
-      return;
-    }
-    var cnt=calcEraCounts(f,topicIndices);
-    var opts=[
-      {k:'all', lbl:'All', n:cnt.all},
-      {k:'new', lbl:'2025-26', n:cnt.new},
-      {k:'old', lbl:'2025 से पहले', n:cnt.old}
+  function renderEraBar(wrapId,f,indices,onPick){
+    var wrap=$(wrapId);
+    if(!wrap)return;
+    if(!f || !f.eraFilter){wrap.hidden=true; wrap.innerHTML=''; return;}
+    var st=eraStatsForTopics(f,indices);
+    var cur=activeEra(f);
+    var oldLbl=(uiLang()==='hi')?'2025 से पहले':'Before 2025';
+    var cols=[
+      {k:'all', l:'All', q:st.all.q},
+      {k:'25',  l:'2025-26', q:st['25'].q},
+      {k:'old', l:oldLbl, q:st.old.q}
     ];
-    bar.hidden=false;
-    bar.innerHTML=opts.map(function(o){
-      return '<button type="button" class="era-col'+(ST.yearEra===o.k?' on':'')+'" data-era="'+o.k+'" aria-pressed="'+(ST.yearEra===o.k?'true':'false')+'">'+
-        '<b>'+o.lbl+'</b>'+
-        '<span>'+o.n.toLocaleString('en-IN')+' '+tr('qs')+'</span>'+
-      '</button>';
-    }).join('');
-    Array.prototype.forEach.call(bar.querySelectorAll('[data-era]'),function(btn){
-      btn.addEventListener('click',function(){
-        var nv=btn.getAttribute('data-era');
-        if(nv===ST.yearEra)return;
-        ST.yearEra=nv;
-        onChange();
+    wrap.hidden=false;
+    wrap.innerHTML='<div class="era-bar" role="tablist" aria-label="Year Filter">'+cols.map(function(c){
+      return '<button type="button" class="era-btn'+(cur===c.k?' on':'')+'" data-era="'+c.k+'" aria-pressed="'+(cur===c.k?'true':'false')+'">'+
+        '<b>'+esc(c.l)+'</b><span>'+c.q.toLocaleString('en-IN')+' '+tr('qs')+'</span></button>';
+    }).join('')+'</div>';
+    Array.prototype.forEach.call(wrap.querySelectorAll('[data-era]'),function(b){
+      b.addEventListener('click',function(){
+        var ne=b.getAttribute('data-era');
+        if(ST.era===ne)return;
+        ST.era=ne;
+        onPick();
       });
     });
   }
 
   function openFolder(fi){
     ST.fi=fi;
+    ST.era='all';
     ST.subIdx=-1;
-    ST.yearEra='all';
     var f=FOLDERS[fi];
     if(f.directSets){
       ST.ti=0;
       $('setSearch').value='';
       renderSets();
       show('sets');
-      navPush({view:'sets',fi:fi,subIdx:-1,ti:0});
+      navPush({view:'sets',fi:fi,subIdx:-1,ti:0,era:'all'});
       return;
     }
     $('topicSearch').value='';
     renderTopics();
     show('topics');
-    navPush({view:'topics',fi:fi,subIdx:-1});
+    navPush({view:'topics',fi:fi,subIdx:-1,era:'all'});
   }
 
   function renderTopicCard(ti,displayNum){
-    var f=FOLDERS[ST.fi], t=f.topics[ti];
-    var mSets=0, mQs=0, doneCount=0;
+    var f=FOLDERS[ST.fi], t=f.topics[ti], era=activeEra(f);
+    var doneCount=0, totS=0, totQ=0;
     for(var s=0;s<t.sets.length;s++){
-      if(!eraMatch(f,t.sets[s]))continue;
-      mSets++;
-      mQs+=(t.sets[s].n||0);
+      if(!setMatchesEra(t.sets[s],era))continue;
+      totS++; totQ+=(t.sets[s].n||0);
       if(PROG[setKey(ST.fi,ti,s)])doneCount++;
     }
-    var doneBadge=doneCount?' • <span style="color:var(--ok-ink);font-weight:700">✓ '+doneCount+'/'+mSets+'</span>':'';
+    var doneBadge=doneCount?' • <span style="color:var(--ok-ink);font-weight:700">✓ '+doneCount+'/'+totS+'</span>':'';
     var pgBadge=t.pg?' • '+esc(t.pg):'';
     var sub=altName(t);
     var icHtml=t.icon?'<div class="t-ic subj">'+t.icon+'</div>':'<div class="t-ic">'+pad(displayNum)+'</div>';
@@ -3366,27 +3759,25 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
       icHtml+
       '<div class="t-body"><div class="t-name">'+esc(dispName(t))+'</div>'+
       (sub?'<div class="t-hi">'+esc(sub)+'</div>':'')+
-      '<div class="t-meta">'+mQs.toLocaleString('en-IN')+' '+tr('qs')+' • '+mSets+' '+tr('sets')+pgBadge+doneBadge+'</div></div>'+
+      '<div class="t-meta">'+totQ.toLocaleString('en-IN')+' '+tr('qs')+' • '+totS+' '+tr('sets')+pgBadge+doneBadge+'</div></div>'+
       '<span class="t-arr">›</span></button>';
   }
 
   function renderTopics(){
-    var f=FOLDERS[ST.fi];
+    var f=FOLDERS[ST.fi], era=activeEra(f);
     var q=$('topicSearch').value.trim().toLowerCase();
 
     if(f.sections && f.sections.length && ST.subIdx<0){
       $('topicFilterRow').hidden=true;
       $('topicSearch').placeholder=tr('searchSubj');
-      $('topicsTopTitle').textContent=f.name;
-
-      var visCh=0, visSets=0, visQs=0;
-      f.topics.forEach(function(t){
-        var ts=0, tq=0;
-        for(var j=0;j<t.sets.length;j++){if(eraMatch(f,t.sets[j])){ts++; tq+=(t.sets[j].n||0);}}
-        if(ts>0){visCh++; visSets+=ts; visQs+=tq;}
+      var allIdx=[]; for(var ai=0;ai<f.topics.length;ai++)allIdx.push(ai);
+      renderEraBar('topicEraWrap',f,allIdx,function(){
+        renderTopics();
+        navReplace({view:'topics',fi:ST.fi,subIdx:-1,era:ST.era});
       });
-
-      $('topicsTopSub').textContent=f.sections.length+' '+tr('subjects')+' • '+visCh+' '+tr('chapters');
+      var eSt=f.eraFilter?eraStatsForTopics(f,allIdx)[era]:{c:f.topics.length,s:f._sets,q:f._q};
+      $('topicsTopTitle').textContent=f.name;
+      $('topicsTopSub').textContent=f.sections.length+' '+tr('subjects')+' • '+eSt.c+' '+tr('chapters');
       var biBadge=f.bilingual?'<span class="badge-ok">🌐 '+tr('bilingual')+'</span>':'';
       $('folderBanner').innerHTML=
         '<div class="hero-top" style="margin-bottom:10px"><div class="fcard3-logo" style="width:50px;height:50px">'+getFolderLogoSvg(f.id,f.category,f.name)+'</div><div style="min-width:0;flex:1"><div class="fc-badges-l" style="margin-bottom:5px"><span class="badge-acc">'+esc(f.badge||f.category)+'</span>'+biBadge+'</div>'+
@@ -3394,24 +3785,21 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
         '<p style="margin:0 0 12px">'+esc(f.subtitle||'')+'</p>'+
         '<div class="meta-inline">'+
           '<span class="chip">📚 '+f.sections.length+' '+tr('subjects')+'</span>'+
-          '<span class="chip">📂 '+visCh+' '+tr('chapters')+'</span>'+
-          '<span class="chip">📝 '+visSets.toLocaleString('en-IN')+' '+tr('sets')+'</span>'+
-          '<span class="chip">🎯 '+visQs.toLocaleString('en-IN')+' '+tr('qs')+'</span>'+
+          '<span class="chip">📂 '+eSt.c+' '+tr('chapters')+'</span>'+
+          '<span class="chip">📝 '+eSt.s.toLocaleString('en-IN')+' '+tr('sets')+'</span>'+
+          '<span class="chip">🎯 '+eSt.q.toLocaleString('en-IN')+' '+tr('qs')+'</span>'+
           '<span class="chip">+'+f.pos+' / −'+f.neg+'</span>'+
         '</div>';
-
-      renderEraBar('topicEraBar',f,null,renderTopics);
 
       if(q){
         var matched=[];
         f.topics.forEach(function(t,ti){
-          var hasAny=t.sets.some(function(s){return eraMatch(f,s);});
-          if(!hasAny)return;
+          if(f.eraFilter && !t.sets.some(function(s){return setMatchesEra(s,era);}))return;
           var hay=(t.name+' '+(t.hi||'')+' '+(t.pg||'')).toLowerCase();
           if(hay.indexOf(q)>=0)matched.push(ti);
         });
         $('topicsLabel').textContent=tr('matchingChapters');
-        $('topicsCountLabel').textContent=matched.length+' / '+visCh;
+        $('topicsCountLabel').textContent=matched.length+' / '+eSt.c;
         if(!matched.length){$('topicGrid').innerHTML='<div class="empty-box" style="grid-column:1/-1">No matching chapters found.</div>';return;}
         $('topicGrid').innerHTML=matched.map(function(ti,k){return renderTopicCard(ti,k+1);}).join('');
         Array.prototype.forEach.call($('topicGrid').querySelectorAll('[data-ti]'),function(b){
@@ -3427,33 +3815,32 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
       $('topicsLabel').textContent=tr('allSubjects');
       $('topicsCountLabel').textContent=f.sections.length+' '+tr('subjects');
       $('topicGrid').innerHTML=f.sections.map(function(sec,sbi){
-        var sCh=0, sSets=0, sQs=0, doneSets=0;
+        var doneSets=0, secSets=0, secQ=0, secCh=0;
         sec.ch.forEach(function(ci){
-          var t=f.topics[ci], cs=0;
+          var t=f.topics[ci], chHas=0;
           for(var s=0;s<t.sets.length;s++){
-            if(!eraMatch(f,t.sets[s]))continue;
-            cs++; sSets++; sQs+=(t.sets[s].n||0);
+            if(!setMatchesEra(t.sets[s],era))continue;
+            secSets++; secQ+=(t.sets[s].n||0); chHas=1;
             if(PROG[setKey(ST.fi,ci,s)])doneSets++;
           }
-          if(cs>0)sCh++;
+          if(chHas)secCh++;
         });
-        var doneBadge=doneSets?' • <span style="color:var(--ok-ink);font-weight:700">✓ '+doneSets+'/'+sSets+'</span>':'';
+        var doneBadge=doneSets?' • <span style="color:var(--ok-ink);font-weight:700">✓ '+doneSets+'/'+secSets+'</span>':'';
         var ic=sec.icon||SUBJ_ICONS[sec.name]||'📚';
         var sub=altName(sec);
-        var metaLine=sSets>0
-          ?(sCh+' '+tr('chapters')+' • '+sSets+' '+tr('sets')+' • '+sQs.toLocaleString('en-IN')+' '+tr('qs')+doneBadge)
-          :(uiLang()==='hi'?'0 प्रश्न • 2025-26 में उपलब्ध':'0 Qs • Available in 2025-26');
-        return '<button type="button" class="topic-card'+(sSets===0?' dim-empty':'')+'" data-sbi="'+sbi+'" data-empty="'+(sSets===0?'1':'0')+'">'+
+        var isEmpty=(secSets===0);
+        var metaTxt=isEmpty?(uiLang()==='hi'?'इस फ़िल्टर में 0 प्रश्न (2025-26 या All चुनें)':'0 Qs in this filter (switch to All / 2025-26)'):(secCh+' '+tr('chapters')+' • '+secSets+' '+tr('sets')+' • '+secQ.toLocaleString('en-IN')+' '+tr('qs')+doneBadge);
+        return '<button type="button" class="topic-card'+(isEmpty?' dim-empty':'')+'" data-sbi="'+sbi+'" data-empty="'+(isEmpty?'1':'0')+'">'+
           '<div class="t-ic subj">'+ic+'</div>'+
           '<div class="t-body"><div class="t-name">'+esc(dispName(sec))+'</div>'+
           (sub?'<div class="t-hi">'+esc(sub)+'</div>':'')+
-          '<div class="t-meta">'+metaLine+'</div></div>'+
+          '<div class="t-meta">'+metaTxt+'</div></div>'+
           '<span class="t-arr">›</span></button>';
       }).join('');
       Array.prototype.forEach.call($('topicGrid').querySelectorAll('[data-sbi]'),function(b){
         b.addEventListener('click',function(){
           if(b.getAttribute('data-empty')==='1'){
-            toast(uiLang()==='hi'?'इस सेक्शन के प्रश्न 2025-26 / All में उपलब्ध हैं!':'These questions are available under All / 2025-26!');
+            toast(uiLang()==='hi'?'इस विषय के प्रश्न All या 2025-26 में उपलब्ध हैं':'Available in All or 2025-26 filter');
             return;
           }
           ST.subIdx=parseInt(b.getAttribute('data-sbi'),10);
@@ -3461,7 +3848,7 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
           $('topicSearch').value='';
           renderTopics();
           window.scrollTo(0,0);
-          navPush({view:'topics',fi:ST.fi,subIdx:ST.subIdx,topicGrp:'All'});
+          navPush({view:'topics',fi:ST.fi,subIdx:ST.subIdx,topicGrp:'All',era:ST.era});
         });
       });
       return;
@@ -3470,6 +3857,7 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     $('topicSearch').placeholder=tr('searchTopic');
     var indices=[], titleTxt=f.name, subTxt=f.topics.length+' '+tr('topics')+' • '+f._sets+' '+tr('sets');
     var bannerTitle=f.name, bannerBadge='📁 '+(f.badge||f.category);
+    var totalCh=f.topics.length, totalSecSets=f._sets, totalSecQ=f._q;
 
     if(f.sections && ST.subIdx>=0){
       var sec=f.sections[ST.subIdx];
@@ -3482,13 +3870,17 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
       for(var ii=0;ii<f.topics.length;ii++)indices.push(ii);
     }
 
-    var totalCh=0, totalSecSets=0, totalSecQ=0;
-    var eraIndices=indices.filter(function(ti){
-      var t=f.topics[ti], cs=0, cq=0;
-      for(var j=0;j<t.sets.length;j++){if(eraMatch(f,t.sets[j])){cs++; cq+=(t.sets[j].n||0);}}
-      if(cs>0){totalCh++; totalSecSets+=cs; totalSecQ+=cq; return true;}
-      return false;
+    renderEraBar('topicEraWrap',f,indices,function(){
+      renderTopics();
+      navReplace({view:'topics',fi:ST.fi,subIdx:ST.subIdx,topicGrp:ST.topicGrp,era:ST.era});
     });
+    if(f.eraFilter){
+      var subSt=eraStatsForTopics(f,indices)[era];
+      totalCh=subSt.c; totalSecSets=subSt.s; totalSecQ=subSt.q;
+    }else if(f.sections && ST.subIdx>=0){
+      var sec0=f.sections[ST.subIdx];
+      totalCh=indices.length; totalSecSets=sec0._sets; totalSecQ=sec0._q;
+    }
 
     $('topicsTopTitle').textContent=titleTxt;
     $('topicsTopSub').textContent=subTxt;
@@ -3503,13 +3895,20 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
         '<span class="chip">+'+f.pos+' / −'+f.neg+'</span>'+
       '</div>';
 
-    renderEraBar('topicEraBar',f,indices,renderTopics);
+    var eraPool=f.eraFilter?indices.filter(function(ti){
+      return f.topics[ti].sets.some(function(s){return setMatchesEra(s,era);});
+    }):indices;
 
-    var tGroups=[];
+    var tGroups=[], grpCounts={};
     if(f.flatSections && f.sections && ST.subIdx>=0){
       var curSecObj=f.sections[ST.subIdx];
       if(curSecObj && curSecObj.groups && curSecObj.groups.length>1){
-        tGroups=['All'].concat(curSecObj.groups);
+        eraPool.forEach(function(ti){
+          var g=f.topics[ti].grp;
+          if(g)grpCounts[g]=(grpCounts[g]||0)+1;
+        });
+        var activeGrps=curSecObj.groups.filter(function(g){return (grpCounts[g]||0)>0;});
+        if(activeGrps.length>1)tGroups=['All'].concat(activeGrps);
       }
     }
     var tfRow=$('topicFilterRow');
@@ -3523,7 +3922,7 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
         pb.addEventListener('click',function(){
           ST.topicGrp=pb.getAttribute('data-tgrp');
           renderTopics();
-          navReplace({view:'topics',fi:ST.fi,subIdx:ST.subIdx,topicGrp:ST.topicGrp});
+          navReplace({view:'topics',fi:ST.fi,subIdx:ST.subIdx,topicGrp:ST.topicGrp,era:ST.era});
         });
       });
     }else{
@@ -3531,28 +3930,47 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
       tfRow.innerHTML='';
     }
 
-    var list=eraIndices.filter(function(ti){
+    var list=eraPool.filter(function(ti){
       var t=f.topics[ti];
       if(tGroups.length>1 && ST.topicGrp!=='All' && t.grp!==ST.topicGrp)return false;
       if(!q)return true;
       return (t.name+' '+(t.hi||'')+' '+(t.grp||'')).toLowerCase().indexOf(q)>=0;
     });
     $('topicsLabel').textContent=f.sections?tr('allChapters'):tr('allTopics');
-    $('topicsCountLabel').textContent=list.length+' / '+eraIndices.length;
+    $('topicsCountLabel').textContent=list.length+' / '+eraPool.length;
 
-    if(!list.length){
-      var emptyMsg=(f.hasYearFilter && ST.yearEra!=='all' && !q)
-        ?(uiLang()==='hi'?'इस ईयर कैटेगरी में कोई चैप्टर नहीं है — ऊपर All या 2025-26 चुनें।':'No chapters in this year filter — tap All or 2025-26 above.')
-        :'No matching topics found.';
-      $('topicGrid').innerHTML='<div class="empty-box" style="grid-column:1/-1">'+emptyMsg+'</div>';
-      return;
+    if(!list.length){$('topicGrid').innerHTML='<div class="empty-box" style="grid-column:1/-1">'+(uiLang()==='hi'?'इस फ़िल्टर में कोई अध्याय नहीं मिला। ऊपर All या 2025-26 चुनें।':'No matching chapters in this filter. Try switching to All or 2025-26 above.')+'</div>';return;}
+
+    var T_PAGE=36;
+    var tKey=ST.fi+':'+ST.subIdx+':'+ST.topicGrp+':'+era+':'+q;
+    if(ST._topicPageKey!==tKey){ST._topicPageKey=tKey; ST._topicLimit=T_PAGE;}
+    var tShown=list.slice(0,ST._topicLimit);
+    var tHtml=tShown.map(function(ti,k){return renderTopicCard(ti,k+1);}).join('');
+    if(list.length>tShown.length){
+      var tRem=list.length-tShown.length;
+      tHtml+='<div class="lazy-sentinel" id="topicLazyMore"><button type="button" class="btn ghost" id="loadMoreTopicsBtn">Load More Chapters ('+tRem+' remaining)</button></div>';
     }
-    $('topicGrid').innerHTML=list.map(function(ti,k){return renderTopicCard(ti,k+1);}).join('');
+    $('topicGrid').innerHTML=tHtml;
     Array.prototype.forEach.call($('topicGrid').querySelectorAll('[data-ti]'),function(b){
       b.addEventListener('click',function(){openTopic(parseInt(b.getAttribute('data-ti'),10));});
     });
+    var tBtn=$('loadMoreTopicsBtn');
+    if(tBtn){
+      var loadMoreT=function(){ST._topicLimit+=T_PAGE; renderTopics();};
+      tBtn.addEventListener('click',loadMoreT);
+      if(typeof IntersectionObserver!=='undefined'){
+        if(ST._topicIO){try{ST._topicIO.disconnect();}catch(e){}}
+        var tSent=$('topicLazyMore');
+        if(tSent){
+          ST._topicIO=new IntersectionObserver(function(es){
+            if(es[0]&&es[0].isIntersecting){ST._topicIO.disconnect();loadMoreT();}
+          },{rootMargin:'280px 0px'});
+          ST._topicIO.observe(tSent);
+        }
+      }
+    }
   }
-  $('topicSearch').addEventListener('input',renderTopics);
+  $('topicSearch').addEventListener('input',debounceFn(renderTopics,120));
   $('topicsBackBtn').addEventListener('click',function(){
     var f=FOLDERS[ST.fi], pv=navPrev();
     if(f.sections && ST.subIdx>=0){
@@ -3581,22 +3999,24 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     navPush({view:'sets',fi:ST.fi,subIdx:ST.subIdx,ti:ti,setExam:'All'});
   }
   function renderSets(){
-    var f=FOLDERS[ST.fi], t=f.topics[ST.ti], sz=f.setSize||25;
+    var f=FOLDERS[ST.fi], t=f.topics[ST.ti], sz=f.setSize||25, era=activeEra(f);
     var biB=f.bilingual?'<span class="badge-ok">🌐 '+tr('bilingual')+'</span>':'';
-    var eraAllList=t.sets.map(function(s,si){return{s:s,si:si};}).filter(function(x){return eraMatch(f,x.s);});
-    var eraQTotal=0;
-    eraAllList.forEach(function(x){eraQTotal+=(x.s.n||0);});
-
+    renderEraBar('setEraWrap',f,[ST.ti],function(){
+      renderSets();
+      navReplace({view:'sets',fi:ST.fi,subIdx:ST.subIdx,ti:ST.ti,setExam:ST.setExam,era:ST.era});
+    });
+    var eraSets=f.eraFilter?t.sets.filter(function(s){return setMatchesEra(s,era);}):t.sets;
+    var eraQ=0; eraSets.forEach(function(s){eraQ+=(s.n||0);});
     if(f.directSets){
       $('setsTopTitle').textContent=f.name;
-      $('setsTopSub').textContent=eraAllList.length+' '+tr('sets')+' • '+eraQTotal.toLocaleString('en-IN')+' '+tr('qs');
+      $('setsTopSub').textContent=t.sets.length+' '+tr('sets')+' • '+t._q.toLocaleString('en-IN')+' '+tr('qs');
       $('topicBanner').innerHTML=
         '<div class="hero-top" style="margin-bottom:10px"><div class="fcard3-logo" style="width:50px;height:50px">'+getFolderLogoSvg(f.id,f.category,f.name)+'</div><div style="min-width:0;flex:1"><div class="fc-badges-l" style="margin-bottom:5px"><span class="badge-acc">'+esc(f.badge||f.category)+'</span>'+biB+'</div>'+
         '<h1 style="font-size:21px;margin:0">'+esc(f.name)+'</h1></div></div>'+
         '<p style="margin:0 0 12px">'+esc(f.subtitle||'')+'</p>'+
         '<div class="meta-inline">'+
-          '<span class="chip">📝 '+eraAllList.length+' '+tr('sets')+'</span>'+
-          '<span class="chip">🎯 '+eraQTotal.toLocaleString('en-IN')+' '+tr('qs')+'</span>'+
+          '<span class="chip">📝 '+t.sets.length+' '+tr('sets')+'</span>'+
+          '<span class="chip">🎯 '+t._q.toLocaleString('en-IN')+' '+tr('qs')+'</span>'+
           '<span class="chip">'+sz+' '+tr('qs')+' / Set</span>'+
           '<span class="chip">+'+f.pos+' / −'+f.neg+'</span>'+
         '</div>';
@@ -3612,18 +4032,16 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
         '<h1 style="font-size:22px;margin:0 0 6px">'+esc(dispName(t))+'</h1>'+
         altSub+
         '<div class="meta-inline">'+
-          '<span class="chip">📝 '+eraAllList.length+' '+tr('sets')+'</span>'+
-          '<span class="chip">🎯 '+eraQTotal.toLocaleString('en-IN')+' '+tr('qs')+'</span>'+
+          '<span class="chip">📝 '+eraSets.length+' '+tr('sets')+'</span>'+
+          '<span class="chip">🎯 '+eraQ.toLocaleString('en-IN')+' '+tr('qs')+'</span>'+
           pgChip+
           '<span class="chip">+'+f.pos+' / −'+f.neg+'</span>'+
         '</div>';
     }
 
-    renderEraBar('setEraBar',f,[ST.ti],renderSets);
-
     var examList=[], seenEx={};
-    eraAllList.forEach(function(x){
-      if(x.s.exam && !seenEx[x.s.exam]){seenEx[x.s.exam]=true; examList.push(x.s.exam);}
+    t.sets.forEach(function(s){
+      if(s.exam && !seenEx[s.exam]){seenEx[s.exam]=true; examList.push(s.exam);}
     });
     var sfRow=$('setFilterRow');
     var useExamPills=(examList.length>1);
@@ -3646,12 +4064,13 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
       sfRow.innerHTML='';
     }
 
-    var showSearch=f.directSets || eraAllList.length>10 || useExamPills;
+    var showSearch=f.directSets || t.sets.length>10 || useExamPills;
     $('setSearchWrap').hidden=!showSearch;
     $('setSearch').placeholder=useExamPills?(uiLang()==='hi'?'सेट या परीक्षा खोजें...':'Search set or exam...'):tr('searchSet');
     var q=showSearch?$('setSearch').value.trim().toLowerCase():'';
 
-    var list=eraAllList.filter(function(x){
+    var list=t.sets.map(function(s,si){return{s:s,si:si};}).filter(function(x){
+      if(f.eraFilter && !setMatchesEra(x.s,era))return false;
       if(useExamPills && ST.setExam!=='All' && x.s.exam!==ST.setExam)return false;
       if(!q)return true;
       var hay=(x.s.name+' '+(x.s.sub||'')+' '+(x.s.exam||'')).toLowerCase();
@@ -3659,46 +4078,57 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     });
 
     $('setsLabel').textContent=tr('selectSet');
-    $('setsCountLabel').textContent=list.length+' / '+eraAllList.length+' '+tr('sets');
+    $('setsCountLabel').textContent=list.length+' / '+eraSets.length+' '+tr('sets');
 
-    if(!list.length){
-      var emSets=(f.hasYearFilter && ST.yearEra!=='all' && !q)
-        ?(uiLang()==='hi'?'इस चैप्टर में इस ईयर कैटेगरी के प्रश्न नहीं हैं — ऊपर All चुनें।':'No sets for this year filter in this chapter — tap All above.')
-        :'No matching sets found.';
-      $('setGrid').innerHTML='<div class="empty-box" style="grid-column:1/-1">'+emSets+'</div>';
-      return;
-    }
+    if(!list.length){$('setGrid').innerHTML='<div class="empty-box" style="grid-column:1/-1">'+(f.eraFilter&&era!=='all'?(uiLang()==='hi'?'इस फ़िल्टर में कोई सेट नहीं है। ऊपर All चुनें।':'No sets in this year filter. Switch to All above.'):'No matching sets found.')+'</div>';return;}
 
     var PAGE_SZ=48;
-    var curKey=ST.fi+':'+ST.ti+':'+ST.yearEra+':'+ST.setExam+':'+q;
+    var curKey=ST.fi+':'+ST.ti+':'+ST.setExam+':'+era+':'+q;
     if(ST._setPageKey!==curKey){ST._setPageKey=curKey; ST._setLimit=PAGE_SZ;}
     var shown=list.slice(0,ST._setLimit);
     var cardsHtml=shown.map(function(x,dispIdx){
       var s=x.s, si=x.si;
-      var p=PROG[setKey(ST.fi,ST.ti,si)];
+      var dispSetName=(f.eraFilter && era!=='all')?('Set '+(dispIdx+1)):s.name;
+      var sk=setKey(ST.fi,ST.ti,si);
+      var p=PROG[sk], attS=ATT_SUMMARY[sk];
+      var hasSaved=!!(attS && attS.lastId);
       var statBadge=p?'<span class="badge-ok">✓ '+p.s+'/'+p.m+'</span>':'<span class="badge-soft">'+s.n+' '+tr('qs')+'</span>';
       var mins=Math.max(1,Math.round(setDurationSec(f,s)/60));
       var subHtml=s.sub?'<div class="set-sub">'+esc(s.sub)+'</div>':'';
-      var setTitle=(f.hasYearFilter && ST.yearEra!=='all')?('Set '+(dispIdx+1)):s.name;
-      return '<button type="button" class="set-card" data-si="'+si+'">'+
-        '<div class="set-head"><span class="set-num">'+esc(setTitle)+'</span>'+statBadge+'</div>'+
-        subHtml+
+      var attHtml=hasSaved?('<div class="set-att-row"><span class="att-pill">📊 '+(attS.n>1?(attS.n+' Attempts'):'Result Saved')+'</span></div>'):'';
+      var footAction=hasSaved?(uiLang()==='hi'?'रिजल्ट देखें →':'View Result →'):'Start →';
+      return '<button type="button" class="set-card'+(hasSaved?' has-res':'')+'" data-si="'+si+'">'+
+        '<div class="set-head"><span class="set-num">'+esc(dispSetName)+'</span>'+statBadge+'</div>'+
+        subHtml+attHtml+
         '<div class="set-range">'+s.n+' '+tr('qs')+' • '+mins+' '+tr('min')+'</div>'+
-        '<div class="set-foot"><span>'+fmtMarks(s.n*f.pos)+' '+tr('marks')+'</span><span>Start →</span></div>'+
+        '<div class="set-foot'+(hasSaved?' saved-ft':'')+'"><span>'+fmtMarks(s.n*f.pos)+' '+tr('marks')+'</span><span>'+footAction+'</span></div>'+
       '</button>';
     }).join('');
     if(list.length>shown.length){
       var rem=list.length-shown.length;
-      cardsHtml+='<div style="grid-column:1/-1;margin-top:6px"><button type="button" class="btn ghost" id="loadMoreSetsBtn">Load More Sets ('+rem+' remaining)</button></div>';
+      cardsHtml+='<div class="lazy-sentinel" id="setLazyMore"><button type="button" class="btn ghost" id="loadMoreSetsBtn">Load More Sets ('+rem+' remaining)</button></div>';
     }
     $('setGrid').innerHTML=cardsHtml;
     Array.prototype.forEach.call($('setGrid').querySelectorAll('.set-card'),function(b){
-      b.addEventListener('click',function(){openMode(parseInt(b.getAttribute('data-si'),10));});
+      b.addEventListener('click',function(){openSetOrSavedResult(parseInt(b.getAttribute('data-si'),10));});
     });
     var lmb=$('loadMoreSetsBtn');
-    if(lmb)lmb.addEventListener('click',function(){ST._setLimit+=PAGE_SZ; renderSets();});
+    if(lmb){
+      var loadMoreS=function(){ST._setLimit+=PAGE_SZ; renderSets();};
+      lmb.addEventListener('click',loadMoreS);
+      if(typeof IntersectionObserver!=='undefined'){
+        if(ST._setIO){try{ST._setIO.disconnect();}catch(e){}}
+        var sSent=$('setLazyMore');
+        if(sSent){
+          ST._setIO=new IntersectionObserver(function(es){
+            if(es[0]&&es[0].isIntersecting){ST._setIO.disconnect();loadMoreS();}
+          },{rootMargin:'280px 0px'});
+          ST._setIO.observe(sSent);
+        }
+      }
+    }
   }
-  $('setSearch').addEventListener('input',renderSets);
+  $('setSearch').addEventListener('input',debounceFn(renderSets,120));
   $('setsBackBtn').addEventListener('click',function(){
     var f=FOLDERS[ST.fi], pv=navPrev();
     if(f.directSets){goHomeNav();}
@@ -3707,7 +4137,16 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
   });
   $('setsHomeBtn').addEventListener('click',goHomeNav);
 
-  /* ---------- MODE SCREEN ---------- */
+  /* ---------- MODE SCREEN + SAVED RESULT ROUTER ---------- */
+  function openSetOrSavedResult(si){
+    var sk=setKey(ST.fi,ST.ti,si);
+    var sum=ATT_SUMMARY[sk];
+    if(sum && sum.lastId){
+      openSavedResult(ST.fi, ST.subIdx, ST.ti, si, sum.lastId, false);
+      return;
+    }
+    openMode(si);
+  }
   function openMode(si,fromHist){
     if(!fromHist && window.SSC_KEY && !window.SSC_KEY.hasAccess()){
       window.SSC_KEY.setPending({fi:ST.fi,subIdx:ST.subIdx,ti:ST.ti,si:si});
@@ -3716,8 +4155,7 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     }
     ST.si=si; ST.isRedo=false; ST.picked=null;
     var f=FOLDERS[ST.fi], t=f.topics[ST.ti], s=t.sets[si];
-    /* Preload bank silently so Start feels instant */
-    if(s.bk && !BANK_CACHE[s.bk]){loadBank(s.bk).catch(function(){});}
+    /* True lazy loading: bank is fetched strictly on-demand when Start or Solutions is tapped */
     $('modeSub').innerHTML='<b>'+esc(f.directSets?f.name:dispName(t))+'</b> · '+esc(s.name)+(s.sub?' ('+esc(s.sub)+')':'');
     var mins=Math.max(1,Math.round(setDurationSec(f,s)/60));
     var biChip=f.bilingual?'<span class="chip">🌐 EN / HIN</span>':'';
@@ -3726,6 +4164,21 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
       '<span class="chip">⏱ '+mins+' '+tr('min')+'</span>'+
       '<span class="chip">🎯 '+fmtMarks(s.n*f.pos)+' '+tr('marks')+'</span>'+
       '<span class="chip">+'+f.pos+' / −'+f.neg+'</span>'+biChip;
+    var sk=setKey(ST.fi,ST.ti,si), attS=ATT_SUMMARY[sk], msSlot=$('modeSavedSlot');
+    if(msSlot){
+      if(attS && attS.lastId){
+        msSlot.hidden=false;
+        msSlot.innerHTML='<button type="button" class="mode-saved-bar" id="modeViewSavedBtn">'+
+          '<div><b>📊 '+(uiLang()==='hi'?'पिछला रिजल्ट और हिस्ट्री देखें':'Saved Result &amp; Attempt History')+' ('+attS.n+')</b>'+
+          '<span>Last: '+attS.lastS+'/'+attS.m+' ('+attS.lastAcc+'%) · Best: '+attS.bestS+'/'+attS.m+'</span></div>'+
+          '<span class="ms-go">'+(uiLang()==='hi'?'खोलें ›':'View ›')+'</span></button>';
+        $('modeViewSavedBtn').onclick=function(){
+          openSavedResult(ST.fi, ST.subIdx, ST.ti, si, attS.lastId, false);
+        };
+      }else{
+        msSlot.hidden=true; msSlot.innerHTML='';
+      }
+    }
     $('pickQuiz').classList.remove('sel','dim');
     $('pickTest').classList.remove('sel','dim');
     $('pickQuiz').setAttribute('aria-checked','false');
@@ -3767,7 +4220,7 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     sb.disabled=true; sb.textContent=tr('loading');
     if(s.ib)loadImgPack(s.ib).catch(function(){});
     var loads=[loadBank(s.bk)];
-    if(s.psg)loads.push(loadPassages(FOLDERS[ST.fi]&&FOLDERS[ST.fi].psgFile));
+    if(s.psg)loads.push(loadPassages(psgKeyOf(s)));
     var skey=setKey(ST.fi,ST.ti,ST.si);
     if(window.STS_ADMIN&&window.STS_ADMIN.fetchSetEdit){loads.push(window.STS_ADMIN.fetchSetEdit(skey).catch(function(){return null;}));}
     Promise.all(loads).then(function(res){
@@ -3922,9 +4375,10 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
 
     /* Optional Reading Comprehension / Cloze Passage box */
     var psgHtml='';
-    var curPsgArr=PASSAGES_MAP[(f&&f.psgFile)||'PM_PASSAGES']||PASSAGES_MAP['PM_PASSAGES']||null;
-    if(media && media.p!=null && curPsgArr && curPsgArr[media.p]){
-      var po=curPsgArr[media.p];
+    var _pk=(!ST.virtualMode && curSetObj() && curSetObj().psg)?psgKeyOf(curSetObj()):'PM_PASSAGES';
+    var _pm=PASSAGES_MAP[_pk];
+    if(media && media.p!=null && _pm && _pm[media.p]){
+      var po=_pm[media.p];
       var pTitle=(po.t===1)?(uiLang()==='hi'?'📄 गद्यांश (Reading Passage)':'📄 Reading Passage'):(uiLang()==='hi'?'📄 क्लोज़ पैसेज (Cloze Passage)':'📄 Cloze Passage');
       psgHtml='<div class="psg-box"><div class="psg-hdr"><span>'+pTitle+'</span></div><div class="psg-body">'+esc(po.x||'')+'</div></div>';
     }
@@ -3944,11 +4398,8 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
         qTextHtml=qEnT?fmtRich(qEnT):((!media||media.i==null)&&qHiT?fmtRich(qHiT):'');
       }
       if(media && media.i!=null && curIb){
-        if(Array.isArray(media.i)){
-          qTextHtml+='<div class="qimg-wrap">'+media.i.map(function(mid){return imgTagHtml(curIb,mid,'','Question Diagram');}).join('')+'</div>';
-        }else{
-          qTextHtml+='<div class="qimg-wrap">'+imgTagHtml(curIb,media.i,'','Question Diagram')+'</div>';
-        }
+        var _qi=Array.isArray(media.i)?media.i:[media.i];
+        _qi.forEach(function(imId){if(imId!=null)qTextHtml+='<div class="qimg-wrap">'+imgTagHtml(curIb,imId,'','Question Diagram')+'</div>';});
       }
     }
 
@@ -3969,8 +4420,9 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
       if(isHtml){
         optContent=renderHtmlLang(o,ST.lang);
       }else if(optImgs && optImgs[n]!=null){
-        var oExtra=(o&&String(o).trim())?('<div style="margin-top:4px">'+fmtRich(o)+'</div>'):'';
-        optContent=imgTagHtml(curIb,optImgs[n],'oimg','Option '+LET.charAt(n))+oExtra;
+        optContent=imgTagHtml(curIb,optImgs[n],'oimg','Option '+LET.charAt(n));
+        var _ot=String(o||'').trim();
+        if(_ot)optContent+='<div style="margin-top:4px">'+fmtRich(_ot)+'</div>';
       }else{
         if(ST.lang==='hi' && optsHi && optsHi[n]) optContent=fmtRich(optsHi[n]);
         else if(ST.lang==='both' && optsHi && optsHi[n] && optsHi[n]!==o) optContent=fmtRich(o)+'<span class="bi-hi-opt">'+fmtRich(optsHi[n])+'</span>';
@@ -3993,6 +4445,8 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
         if(optImgs && optImgs[k]!=null){
           ansIsImg=true;
           ansPreview=imgTagHtml(curIb,optImgs[k],'oimg','Option '+LET.charAt(k));
+          var _at=String(optsEn[k]||'').trim();
+          if(_at)ansPreview+=' '+fmtRich(_at);
         }else if(ST.lang==='hi' && optsHi && optsHi[k]){
           ansPreview=fmtRich(optsHi[k]);
         }else if(ST.lang==='both' && optsHi && optsHi[k] && optsHi[k]!==optsEn[k]){
@@ -4087,10 +4541,16 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     if(ST.rev){
       var L=ST.order, p=L.indexOf(i);
       r.innerHTML='<div class="row">'+
-        '<button class="nb" id="bPrev"'+(p<=0?' disabled':'')+'>‹ '+tr('prev')+'</button>'+
+        '<button type="button" class="nb back-res" id="bBackRes" title="Back to Result">← Result</button>'+
+        '<button type="button" class="nb" id="bPrev"'+(p<=0?' disabled':'')+'>‹ '+tr('prev')+'</button>'+
         '<div class="counter">'+(p+1)+' / '+L.length+'</div>'+
-        '<button class="nb save" id="bNext"'+(p>=L.length-1?' disabled':'')+'>'+tr('next')+' ›</button>'+
+        '<button type="button" class="nb save" id="bNext"'+(p>=L.length-1?' disabled':'')+'>'+tr('next')+' ›</button>'+
       '</div>';
+      $('bBackRes').onclick=function(){
+        var pv=navPrev();
+        if(NAV_OK && pv && pv.view==='result'){history.back();}
+        else{ST.rev=false; show('result'); navReplace({view:'result',fi:ST.fi,subIdx:ST.subIdx,ti:ST.ti,si:ST.si,attId:(ST._viewingAttempt?ST._viewingAttempt.id:null)});}
+      };
       $('bPrev').onclick=function(){if(p>0){ST.cur=L[p-1];renderQuestion();window.scrollTo(0,0);}};
       $('bNext').onclick=function(){if(p<L.length-1){ST.cur=L[p+1];renderQuestion();window.scrollTo(0,0);}};
       return;
@@ -4215,6 +4675,164 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     }
   });
 
+  function fmtAttemptDate(ts){
+    if(!ts)return '';
+    var d=new Date(ts);
+    return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+  }
+  function loadSetQuestions(fi,ti,si){
+    var f=FOLDERS[fi], t=f&&f.topics[ti], s=t&&t.sets[si];
+    if(!s)return Promise.reject(new Error('Set not found'));
+    if(s.ib)loadImgPack(s.ib).catch(function(){});
+    var loads=[loadBank(s.bk)];
+    if(s.psg)loads.push(loadPassages(psgKeyOf(s)));
+    var skey=setKey(fi,ti,si);
+    if(window.STS_ADMIN&&window.STS_ADMIN.fetchSetEdit){loads.push(window.STS_ADMIN.fetchSetEdit(skey).catch(function(){return null;}));}
+    return Promise.all(loads).then(function(res){
+      var qs=res[0]&&res[0][s.qid];
+      if(!qs||!qs.length)throw new Error('No questions found in this set');
+      return applySetEdits(skey,qs);
+    });
+  }
+  function hydrateAttemptState(rec, qs){
+    var N=qs.length;
+    ST.virtualMode=null; ST.virtualMeta=null;
+    ST.fi=rec.fi; ST.subIdx=(typeof rec.subIdx==='number')?rec.subIdx:-1; ST.ti=rec.ti; ST.si=rec.si;
+    ST.mode=rec.mode||'test'; ST.curQ=qs; ST.done=true; ST.isRedo=false;
+    ST.ans=[]; ST.seen=[]; ST.mark=[]; ST.qSec=[];
+    for(var i=0;i<N;i++){
+      var a=(rec.ans && i<rec.ans.length && typeof rec.ans[i]==='number')?rec.ans[i]:-1;
+      ST.ans.push(a);
+      ST.seen.push(true);
+      ST.mark.push(!!(rec.mark && rec.mark[i]));
+      ST.qSec.push((rec.qSec && typeof rec.qSec[i]==='number')?rec.qSec[i]:0);
+    }
+    ST.elapsed=rec.elapsed||0;
+    ST._loadedSkey=rec.skey;
+    var f=FOLDERS[ST.fi], t=f.topics[ST.ti], s=curSetObj();
+    $('quizTopBrand').innerHTML='<img class="logo sm" src="'+BRAND.logo+'" alt=""><div class="brand-txt"><span class="brand-title">'+esc(BRAND.name)+'</span><span class="brand-sub">'+esc(setLabel(f,t,s))+'</span></div>';
+  }
+  function paintResultScreen(viewObj, attList){
+    var badge=$('rAttBadge');
+    if(badge){
+      if(viewObj.attLabel){badge.textContent=viewObj.attLabel; badge.hidden=false;}
+      else{badge.hidden=true;}
+    }
+    $('resSub').textContent=viewObj.lbl||'';
+    $('rScore').innerHTML=esc(fmtMarks(viewObj.score).replace('-','−'))+'<small>/ '+esc(fmtMarks(viewObj.max))+'</small>';
+    var elSec=Math.max(0,Math.floor(viewObj.elapsed||0));
+    $('rTime').textContent='⏱ Time: '+Math.floor(elSec/60)+'m '+(elSec%60)+'s';
+    $('rGrid').innerHTML=
+      tile(viewObj.att+' / '+viewObj.n,tr('attempted'),'')+
+      tile(viewObj.ok,tr('okLab'),'c-ok')+
+      tile(viewObj.bad,tr('badLab'),'c-bad')+
+      tile(viewObj.skip,tr('skipLab'),'')+
+      tile('−'+fmtMarks(viewObj.ded),tr('dedLab'),'c-bad')+
+      tile(viewObj.acc+'%',tr('accLab'),'c-acc');
+    var missed=(viewObj.bad||0)+(viewObj.skip||0);
+    $('rRedo').hidden=(missed===0);
+    if(missed>0)$('rRedo').textContent=tr('redoBtn')+' ('+missed+')';
+    renderAttemptHistoryPanel(attList||[], viewObj.attId||null);
+  }
+  function renderAttemptHistoryPanel(attList, activeId){
+    var box=$('resAttemptHist');
+    if(!box)return;
+    if(!attList || !attList.length || ST.virtualMode){
+      box.hidden=true; box.innerHTML=''; return;
+    }
+    var tot=attList.length;
+    var bestS=-1e9;
+    attList.forEach(function(a){if(typeof a.s==='number' && a.s>bestS)bestS=a.s;});
+    var rowsHtml=attList.map(function(a,idx){
+      var num=tot-idx;
+      var isCur=(a.id===activeId);
+      var isBest=(tot>1 && a.s===bestS);
+      var mLbl=(a.mode==='quiz')?'Quiz':'Test';
+      var dt=fmtAttemptDate(a.ts);
+      return '<button type="button" class="att-row'+(isCur?' active':'')+'" data-attid="'+esc(a.id)+'">'+
+        '<div class="att-row-l">'+
+          '<div class="att-row-t"><span>Attempt #'+num+'</span>'+
+            '<span class="att-tag">'+mLbl+'</span>'+
+            (isCur?'<span class="att-tag cur">Viewing</span>':'')+
+            (isBest?'<span class="att-tag best">★ Best</span>':'')+
+          '</div>'+
+          '<div class="att-row-s">'+esc(dt)+' · '+a.ok+'✓ '+a.bad+'✕ '+a.skip+'⚪</div>'+
+        '</div>'+
+        '<div class="att-row-r">'+
+          '<span class="att-sc '+(a.acc>=60?'hi':'lo')+'">'+esc(fmtMarks(a.s).replace('-','−'))+'/'+esc(fmtMarks(a.m))+'</span>'+
+          '<span class="att-acc">'+a.acc+'%</span>'+
+        '</div>'+
+      '</button>';
+    }).join('');
+    box.hidden=false;
+    box.innerHTML='<div class="att-hist-box">'+
+      '<div class="att-hist-hdr"><span>📜 '+(uiLang()==='hi'?'सभी प्रयास (Attempt History)':'Attempt History (Saved on Phone)')+'</span><span>'+tot+(tot===1?' Attempt':' Attempts')+'</span></div>'+
+      '<div class="att-hist-list">'+rowsHtml+'</div>'+
+    '</div>';
+    Array.prototype.forEach.call(box.querySelectorAll('[data-attid]'),function(btn){
+      btn.addEventListener('click',function(){
+        var aid=btn.getAttribute('data-attid');
+        var found=null;
+        for(var j=0;j<attList.length;j++){if(attList[j].id===aid){found=attList[j];break;}}
+        if(!found)return;
+        ST._viewingAttempt=found;
+        ST._setAttempts=attList;
+        var aNum=tot-attList.indexOf(found);
+        paintResultScreen({
+          lbl:found.lbl, score:found.s, max:found.m, elapsed:found.elapsed,
+          att:found.att, n:found.n, ok:found.ok, bad:found.bad, skip:found.skip,
+          ded:found.ded, acc:found.acc, attId:found.id,
+          attLabel:'📌 Attempt #'+aNum+' of '+tot+' · '+(found.mode==='quiz'?'Quiz':'Test')+' · '+fmtAttemptDate(found.ts)
+        }, attList);
+        if(ST.curQ && ST.curQ.length && ST._loadedSkey===found.skey){
+          hydrateAttemptState(found, ST.curQ);
+        }else{
+          ST._loadedSkey=null;
+        }
+        window.scrollTo(0,0);
+      });
+    });
+  }
+  function openSavedResult(fi, subIdx, ti, si, attId, fromHist){
+    if(!fromHist && window.SSC_KEY && !window.SSC_KEY.hasAccess()){
+      window.SSC_KEY.setPending({fi:fi,subIdx:subIdx,ti:ti,si:si});
+      window.SSC_KEY.openUnlock(false);
+      return;
+    }
+    var f=FOLDERS[fi], t=f&&f.topics[ti], s=t&&t.sets[si];
+    if(!s){openMode(si,fromHist);return;}
+    ST.virtualMode=null; ST.virtualMeta=null;
+    ST.fi=fi; ST.subIdx=(typeof subIdx==='number')?subIdx:-1; ST.ti=ti; ST.si=si;
+    ST.done=true; ST.rev=false; ST.isRedo=false;
+    var sk=setKey(fi,ti,si);
+    STS_IDB.getAttemptsBySet(sk).then(function(list){
+      if(!list || !list.length){
+        delete ATT_SUMMARY[sk]; saveAttSummary();
+        openMode(si,fromHist);
+        return;
+      }
+      var rec=list[0];
+      if(attId){
+        for(var i=0;i<list.length;i++){if(list[i].id===attId){rec=list[i];break;}}
+      }
+      ST._viewingAttempt=rec;
+      ST._setAttempts=list;
+      ST.mode=rec.mode||'test';
+      ST._loadedSkey=null;
+      var aNum=list.length-list.indexOf(rec);
+      paintResultScreen({
+        lbl:rec.lbl||setLabel(f,t,s), score:rec.s, max:rec.m, elapsed:rec.elapsed,
+        att:rec.att, n:rec.n, ok:rec.ok, bad:rec.bad, skip:rec.skip,
+        ded:rec.ded, acc:rec.acc, attId:rec.id,
+        attLabel:'📌 Attempt #'+aNum+' of '+list.length+' · '+(rec.mode==='quiz'?'Quiz':'Test')+' · '+fmtAttemptDate(rec.ts)
+      }, list);
+      show('result');
+      if(!fromHist)navPush({view:'result',fi:fi,subIdx:ST.subIdx,ti:ti,si:si,attId:rec.id});
+    }).catch(function(){
+      openMode(si,fromHist);
+    });
+  }
+
   function doSubmit(){
     if(ST.done)return;
     if(NAV_OK && navCur().overlay){
@@ -4237,72 +4855,113 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
       if(qst==='bad')badList.push(ST.curQ[qi]);
       else if(qst==='ok')okList.push(ST.curQ[qi]);
     }
+    var savedRec=null;
     if(ST.virtualMode==='wrong'){
       removeFixedWrongQs(okList);
     }else if(!ST.virtualMode){
       if(badList.length)pushWrongQs(badList, f.fmt, s.ib||null, setLabel(f,t,s));
       if(okList.length)removeFixedWrongQs(okList);
       if(!ST.isRedo){
-        saveProg(setKey(ST.fi,ST.ti,ST.si),c.score,c.max);
-        addHistory({fi:ST.fi,subIdx:ST.subIdx,ti:ST.ti,si:ST.si,lbl:setLabel(f,t,s),folder:f.name,s:Math.round(c.score*100)/100,m:c.max,ok:c.ok,bad:c.bad,acc:accPct,ts:Date.now()});
+        var sk=setKey(ST.fi,ST.ti,ST.si);
+        var nowTs=Date.now();
+        var cleanScore=Math.round(c.score*100)/100;
+        var cleanDed=Math.round(c.ded*100)/100;
+        saveProg(sk,c.score,c.max);
+        savedRec={
+          id:sk+'@'+nowTs,
+          skey:sk,
+          fi:ST.fi, subIdx:ST.subIdx, ti:ST.ti, si:ST.si,
+          lbl:setLabel(f,t,s), folder:f.name, mode:ST.mode||'test',
+          s:cleanScore, m:c.max, ok:c.ok, bad:c.bad, skip:c.skip, att:c.att,
+          ded:cleanDed, acc:accPct, elapsed:Math.round(ST.elapsed||0),
+          n:N, ts:nowTs,
+          ans:ST.ans.slice(),
+          qSec:ST.qSec.map(function(x){return Math.round(x||0);}),
+          mark:ST.mark.map(function(x){return x?1:0;})
+        };
+        ST._viewingAttempt=savedRec;
+        ST._loadedSkey=sk;
+        recordAttSummary(savedRec);
+        addHistory({attId:savedRec.id,skey:sk,fi:ST.fi,subIdx:ST.subIdx,ti:ST.ti,si:ST.si,lbl:setLabel(f,t,s),folder:f.name,s:cleanScore,m:c.max,ok:c.ok,bad:c.bad,acc:accPct,ts:nowTs});
+        STS_IDB.saveAttempt(savedRec).then(function(){
+          return STS_IDB.getAttemptsBySet(sk);
+        }).then(function(list){
+          ST._setAttempts=list;
+          if(ST._viewingAttempt && ST._viewingAttempt.id===savedRec.id){
+            var badge=$('rAttBadge');
+            if(badge){
+              badge.textContent='✓ Saved · Attempt #'+list.length+' · '+(savedRec.mode==='quiz'?'Quiz':'Test');
+              badge.hidden=false;
+            }
+            renderAttemptHistoryPanel(list, savedRec.id);
+          }
+        }).catch(function(){});
       }
     }
-    $('resSub').textContent=lbl;
-    $('rScore').innerHTML=esc(fmtMarks(c.score).replace('-','−'))+'<small>/ '+esc(fmtMarks(c.max))+'</small>';
-    $('rTime').textContent='⏱ Time: '+Math.floor(ST.elapsed/60)+'m '+Math.floor(ST.elapsed%60)+'s';
     var acc=c.att?Math.round(c.ok*100/c.att):0;
-    $('rGrid').innerHTML=
-      tile(c.att+' / '+N,tr('attempted'),'')+
-      tile(c.ok,tr('okLab'),'c-ok')+
-      tile(c.bad,tr('badLab'),'c-bad')+
-      tile(c.skip,tr('skipLab'),'')+
-      tile('−'+fmtMarks(c.ded),tr('dedLab'),'c-bad')+
-      tile(acc+'%',tr('accLab'),'c-acc');
-    var missed=c.bad+c.skip;
-    $('rRedo').hidden=(missed===0);
-    if(missed>0)$('rRedo').textContent=tr('redoBtn')+' ('+missed+')';
+    if(!savedRec){ST._viewingAttempt=null; ST._setAttempts=[];}
+    paintResultScreen({
+      lbl:lbl, score:c.score, max:c.max, elapsed:ST.elapsed,
+      att:c.att, n:N, ok:c.ok, bad:c.bad, skip:c.skip, ded:c.ded, acc:acc,
+      attId:savedRec?savedRec.id:null,
+      attLabel:savedRec?('✓ Result Saved on Phone · '+(savedRec.mode==='quiz'?'Quiz':'Test')):''
+    }, savedRec?[savedRec]:[]);
     show('result');
-    navReplace({view:'result',fi:ST.fi,subIdx:ST.subIdx,ti:ST.ti,si:ST.si});
+    navReplace({view:'result',fi:ST.fi,subIdx:ST.subIdx,ti:ST.ti,si:ST.si,attId:savedRec?savedRec.id:null});
   }
 
   function allIdx(){var a=[];for(var i=0;i<ST.curQ.length;i++)a.push(i);return a;}
+  function ensureResultQsLoaded(btnEl, cb){
+    if(ST.virtualMode || (ST.curQ && ST.curQ.length && (!ST._viewingAttempt || ST._loadedSkey===ST._viewingAttempt.skey))){
+      cb(); return;
+    }
+    var rec=ST._viewingAttempt;
+    if(!rec){toast('Unable to load questions');return;}
+    var origTxt=btnEl?btnEl.textContent:'';
+    if(btnEl){btnEl.disabled=true; btnEl.textContent=tr('loading');}
+    loadSetQuestions(rec.fi, rec.ti, rec.si).then(function(qs){
+      hydrateAttemptState(rec, qs);
+      if(btnEl){btnEl.disabled=false; btnEl.textContent=origTxt;}
+      cb();
+    }).catch(function(err){
+      if(btnEl){btnEl.disabled=false; btnEl.textContent=origTxt;}
+      toast('Error: '+(err&&err.message?err.message:'Could not load questions'));
+    });
+  }
   $('rReview').addEventListener('click',function(){
-    ST.rev=true; ST.filter='all'; ST.order=allIdx(); ST.cur=0;
-    show('quiz'); $('timer').textContent='REVIEW'; $('timer').classList.remove('low');
-    navPush({view:'review',fi:ST.fi,subIdx:ST.subIdx,ti:ST.ti,si:ST.si});
-    renderQuestion();
+    ensureResultQsLoaded($('rReview'), function(){
+      ST.rev=true; ST.filter='all'; ST.order=allIdx(); ST.cur=0;
+      show('quiz'); $('timer').textContent='REVIEW'; $('timer').classList.remove('low');
+      navPush({view:'review',fi:ST.fi,subIdx:ST.subIdx,ti:ST.ti,si:ST.si});
+      renderQuestion();
+    });
   });
   $('rRedo').addEventListener('click',function(){
-    var missed=[], mMeta=[];
-    for(var i=0;i<ST.curQ.length;i++){
-      if(qStat(i)!=='ok'){
-        missed.push(ST.curQ[i]);
-        if(ST.virtualMode&&ST.virtualMeta)mMeta.push(ST.virtualMeta[i]);
+    ensureResultQsLoaded($('rRedo'), function(){
+      var missed=[], mMeta=[];
+      for(var i=0;i<ST.curQ.length;i++){
+        if(qStat(i)!=='ok'){
+          missed.push(ST.curQ[i]);
+          if(ST.virtualMode&&ST.virtualMeta)mMeta.push(ST.virtualMeta[i]);
+        }
       }
-    }
-    if(!missed.length)return;
-    if(ST.virtualMode){
-      ST.virtualMeta=mMeta; ST.curQ=missed; ST.cur=0; ST.done=false; ST.rev=false;
-      ST.ans=[]; ST.seen=[]; ST.mark=[]; ST.qSec=[];
-      for(var j=0;j<missed.length;j++){ST.ans.push(-1);ST.seen.push(false);ST.mark.push(false);ST.qSec.push(0);}
-      ST.t0=Date.now(); ST.elapsed=0; ST._lastTick=Date.now();
-      clearInterval(ST.timer); ST.timer=setInterval(tick,500); tick(); show('quiz'); renderQuestion();
-      return;
-    }
-    beginSet(ST.mode,missed,true);
+      if(!missed.length)return;
+      if(ST.virtualMode){
+        ST.virtualMeta=mMeta; ST.curQ=missed; ST.cur=0; ST.done=false; ST.rev=false;
+        ST.ans=[]; ST.seen=[]; ST.mark=[]; ST.qSec=[];
+        for(var j=0;j<missed.length;j++){ST.ans.push(-1);ST.seen.push(false);ST.mark.push(false);ST.qSec.push(0);}
+        ST.t0=Date.now(); ST.elapsed=0; ST._lastTick=Date.now();
+        clearInterval(ST.timer); ST.timer=setInterval(tick,500); tick(); show('quiz'); renderQuestion();
+        return;
+      }
+      beginSet(ST.mode||'quiz',missed,true);
+    });
   });
   $('rRetake').addEventListener('click',function(){
     if(ST.virtualMode){if(ST.virtualMode==='sprint')launchSprint10(true);else launchVirtualPractice(ST.virtualMode);return;}
-    var s=curSetObj();
-    if(s.ib)loadImgPack(s.ib).catch(function(){});
-    var loads=[loadBank(s.bk)];
-    if(s.psg)loads.push(loadPassages(FOLDERS[ST.fi]&&FOLDERS[ST.fi].psgFile));
-    var skey=setKey(ST.fi,ST.ti,ST.si);
-    if(window.STS_ADMIN&&window.STS_ADMIN.fetchSetEdit){loads.push(window.STS_ADMIN.fetchSetEdit(skey).catch(function(){return null;}));}
-    Promise.all(loads).then(function(res){
-      var qs=res[0][s.qid];
-      if(qs&&qs.length)beginSet(ST.mode,applySetEdits(skey,qs),false);
-    });
+    var prevMode=ST.mode||'test';
+    openMode(ST.si);
+    pickMode(prevMode);
   });
   $('rSets').addEventListener('click',goBackToSets);
   $('rHome').addEventListener('click',goHomeNav);
@@ -4379,7 +5038,8 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
     clearInterval(ST.timer);
     if(st.view==='home'){
       renderHomeTabView(); show('home');
-    }else if(st.view==='topics'){
+    }else if(st.era)ST.era=st.era;
+    if(st.view==='topics'){
       if(FOLDERS_READY && FOLDERS[st.fi]){
         ST.fi=st.fi; ST.subIdx=(typeof st.subIdx==='number')?st.subIdx:-1;
         ST.topicGrp=st.topicGrp||'All';
@@ -4397,8 +5057,10 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
         openMode(st.si,true);
       }else{renderHome(); show('home');}
     }else if(st.view==='result'){
-      if(ST.done && ST.curQ && ST.curQ.length && ST.fi===st.fi && ST.ti===st.ti && ST.si===st.si){
+      if(ST.done && ((ST.curQ && ST.curQ.length) || ST._viewingAttempt) && ST.fi===st.fi && ST.ti===st.ti && ST.si===st.si){
         ST.rev=false; show('result');
+      }else if(FOLDERS_READY && st.attId && FOLDERS[st.fi] && FOLDERS[st.fi].topics[st.ti] && FOLDERS[st.fi].topics[st.ti].sets[st.si]){
+        openSavedResult(st.fi, st.subIdx, st.ti, st.si, st.attId, true);
       }else if(FOLDERS_READY && FOLDERS[st.fi] && FOLDERS[st.fi].topics[st.ti]){
         ST.fi=st.fi; ST.subIdx=(typeof st.subIdx==='number')?st.subIdx:-1; ST.ti=st.ti;
         renderSets(); show('sets');
@@ -4449,10 +5111,38 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
         '</div>';
       return;
     }
-    fetchGzJson('folders_v7.gz?v=9',true).then(function(arr){
-      initFolders(arr);
-      renderHomeTabView();
+    var F_CACHE_KEY='folders_v7_v23';
+    var bootedFromCache=false, cachedSig='';
+    function foldersSig(arr){
+      if(!Array.isArray(arr))return '';
+      var out=[];
+      for(var i=0;i<arr.length;i++){
+        var f=arr[i], ts=0, grps=0;
+        if(f.topics){for(var j=0;j<f.topics.length;j++)ts+=(f.topics[j].sets?f.topics[j].sets.length:0);}
+        if(f.sections){for(var k=0;k<f.sections.length;k++)grps+=(f.sections[k].groups?f.sections[k].groups.length:0);}
+        out.push(f.id+':'+(f.topics?f.topics.length:0)+':'+ts+':'+(f.flatSections?1:0)+':'+grps);
+      }
+      return out.join('|');
+    }
+    function applyFreshFolders(arr){
+      var freshSig=foldersSig(arr);
+      STS_IDB.cacheSet(F_CACHE_KEY, arr);
+      if(!bootedFromCache || freshSig!==cachedSig){
+        cachedSig=freshSig;
+        initFolders(arr);
+        if($('home').classList.contains('on'))renderHomeTabView();
+      }
+    }
+    STS_IDB.cacheGet(F_CACHE_KEY).then(function(cached){
+      if(Array.isArray(cached) && cached.length){
+        bootedFromCache=true;
+        cachedSig=foldersSig(cached);
+        initFolders(cached);
+        renderHomeTabView();
+      }
+      return fetchGzJson('folders_v7.gz?v=10',true).then(applyFreshFolders);
     }).catch(function(err){
+      if(bootedFromCache)return;
       $('homeContent').innerHTML=
         '<div class="empty-box">Could not load folders ('+esc(err&&err.message||err)+').<br><br>'+
         '<button type="button" class="btn dark" id="retryFoldersBtn" style="max-width:220px;margin:0 auto">🔄 Retry</button></div>';
@@ -5292,12 +5982,12 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
   function getSbSess(){try{return JSON.parse(lsGet(SB_SESS_K)||'null');}catch(e){return null;}}
   function setSbSess(s){if(s)lsSet(SB_SESS_K,JSON.stringify(s)); else lsDel(SB_SESS_K);}
 
-  var SITE_CFG={ads_enabled:true, shop_url:(window.SSC_SHOP_URL||'https://vplink.in/I85H'), default_pinned_folder:'ssc-question-bank-60k', announcement:''};
+  var SITE_CFG={ads_enabled:true, shop_url:(window.SSC_SHOP_URL||'https://vplink.in/I85H'), default_pinned_folder:'ssc-complete-question-bank', announcement:''};
   try{
     var lc=JSON.parse(lsGet(CFG_LOCAL_K)||'null');
     if(lc){
       if(lc.shop_url==='https://vplink.in/RrkE'||lc.shop_url==='https://vplink.in/9jJG')lc.shop_url=window.SSC_SHOP_URL||'https://vplink.in/I85H';
-      if(lc.default_pinned_folder==='all-ssc-exams-subject-chapterwise-pyqs')lc.default_pinned_folder='ssc-question-bank-60k';
+      if(lc.default_pinned_folder==='all-ssc-exams-subject-chapterwise-pyqs')lc.default_pinned_folder='ssc-complete-question-bank';
       Object.assign(SITE_CFG,lc);
     }
   }catch(e){}
@@ -6072,4 +6762,4 @@ var DAILY_SUBJ_PYQS = {"maths":[["A number has 2 in its unit place; then its squ
 </body>
 
 </html>
-<!-- v22-ssc-60k-bank -->
+<!-- v22-ssc-qb-era -->

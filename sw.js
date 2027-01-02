@@ -1,6 +1,6 @@
 'use strict';
-var SHELL_CACHE = 'sts-shell-v22';
-var DATA_CACHE = 'sts-data-v1';
+var SHELL_CACHE = 'sts-shell-v23';
+var DATA_CACHE = 'sts-data-v2';
 var SHELL_URLS = ['./', './folders_v7.gz', './gatecfg.js', './manifest.json', './assets/logo.png'];
 
 function cleanResponse(res) {
@@ -50,8 +50,6 @@ self.addEventListener('fetch', function(e) {
   if (url.origin !== self.location.origin) return;
 
   var p = url.pathname;
-  // Never intercept unlock page (Cloudflare Pages 308 redirects /unlock.html -> /unlock,
-  // which causes Chrome ERR_FAILED if intercepted by a Service Worker!)
   if (p.indexOf('unlock') >= 0) return;
 
   // Network-first with redirect-safe response for HTML, folders index, config & manifest
@@ -72,7 +70,7 @@ self.addEventListener('fetch', function(e) {
     return;
   }
 
-  // Cache-first for immutable question bank chunks (.gz), images (.webp), and assets
+  // Cache-first for immutable question bank chunks (.gz), images (.webp), imgpacks (.bin/.idx.gz), and assets
   if (p.indexOf('/data/') >= 0 || p.indexOf('/imgpacks/') >= 0 || p.indexOf('/images/') >= 0 || p.indexOf('/assets/') >= 0) {
     e.respondWith(
       caches.open(DATA_CACHE).then(function(cache) {
@@ -87,4 +85,4 @@ self.addEventListener('fetch', function(e) {
     );
   }
 });
-// v22-ssc-60k-bank
+// v23-lazy-cache-bubbles-history
