@@ -1,6 +1,6 @@
 'use strict';
-var SHELL_CACHE = 'sts-shell-v23';
-var DATA_CACHE = 'sts-data-v2';
+var SHELL_CACHE = 'sts-shell-v23c';
+var DATA_CACHE = 'sts-data-v4';
 var SHELL_URLS = ['./', './folders_v7.gz', './gatecfg.js', './manifest.json', './assets/logo.png'];
 
 function cleanResponse(res) {
@@ -12,12 +12,21 @@ function cleanResponse(res) {
   });
 }
 
+function isHtmlResponse(res) {
+  if (!res || !res.headers) return false;
+  var ct = (res.headers.get('content-type') || '').toLowerCase();
+  return ct.indexOf('text/html') >= 0;
+}
+
 self.addEventListener('install', function(e) {
   e.waitUntil(
     caches.open(SHELL_CACHE).then(function(c) {
       return Promise.all(SHELL_URLS.map(function(u) {
         return fetch(u, { cache: 'no-store', credentials: 'same-origin' }).then(function(res) {
-          if (res && res.ok) return c.put(u, cleanResponse(res));
+          if (res && res.ok) {
+            if (u.indexOf('folders') >= 0 && isHtmlResponse(res)) return;
+            return c.put(u, cleanResponse(res));
+          }
         }).catch(function() {});
       }));
     }).then(function() { return self.skipWaiting(); })
@@ -59,8 +68,10 @@ self.addEventListener('fetch', function(e) {
       fetch(req.url, { cache: 'no-store', credentials: 'same-origin' }).then(function(res) {
         var safe = cleanResponse(res);
         if (safe && safe.ok) {
-          var clone = safe.clone();
-          caches.open(SHELL_CACHE).then(function(c) { c.put(req, clone); });
+          if (!(p.indexOf('folders') >= 0 && isHtmlResponse(safe))) {
+            var clone = safe.clone();
+            caches.open(SHELL_CACHE).then(function(c) { c.put(req, clone); });
+          }
         }
         return safe;
       }).catch(function() {
@@ -70,14 +81,18 @@ self.addEventListener('fetch', function(e) {
     return;
   }
 
-  // Cache-first for immutable question bank chunks (.gz), images (.webp), imgpacks (.bin/.idx.gz), and assets
+  // Cache-first for immutable STS/PM/VP/etc question banks (.gz), imgpacks (.bin/.idx.gz), images & assets
+  // Never cache or serve text/html SPA fallback responses for data/asset files
   if (p.indexOf('/data/') >= 0 || p.indexOf('/imgpacks/') >= 0 || p.indexOf('/images/') >= 0 || p.indexOf('/assets/') >= 0) {
     e.respondWith(
       caches.open(DATA_CACHE).then(function(cache) {
         return cache.match(req).then(function(cached) {
-          if (cached) return cached;
-          return fetch(req).then(function(res) {
-            if (res && res.ok) cache.put(req, res.clone());
+          if (cached && !isHtmlResponse(cached)) return cached;
+          if (cached && isHtmlResponse(cached)) cache.delete(req);
+          return fetch(req, { cache: 'no-store', credentials: 'same-origin' }).then(function(res) {
+            if (res && res.ok && !isHtmlResponse(res)) {
+              cache.put(req, res.clone());
+            }
             return res;
           });
         });
@@ -85,4 +100,4 @@ self.addEventListener('fetch', function(e) {
     );
   }
 });
-// v23-lazy-cache-bubbles-history
+// v23c-sts-cache-safe
