@@ -1,6 +1,6 @@
 'use strict';
-var SHELL_CACHE = 'sts-shell-v23c';
-var DATA_CACHE = 'sts-data-v4';
+var SHELL_CACHE = 'sts-shell-v24';
+var DATA_CACHE = 'sts-data-v5';
 var SHELL_URLS = ['./', './folders_v7.gz', './gatecfg.js', './manifest.json', './assets/logo.png'];
 
 function cleanResponse(res) {
@@ -100,4 +100,4 @@ self.addEventListener('fetch', function(e) {
     );
   }
 });
-// v23c-sts-cache-safe
+// v24-ca2026-cache-safe
